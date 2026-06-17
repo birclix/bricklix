@@ -119,7 +119,7 @@ export default function BpoServices() {
             return (
               <div
                 key={service.id}
-                className="group relative rounded-3xl border border-slate-800/80 bg-red-500/40 backdrop-blur-md p-8 transition-all duration-300 ease-out hover:border-red-700 hover:bg-red-900/80 hover:shadow-2xl hover:shadow-red-500/5 hover:-translate-y-1 flex flex-col justify-between overflow-hidden"
+                className="group relative rounded-3xl border border-slate-800/80 bg-black-500/40 backdrop-blur-md p-8 transition-all duration-300 ease-out hover:border-red-700 hover:bg-red-900/80 hover:shadow-2xl hover:shadow-red-500/5 hover:-translate-y-1 flex flex-col justify-between overflow-hidden"
                 onMouseEnter={() => setActiveHover(service.id)}
                 onMouseLeave={() => setActiveHover(null)}
               >
