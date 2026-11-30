@@ -276,7 +276,7 @@ const ServiceDetailsModal: React.FC<{ 
             aria-labelledby="modal-title"
         >
             <div 
-                className="w-full max-w-4xl bg-stone-900 border border-stone-800 rounded-3xl shadow-2xl overflow-hidden transform scale-95 opacity-0 sm:scale-100 sm:opacity-100 transition-all duration-300 ease-out"
+                className="w-full max-w-4xl bg-stone-900 border border-stone-800 rounded-3xl shadow-2xl max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain transform scale-95 opacity-0 sm:scale-100 sm:opacity-100 transition-all duration-300 ease-out"
                 onClick={(e) => e.stopPropagation()} // Prevent closing when clicking inside the modal
                 style={{ animation: 'slide-up-modal 0.5s ease-out forwards' }}
             >
@@ -314,7 +314,7 @@ const ServiceDetailsModal: React.FC<{ 
                                 className="inline-flex items-center justify-center px-6 py-3 border border-red-500 text-base font-semibold rounded-full text-white bg-red-600 hover:bg-red-700 transition-all duration-300 shadow-lg shadow-red-500/20"
                             >
                                 <Phone className="w-5 h-5 mr-3" aria-hidden="true" />
-                                Free Consultation
+                                Request a Quotation
                             </a>
                         </div>
                     </div>
@@ -484,10 +484,11 @@ const ServiceCard: React.FC<{ 
             id={serviceId} // <--- ANCHOR ID IMPLEMENTED HERE for footer linking
             // Only clickable for service.type === 'text'
             onClick={service.type === 'text' ? () => onClick(service) : undefined}
+            onKeyDown={service.type === 'text' ? (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onClick(service); } } : undefined}
             role={service.type === 'text' ? 'button' : undefined}
             tabIndex={service.type === 'text' ? 0 : undefined}
             aria-label={service.type === 'text' ? `View detailed description for ${service.title}` : undefined} // A11y
-            className={`service-card ${service.span} relative overflow-hidden rounded-2xl border border-stone-800 p-0 group ${service.type === 'text' ? 'cursor-pointer' : 'cursor-default'} transition-all duration-300 ease-in-out block ${isVisible ? 'animate-slide-up' : 'opacity-0'
+            className={`service-card ${service.span} relative overflow-hidden rounded-2xl border border-stone-800 p-0 group ${service.type === 'text' ? 'cursor-pointer' : 'cursor-default'} transition-all duration-300 ease-in-out ${service.type === 'image-only' ? 'hidden md:block' : 'block'} ${isVisible ? 'animate-slide-up' : 'opacity-0'
                 } ${service.type === 'text' ? 'bg-black' : 'bg-gradient-to-br from-stone-700 to-black'} ${mobileHideClass}`}
             style={{
                 aspectRatio: service.type === 'image-only' ? '1 / 1' : undefined,
@@ -734,11 +735,11 @@ const ServicesBento = () => {
                     <h2 className="text-4xl sm:text-5xl md:text-6xl font-light text-white mb-6 animate-fade-in" style={{ animationDelay: '200ms' }}>
                         Our{' '}
                         <span className="bg-gradient-to-r from-red-500 to-red-600 bg-clip-text font-normal text-transparent">
-                            Services
+                            Equipment
                         </span>
                     </h2>
                     <p className="text-stone-400 text-base sm:text-lg max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: '400ms' }}>
-                        Comprehensive solutions tailored to transform your digital presence
+                        Industrial equipment selected around your technical and operational requirements
                     </p>
                 </div>
 

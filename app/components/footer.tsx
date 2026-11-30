@@ -206,7 +206,7 @@ const SupportInfo = () => {
                         
                         <div className="space-y-1">
                             <p className="font-semibold text-white">{support.label}</p>
-                            <p className="text-gray-200">{support.email}</p>
+                            <p className="text-gray-200 break-all">{support.email}</p>
                             <div className="flex flex-wrap gap-2">
                                     
                                     <a
@@ -282,7 +282,7 @@ export default function Footer() {
             <div className="relative z-10 px-4 sm:px-6 py-12 sm:py-16 md:py-20">
                 <div className="max-w-6xl xl:max-w-7xl mx-auto">
                     {/* Main Footer Content */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10 md:gap-12 mb-12 sm:mb-16">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8 sm:gap-10 md:gap-12 mb-12 sm:mb-16">
                         {/* Logo Section */}
                         <motion.div
                             initial={{ opacity: 0, y: 30 }}

@@ -106,7 +106,7 @@ export default function TeamFamilySection() {
                 {/* Header Section */}
                 <div className={`text-center mb-16 transition-all duration-1000 ${isHeaderVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
                     }`}>
-                    <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+                    <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
                         One Team,
                         <br />
                         <span className="bg-gradient-to-r from-red-500 to-red-600 bg-clip-text text-transparent">
@@ -121,7 +121,7 @@ export default function TeamFamilySection() {
 
                 {/* Infinite Loop Container - Fixed height to ensure only 2 rows are visible (responsive width) */}
                 {/* Card height is ~205px. Total height is set to 415px to account for small gaps */}
-                <div className="w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]" style={{ height: '415px' }}>
+                <div className="w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]" style={{ height: 'clamp(320px, 60vh, 415px)' }}>
 
                     {/* Row 1: Scrolls Left */}
                     <div className="flex w-fit mb-1 animate-scroll-left">

@@ -116,7 +116,7 @@ export default function HeroPortfolioSection() {
                     initial={{ opacity: 0, y: 25 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                    className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight uppercase leading-[1.05] mb-8 text-stone-50 drop-shadow-lg"
+                    className="text-[clamp(1.9rem,8vw,2.25rem)] sm:text-6xl md:text-7xl font-extrabold tracking-tight uppercase leading-[1.05] mb-8 text-stone-50 drop-shadow-lg"
                 >
                     Source <span className="text-red-500 drop-shadow-lg">Smarter.</span><br />
                     Deliver <span className="text-stone-200 drop-shadow-lg">Better.</span>

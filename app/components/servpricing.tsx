@@ -109,7 +109,10 @@ export default function ComparisonPricingTable() {
         {/* --- Comparison Table Structure (Semantic and Responsive) --- */}
         {/* On mobile, it will be a simple stack. On desktop, it's a full grid/table. */}
         
-        <div className="overflow-x-auto">
+        <div className="grid gap-4 md:hidden">
+          {serviceTiers.map(tier => <article key={tier.name} className="rounded-2xl border border-stone-800 bg-stone-950 p-5"><h3 className="text-xl font-extrabold text-white">{tier.name}</h3><p className="text-sm text-stone-400 mt-2 mb-4">{tier.tagline}</p><ul className="space-y-3">{allFeatures.map(feature => <li key={feature} className="flex items-center gap-3 text-sm text-stone-300"><span className="shrink-0"><Icon isIncluded={!tier.excludedFeatures.includes(feature)} /></span><span>{feature}</span></li>)}</ul></article>)}
+        </div>
+        <div className="hidden md:block overflow-x-auto">
           <table className="min-w-full divide-y divide-stone-800 border-collapse">
             
             {/* Table Header (Package Names & Taglines) */}

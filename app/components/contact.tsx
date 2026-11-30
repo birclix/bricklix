@@ -173,7 +173,7 @@ const ConditionalFields: React.FC<{
 
     return (
         <div key={inquiryType} className={`conditional-fields ${slideDirection === 'right' ? 'slide-in-right' : 'slide-in-left'}`}>
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
                 {content}
             </div>
         </div>
@@ -316,9 +316,9 @@ export default function App() {
             <div className="max-w-7xl mx-auto relative z-10">
                 <div className={`transition-all duration-1000 ${isVisible ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-10'}`}>
                     <div className="backdrop-blur-2xl bg-gradient-to-br from-stone-900/60 to-black/70 border border-red-900/20 rounded-3xl overflow-hidden shadow-2xl shadow-black/90">
-                        <div className="grid md:grid-cols-5">
+                        <div className="grid lg:grid-cols-5">
 
-                            <div className="md:col-span-2 p-8 md:p-12 backdrop-blur-3xl bg-gradient-to-br from-red-900/10 to-stone-900/60 border-r border-red-900/30 relative overflow-hidden">
+                            <div className="min-w-0 lg:col-span-2 p-5 sm:p-8 lg:p-10 xl:p-12 backdrop-blur-3xl bg-gradient-to-br from-red-900/10 to-stone-900/60 border-r border-red-900/30 relative overflow-hidden">
                                 <div className="absolute inset-0 bg-gradient-to-br from-red-900/5 via-transparent to-transparent opacity-50" />
 
                                 <div className="relative z-10">
@@ -326,7 +326,7 @@ export default function App() {
                                         <span className="text-red-400 text-sm font-medium">Inquire Now</span>
                                     </div>
 
-                                    <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
+                                    <h1 className="text-3xl sm:text-4xl xl:text-5xl font-bold text-white mb-4 leading-tight">
                                         Forge a <br />
                                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-red-600">Connection</span>
                                     </h1>
@@ -341,7 +341,7 @@ export default function App() {
                                                 key={option.id}
                                                 onClick={() => handleTabChange(option.id as InquiryType)}
                                                 className={`w-full text-left px-4 py-3 rounded-xl backdrop-blur-md transition-all duration-300 ${inquiryType === option.id
-                                                    ? 'bg-gradient-to-r from-red-600/80 to-red-700/80 text-white shadow-lg shadow-red-600/30 scale-105 border border-red-500/50 font-semibold'
+                                                    ? 'bg-gradient-to-r from-red-600/80 to-red-700/80 text-white shadow-lg shadow-red-600/30 sm:scale-[1.02] border border-red-500/50 font-semibold'
                                                     : 'bg-white/5 text-stone-400 hover:bg-white/10 hover:text-white hover:scale-102 border border-stone-800/50'
                                                     }`}
                                             >
@@ -352,7 +352,7 @@ export default function App() {
                                 </div>
                             </div>
 
-                            <div className="md:col-span-3 p-8 md:p-12 backdrop-blur-2xl bg-black/50 relative overflow-hidden">
+                            <div className="min-w-0 lg:col-span-3 p-5 sm:p-8 lg:p-10 xl:p-12 backdrop-blur-2xl bg-black/50 relative overflow-hidden">
                                 <div className="relative z-10">
                                     <h2 className="text-3xl font-bold text-white mb-2">Detailed Inquiry</h2>
                                     <p className="text-stone-400 mb-8">Fill out the general and specific details below.</p>
@@ -367,7 +367,7 @@ export default function App() {
                                     )}
 
                                     <form onSubmit={handleSubmit} className="space-y-6">
-                                        <div className="grid md:grid-cols-2 gap-6">
+                                        <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
                                             <AnimatedInput
                                                 label="First Name"
                                                 id="firstName"
@@ -386,7 +386,7 @@ export default function App() {
                                             />
                                         </div>
 
-                                        <div className="grid md:grid-cols-2 gap-6">
+                                        <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
                                             <AnimatedInput
                                                 label="Contact Number"
                                                 id="contactNumber"

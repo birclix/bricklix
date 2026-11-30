@@ -44,7 +44,7 @@ const ServicesHero: React.FC = () => {
     return (
         // SEO: Use <section> with a descriptive role
         <section 
-            className="relative bg-black text-white min-h-screen flex flex-col items-center overflow-hidden font-['Poppins']"
+            className="relative bg-black text-white min-h-[100svh] flex flex-col items-center overflow-hidden font-['Poppins']"
             role="region"
             aria-label="Industrial Equipment Overview"
         >
@@ -101,7 +101,7 @@ const ServicesHero: React.FC = () => {
                     </p>
 
                     {/* H1 (SEO: Must be the main focus of the page) */}
-                    <h1 className="text-5xl md:text-7xl lg:text-[5.5rem] font-extrabold leading-tight tracking-tighter">
+                    <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-[5.5rem] font-extrabold leading-tight tracking-tighter">
                         Engineering <br className="hidden md:block"/> Industrial Progress
                     </h1>
                     

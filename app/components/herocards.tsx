@@ -106,7 +106,7 @@ function TiltedCard({
                 </div>
             )}
             <motion.div
-                className="relative [transform-style:preserve-3d]"
+                className="relative max-w-full [transform-style:preserve-3d]"
                 style={{
                     width: imageWidth,
                     height: imageHeight,
@@ -239,10 +239,10 @@ export default function TiltedCardsSection() {
                                     imageSrc={card.image}
                                     altText={card.altText}
                                     captionText={card.captionText}
-                                    containerHeight="350px"
+                                    containerHeight="clamp(220px, 85vw, 350px)"
                                     containerWidth="100%"
-                                    imageHeight="300px"
-                                    imageWidth="300px"
+                                    imageHeight="clamp(180px, 75vw, 300px)"
+                                    imageWidth="min(300px, 100%)"
                                     scaleOnHover={1.15}
                                     rotateAmplitude={18}
                                     showMobileWarning={false}

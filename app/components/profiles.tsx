@@ -231,7 +231,7 @@ const ProfileModal: React.FC<ProfileModalProps> = ({ profile, onClose }) => {
                 ref={rootRef}
                 onPointerMove={handleMove}
                 onClick={(e) => e.stopPropagation()}
-                className="relative flex flex-col w-full max-w-lg md:max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border-2 p-6 md:p-10 transition-all duration-500 scale-100 shadow-2xl"
+                className="relative flex flex-col w-full max-w-lg md:max-w-3xl max-h-[90dvh] overflow-y-auto rounded-2xl border-2 p-6 md:p-10 transition-all duration-500 scale-100 shadow-2xl"
                 style={modalStyle}
             >
                 {/* Close Button on Top Right (A11y: `aria-label` is present) */}

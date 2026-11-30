@@ -120,12 +120,12 @@ const OptimizedHero: React.FC = () => {
         </header>
 
         {/* Main Grid Layout (Semantic main tag) */}
-        <main className="flex-grow grid grid-cols-1 lg:grid-cols-3 gap-8 items-end">
+        <main className="flex-grow grid grid-cols-1 xl:grid-cols-3 gap-8 items-end">
           
           {/* 3. Left Column: Main Headline and CTA */}
-          <div className="lg:col-span-2 flex flex-col justify-end">
+          <div className="xl:col-span-2 min-w-0 flex flex-col justify-end">
             {/* SEO: The most important element, H1, is correctly placed and structured */}
-            <h1 className="text-6xl sm:text-7xl lg:text-8xl xl:text-9xl font-extrabold leading-none tracking-tight">
+            <h1 className="text-[clamp(2.5rem,10.8vw,3.75rem)] sm:text-7xl lg:text-8xl xl:text-9xl font-extrabold leading-none tracking-tight">
               Engineering <br /> what’s next
             </h1>
 
@@ -155,7 +155,7 @@ const OptimizedHero: React.FC = () => {
             </div>
 
             {/* Statistics Boxes */}
-            <div className="mt-20 flex flex-wrap gap-6" role="list" aria-label="Company statistics">
+            <div className="mt-10 md:mt-20 flex flex-wrap gap-4 md:gap-6" role="list" aria-label="Company statistics">
               {/* 30+ services */}
               <article
                 className="w-full sm:w-64 p-6 rounded-2xl border-2 border-red-500/50 backdrop-blur-sm bg-red-900/10 cursor-pointer transition-all duration-300 hover:bg-red-900/30 focus-within:ring-2 focus-within:ring-red-500 focus-within:outline-none"
@@ -188,7 +188,7 @@ const OptimizedHero: React.FC = () => {
           </div>
 
           {/* 4. Right Column: Automation Card and Socials */}
-          <div className="lg:col-span-1 flex flex-col items-end justify-end space-y-6">
+          <div className="xl:col-span-1 min-w-0 flex flex-col items-center xl:items-end justify-end space-y-6">
             
             {/* Automation Card (Semantic article tag) */}
             <article className="w-full max-w-sm rounded-2xl p-6 bg-black/70 border border-red-500/50 backdrop-blur-md shadow-2xl transition-transform duration-300 hover:scale-[1.02] focus-within:ring-2 focus-within:ring-red-500 focus-within:outline-none" aria-labelledby="automation-card-title">
@@ -218,8 +218,8 @@ const OptimizedHero: React.FC = () => {
             </article>
 
             {/* Social Media Links (Semantic navigation/list) */}
-            <nav aria-label="Social media links" className="flex flex-col space-y-4 pt-4 self-stretch sm:self-auto">
-              <ul className="flex flex-col space-y-4">
+            <nav aria-label="Social media links" className="flex flex-row xl:flex-col pt-4 self-stretch sm:self-auto">
+              <ul className="flex flex-row xl:flex-col gap-4">
                 {/* LinkedIn */}
                 <li>
                   <Link
@@ -227,7 +227,7 @@ const OptimizedHero: React.FC = () => {
                     aria-label="Follow us on LinkedIn"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center w-full sm:w-16 h-16 bg-black/60 border border-white/20 rounded-xl transition-all duration-300 hover:bg-white/10 hover:border-red-500/50 group focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-500 focus-visible:outline-none"
+                    className="flex items-center justify-center w-14 sm:w-16 h-14 sm:h-16 bg-black/60 border border-white/20 rounded-xl transition-all duration-300 hover:bg-white/10 hover:border-red-500/50 group focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-500 focus-visible:outline-none"
                   >
                     <Linkedin className="w-6 h-6 group-hover:text-blue-400" aria-hidden="true" />
                   </Link>
@@ -241,7 +241,7 @@ const OptimizedHero: React.FC = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => handleAction("Navigate toInstagram")}
-                    className="flex items-center justify-center w-full sm:w-16 h-16 bg-black/60 border border-white/20 rounded-xl transition-all duration-300 hover:bg-white/10 hover:border-red-500/50 group focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-500 focus-visible:outline-none"
+                    className="flex items-center justify-center w-14 sm:w-16 h-14 sm:h-16 bg-black/60 border border-white/20 rounded-xl transition-all duration-300 hover:bg-white/10 hover:border-red-500/50 group focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-500 focus-visible:outline-none"
                   >
                     <Instagram className="w-6 h-6 group-hover:text-pink-600" aria-hidden="true" />
                   </Link>
