@@ -32,14 +32,14 @@ const PortfolioCard: React.FC<{ title: string; imagePath: string }> = ({ title, 
 export default function PortfolioCarousel() {
     const cards = [
      
-        { title: '', src: "/pt1.avif" },
-        { title: '', src: "/pt2.avif" },
-        { title: '', src: "/pt3.avif" },
-        { title: '', src: "/pt4.avif" },
-        { title: '', src: "/pt5.avif" },
-        { title: '', src: "/pt6.avif" },
-        { title: '', src: "/pt7.avif" },
-        { title: '', src: "/pt8.avif" }    ];
+        { title: 'Industrial manufacturing', src: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg/1280px-Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg" },
+        { title: 'CNC milling', src: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/CNC_milling_machine.jpg/1280px-CNC_milling_machine.jpg" },
+        { title: 'CNC turning', src: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Small_CNC_Turning_Center.jpg/1280px-Small_CNC_Turning_Center.jpg" },
+        { title: 'Precision metrology', src: "https://upload.wikimedia.org/wikipedia/commons/3/3d/Coordinate_Measuring_Machines_%285885465714%29.jpg" },
+        { title: 'Additive manufacturing', src: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/3DprinterPrinting.jpg/960px-3DprinterPrinting.jpg" },
+        { title: 'Industrial logistics', src: "https://upload.wikimedia.org/wikipedia/commons/1/1c/Warehouse_and_logistics_hub.jpg" },
+        { title: 'Technical training', src: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Lathe_machinist.jpg/1280px-Lathe_machinist.jpg" },
+        { title: 'Machining centres', src: "https://upload.wikimedia.org/wikipedia/commons/f/f0/CNC_Mill_1.jpg" }    ];
 
     const carouselInnerRef = useRef<HTMLDivElement>(null);
     // Ref structure to hold the continuous animation state
@@ -115,7 +115,7 @@ export default function PortfolioCarousel() {
     return (
         <div className="relative min-h-screen bg-black text-white pt-20 pb-16 overflow-hidden">
             {/* 1. Background Video Element */}
-            <video
+            <video poster="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg/1280px-Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg"
                 autoPlay
                 loop
                 muted
@@ -123,7 +123,7 @@ export default function PortfolioCarousel() {
                 className="absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto object-cover transform -translate-x-1/2 -translate-y-1/2 z-0 opacity-20"
                 aria-hidden="true"
             >
-                <source src="/Portbg.mp4" type="video/mp4" />
+                <source src="https://upload.wikimedia.org/wikipedia/commons/8/86/CNC_lathe.webm" type="video/webm" />
                 Your browser does not support the video tag.
             </video>
 

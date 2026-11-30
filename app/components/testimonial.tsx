@@ -39,7 +39,7 @@ const testimonialsData: TestimonialData[] = [
     id: 1,
 
     content: "We assess equipment against the intended application, capacity and technical compliance requirements.",
-    author: {name: 'Technical alignment', title: 'Specification review', company: 'Bricklix', avatar: '/14.jpg', // 👈 Adjusted avatar path for Next.js Image
+    author: {name: 'Technical alignment', title: 'Specification review', company: 'Bricklix', avatar: 'https://upload.wikimedia.org/wikipedia/commons/3/3d/Coordinate_Measuring_Machines_%285885465714%29.jpg', // 👈 Adjusted avatar path for Next.js Image
 
     },
 
@@ -50,7 +50,7 @@ const testimonialsData: TestimonialData[] = [
     id: 2,
 
     content: "We compare manufacturer configurations and commercial options to support informed procurement decisions.",
-    author: {name: 'Manufacturer evaluation', title: 'Equipment sourcing', company: 'Bricklix', avatar: '/15.jpg', // 👈 Adjusted avatar path
+    author: {name: 'Manufacturer evaluation', title: 'Equipment sourcing', company: 'Bricklix', avatar: 'https://upload.wikimedia.org/wikipedia/commons/f/f0/CNC_Mill_1.jpg', // 👈 Adjusted avatar path
 
     },
 
@@ -61,7 +61,7 @@ const testimonialsData: TestimonialData[] = [
     id: 3,
 
     content: "Delivery, installation, warranty and payment terms are defined in the commercial offer.",
-    author: {name: 'Commercial clarity', title: 'Quotation', company: 'Bricklix', avatar: '/16.jpg', // 👈 Adjusted avatar path
+    author: {name: 'Commercial clarity', title: 'Quotation', company: 'Bricklix', avatar: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg/1280px-Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg', // 👈 Adjusted avatar path
 
     },
 
@@ -72,7 +72,7 @@ const testimonialsData: TestimonialData[] = [
     id: 4,
 
     content: "We coordinate sourcing and delivery arrangements around the requirements of each project.",
-    author: {name: 'Import coordination', title: 'Logistics', company: 'Bricklix', avatar: '/17.jpg', // 👈 Adjusted avatar path
+    author: {name: 'Import coordination', title: 'Logistics', company: 'Bricklix', avatar: 'https://upload.wikimedia.org/wikipedia/commons/1/1c/Warehouse_and_logistics_hub.jpg', // 👈 Adjusted avatar path
 
     },
 
@@ -83,7 +83,7 @@ const testimonialsData: TestimonialData[] = [
     id: 5,
 
     content: "Commissioning and operator training can be arranged according to the agreed scope.",
-    author: {name: 'Implementation', title: 'Installation & training', company: 'Bricklix', avatar: '/12.jpg', // 👈 Adjusted avatar path
+    author: {name: 'Implementation', title: 'Installation & training', company: 'Bricklix', avatar: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Lathe_machinist.jpg/1280px-Lathe_machinist.jpg', // 👈 Adjusted avatar path
 
     },
 
@@ -94,7 +94,7 @@ const testimonialsData: TestimonialData[] = [
     id: 6,
 
     content: "Warranty and service support are coordinated in line with the applicable manufacturer and contract terms.",
-    author: {name: 'After-sales coordination', title: 'Support', company: 'Bricklix', avatar: '/18.jpg', // 👈 Adjusted avatar path
+    author: {name: 'After-sales coordination', title: 'Support', company: 'Bricklix', avatar: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Small_CNC_Turning_Center.jpg/1280px-Small_CNC_Turning_Center.jpg', // 👈 Adjusted avatar path
 
     },
 
@@ -216,7 +216,7 @@ export default function TestimonialsSection() {
 
             Our <span className="text-red-400 italic font-normal">Approach</span>,
 
-            Happy{' '}
+            Our{' '}
 
             <span className="text-red-400 italic font-normal">Commitments</span>
 
@@ -224,9 +224,7 @@ export default function TestimonialsSection() {
 
           <p className="text-gray-400 text-base md:text-lg max-w-2xl mx-auto font-light">
 
-            Our Strategies help Business grow & to Exhibit themselves in the
-
-            modern world.
+            A specification-led approach to industrial equipment procurement.
 
           </p>
 

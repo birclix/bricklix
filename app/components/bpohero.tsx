@@ -81,7 +81,7 @@ export default function HeroPortfolioSection() {
     return (
         <section className="relative min-h-screen flex flex-col justify-center px-6 sm:px-10 lg:px-12 pt-32 pb-24 overflow-hidden  bg-black">
             {/* Background Video Element */}
-            <video
+            <video poster="https://upload.wikimedia.org/wikipedia/commons/1/1c/Warehouse_and_logistics_hub.jpg"
                 autoPlay
                 loop
                 muted
@@ -89,7 +89,7 @@ export default function HeroPortfolioSection() {
                 className="absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto object-cover transform -translate-x-1/2 -translate-y-1/2 z-0 opacity-15"
                 aria-hidden="true"
             >
-                <source src="/Portbg.mp4" type="video/mp4" />
+                <source src="https://upload.wikimedia.org/wikipedia/commons/8/86/CNC_lathe.webm" type="video/webm" />
                 Your browser does not support the video tag.
             </video>
 

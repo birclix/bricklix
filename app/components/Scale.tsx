@@ -43,7 +43,7 @@ export default function CTASection() {
           {/* Background Image */}
           <div className="absolute inset-1 -z-10 blur-2xs">
             <Image
-              src="/scale.avif"
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/CNC_milling_machine.jpg/1280px-CNC_milling_machine.jpg"
               alt="Card background"
               fill
               className="object-cover"

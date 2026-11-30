@@ -71,7 +71,7 @@ export default function TeamFamilySection() {
     return (
         <section className="relative bg-black py-20 px-4 overflow-hidden">
             {/* 🎥 BACKGROUND VIDEO CONTAINER 🎥 */}
-            <video
+            <video poster="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Lathe_machinist.jpg/1280px-Lathe_machinist.jpg"
                 autoPlay
                 loop
                 muted
@@ -80,7 +80,7 @@ export default function TeamFamilySection() {
             // ! IMPORTANT: Replace this with the actual path to your video file
             // I suggest using a subtle, abstract, or tech-themed video.
             >
-                <source src="/teambg.mp4" type="video/mp4" />
+                <source src="https://upload.wikimedia.org/wikipedia/commons/8/86/CNC_lathe.webm" type="video/webm" />
                 {/* Fallback for browsers that don't support the video tag */}
                 Your browser does not support the video tag.
             </video>

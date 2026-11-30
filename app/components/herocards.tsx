@@ -163,24 +163,24 @@ const cardData: CardData[] = [
         id: 1,
         title: "Industrial Manufacturing",
         description: "Precision machining, production equipment and inspection systems for modern manufacturing environments.",
-        image: "/4.jpg",
-        altText: "Illustrative technology image",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg/1280px-Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg",
+        altText: "Illustrative industrial equipment photograph",
         captionText: "Explore manufacturing solutions"
     },
     {
         id: 2,
         title: "Public Sector Procurement",
         description: "Specification-led machinery and equipment sourcing for institutional and public sector requirements.",
-        image: "/5.jpg",
-        altText: "Illustrative technology image",
+        image: "https://upload.wikimedia.org/wikipedia/commons/1/1c/Warehouse_and_logistics_hub.jpg",
+        altText: "Illustrative industrial equipment photograph",
         captionText: "Explore institutional procurement"
     },
     {
         id: 3,
         title: "Research & Education",
         description: "Prototyping, CNC training, simulation and laboratory equipment for engineering education and research.",
-        image: "/6.jpg",
-        altText: "Illustrative technology image",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Lathe_machinist.jpg/1280px-Lathe_machinist.jpg",
+        altText: "Illustrative industrial equipment photograph",
         captionText: "Explore technical education"
     }
 ];

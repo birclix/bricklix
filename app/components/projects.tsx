@@ -17,7 +17,7 @@ const PROJECTS: Project[] = [
     year: 0,
     url: '/contact',
     // Using an abstract light sculpture image
-    imageUrl: './A1.png',
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg/1280px-Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg',
   },
  
   {
@@ -26,7 +26,7 @@ const PROJECTS: Project[] = [
     year: 0,
     url: '/contact',
     // Using a motion blur running figure
-    imageUrl: './bricklix.png',
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/1/1c/Warehouse_and_logistics_hub.jpg',
   },
  
   {
@@ -35,7 +35,7 @@ const PROJECTS: Project[] = [
     year: 0,
     url: '/contact',
     // Using a bicycle detail shot
-    imageUrl: './A5.png',
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Lathe_machinist.jpg/1280px-Lathe_machinist.jpg',
   },
  
   {
@@ -44,7 +44,7 @@ const PROJECTS: Project[] = [
     year: 0,
     url: '/contact',
     // Using a bicycle detail shot
-    imageUrl: './A7.png',
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/3DprinterPrinting.jpg/960px-3DprinterPrinting.jpg',
   },
  
   {
@@ -53,7 +53,7 @@ const PROJECTS: Project[] = [
     year: 0,
     url: '/contact',
     // Using a bicycle detail shot
-    imageUrl: './A9.png',
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/d/d4/Loading_palletized_cargo_inside_a_shipping_container.jpg',
   },
   {
     id: 6,
@@ -61,7 +61,7 @@ const PROJECTS: Project[] = [
     year: 0,
     url: '/contact',
     // Using a bicycle detail shot
-    imageUrl: './a10.png',
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/CNC_milling_machine.jpg/1280px-CNC_milling_machine.jpg',
   },
   {
     id: 7,
@@ -69,7 +69,7 @@ const PROJECTS: Project[] = [
     year: 0,
     url: '/contact',
     // Using a bicycle detail shot
-    imageUrl: './a11.png',
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/3/3d/Coordinate_Measuring_Machines_%285885465714%29.jpg',
   },
   {
     id: 8,
@@ -77,7 +77,7 @@ const PROJECTS: Project[] = [
     year: 0,
     url: '/contact',
     // Using a bicycle detail shot
-    imageUrl: './a12.png',
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/f/f0/CNC_Mill_1.jpg',
   },
  
   

@@ -19,32 +19,32 @@ const cardData: CardData[] = [
     id: 1,
     title: "CNC Machining",
     description: "Vertical machining centres, CNC milling machines and precision turning systems for industrial manufacturing.",
-    image: "/7.jpg",
-    imageAlt: "Illustrative technology image",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/CNC_milling_machine.jpg/1280px-CNC_milling_machine.jpg",
+    imageAlt: "Illustrative industrial equipment photograph",
     tag: "CNC"
   },
   {
     id: 2,
     title: "Precision Metrology",
     description: "Coordinate measuring machines, probing systems and dimensional inspection solutions.",
-    image: "/8.jpg",
-    imageAlt: "Illustrative technology image",
+    image: "https://upload.wikimedia.org/wikipedia/commons/3/3d/Coordinate_Measuring_Machines_%285885465714%29.jpg",
+    imageAlt: "Illustrative industrial equipment photograph",
     tag: "CMM"
   },
   {
     id: 3,
     title: "Additive Manufacturing",
     description: "Industrial and professional 3D printers, scanning systems, resins and filaments.",
-    image: "/9.jpg",
-    imageAlt: "Illustrative technology image",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/3DprinterPrinting.jpg/960px-3DprinterPrinting.jpg",
+    imageAlt: "Illustrative industrial equipment photograph",
     tag: "3D Printing"
   },
   {
     id: 4,
     title: "Engineering Equipment",
     description: "CNC simulation, workshop accessories, tooling and project-specific industrial supplies.",
-    image: "/10.jpg",
-    imageAlt: "Illustrative technology image",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg/1280px-Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg",
+    imageAlt: "Illustrative industrial equipment photograph",
     tag: "Industrial Supply"
   }
 ];

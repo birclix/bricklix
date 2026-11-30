@@ -38,8 +38,8 @@ const ServicesHero: React.FC = () => {
     const [mediaFailed, setMediaFailed] = useState<boolean>(false);
     
     // Define optimized sources
-    const videoSrc = "/servbg.mp4";
-    const imageFallbackSrc = "/hero.webp"; // Using an optimized WebP image fallback
+    const videoSrc = "https://upload.wikimedia.org/wikipedia/commons/8/86/CNC_lathe.webm";
+    const imageFallbackSrc = "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg/1280px-Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg"; // Using an optimized WebP image fallback
 
     return (
         // SEO: Use <section> with a descriptive role
@@ -53,7 +53,7 @@ const ServicesHero: React.FC = () => {
             <div className="absolute inset-0 z-0 flex items-center justify-center">
                 {!mediaFailed ? (
                     // Video element
-                    <video
+                    <video poster="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg/1280px-Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg"
                         src={videoSrc}
                         autoPlay
                         loop
@@ -67,7 +67,7 @@ const ServicesHero: React.FC = () => {
                     // Image Fallback (Performance: Use priority for LCP candidate)
                     <Image
                         src={imageFallbackSrc}
-                        alt="Abstract digital network representing our comprehensive services"
+                        alt="Industrial manufacturing workshop"
                         fill
                         className="absolute inset-0 w-full h-full object-cover opacity-60"
                         priority={true} // Performance: Essential for LCP

@@ -333,6 +333,7 @@ export default function Footer() {
                             <p className="text-gray-400 text-xs sm:text-sm text-center sm:text-left">
                                 © All Rights Reserved @Bricklix {currentYear}
                             </p>
+                            <Link href="/image-credits" className="text-gray-400 text-xs hover:text-white transition-colors">Image credits</Link>
 
                           
                         </div>

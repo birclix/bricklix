@@ -26,8 +26,8 @@ const servicesData = [
         description: 'Vertical machining centres and CNC milling equipment',
         icon: Code,
         span: 'col-span-1 row-span-1',
-        image: '/web.avif',
-        imageAlt: 'Illustrative technology image', // SEO/A11y
+        image: 'https://upload.wikimedia.org/wikipedia/commons/f/f0/CNC_Mill_1.jpg',
+        imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600, // PERFORMANCE: Explicit dimensions to prevent CLS
         height: 350,
         fullDescription: 'Assess spindle, axis travels, controller, tooling, cutting performance and installation scope against your technical specifications.',
@@ -47,8 +47,8 @@ const servicesData = [
         description: 'Coordinate measuring machines and probing systems',
         icon: Palette,
         span: 'col-span-1 row-span-1',
-        image: '/uiux.avif',
-        imageAlt: 'Illustrative technology image', // SEO/A11y
+        image: 'https://upload.wikimedia.org/wikipedia/commons/3/3d/Coordinate_Measuring_Machines_%285885465714%29.jpg',
+        imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,
         fullDescription: 'Source CMMs and inspection equipment with probe and accuracy requirements evaluated for the application.',
@@ -62,8 +62,8 @@ const servicesData = [
         description: 'CNC lathes and turning centres',
         icon: Smartphone,
         span: 'col-span-1 row-span-1',
-        image: '/mobile.jpg',
-        imageAlt: 'Illustrative technology image', // SEO/A11y
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Small_CNC_Turning_Center.jpg/1280px-Small_CNC_Turning_Center.jpg',
+        imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,
         fullDescription: 'Review turning capacity, bed design, tool stations, tailstock and controller options for production requirements.',
@@ -83,8 +83,8 @@ const servicesData = [
         description: 'Specification-led industrial equipment procurement',
         icon: Database,
         span: 'lg:col-span-2 row-span-1',
-        image: '/cloud.jpg',
-        imageAlt: 'Illustrative technology image', // SEO/A11y
+        image: 'https://upload.wikimedia.org/wikipedia/commons/1/1c/Warehouse_and_logistics_hub.jpg',
+        imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 900,
         height: 350,
         fullDescription: 'Coordinate manufacturer selection, technical comparison, commercial proposals and delivery arrangements.',
@@ -98,8 +98,8 @@ const servicesData = [
         description: 'Industrial and commercial engineering supplies',
         icon: Globe,
         span: 'col-span-1 row-span-1',
-        image: '/digi.jpg',
-        imageAlt: 'Illustrative technology image', // SEO/A11y
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg/1280px-Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg',
+        imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,
         fullDescription: 'Source workshop machinery and project-specific equipment to meet institutional and manufacturing needs.',
@@ -113,8 +113,8 @@ const servicesData = [
         description: 'Controller-based CNC simulation systems',
         icon: Settings,
         span: 'col-span-1 row-span-1',
-        image: '/api.avif',
-        imageAlt: 'Illustrative technology image', // SEO/A11y
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Lathe_machinist.jpg/1280px-Lathe_machinist.jpg',
+        imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,
         fullDescription: 'Evaluate simulator controllers, axis configurations and training objectives for technical education.',
@@ -134,8 +134,8 @@ const servicesData = [
         description: 'FDM and resin printing systems',
         icon: Cpu,
         span: 'col-span-1 row-span-1',
-        image: '/ai.jpg',
-        imageAlt: 'Illustrative technology image', // SEO/A11y
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/3DprinterPrinting.jpg/960px-3DprinterPrinting.jpg',
+        imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,
         fullDescription: 'Source professional 3D printers, post-processing equipment and scanning technologies with application-specific configurations.',
@@ -149,8 +149,8 @@ const servicesData = [
         description: 'Commissioning and operator training',
         icon: Cloud,
         span: 'col-span-1 row-span-1',
-        image: '/devops.jpeg',
-        imageAlt: 'Illustrative technology image', // SEO/A11y
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Lathe_machinist.jpg/1280px-Lathe_machinist.jpg',
+        imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,
         fullDescription: 'Arrange installation, commissioning and training in accordance with the agreed scope.',
@@ -170,8 +170,8 @@ const servicesData = [
         description: 'Tooling, extraction and chip handling equipment',
         icon: Shield,
         span: 'col-span-1 row-span-1',
-        image: '/cyber.jpeg',
-        imageAlt: 'Illustrative technology image', // SEO/A11y
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/CNC_milling_machine.jpg/1280px-CNC_milling_machine.jpg',
+        imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,
         fullDescription: 'Evaluate appropriate machine accessories, chip conveyors, extraction systems and consumables.',
@@ -185,8 +185,8 @@ const servicesData = [
         description: 'Scanning and reverse engineering equipment',
         icon: Zap,
         span: 'lg:col-span-2 row-span-1',
-        image: '/seo.jpg',
-        imageAlt: 'Illustrative technology image', // SEO/A11y
+        image: 'https://upload.wikimedia.org/wikipedia/commons/3/3d/Coordinate_Measuring_Machines_%285885465714%29.jpg',
+        imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 900,
         height: 350,
         fullDescription: 'Source scanning systems according to accuracy, scanning volume, portability and application requirements.',
@@ -200,8 +200,8 @@ const servicesData = [
         description: 'Filaments, resins and maintenance supplies',
         icon: Lock,
         span: 'col-span-1 row-span-1',
-        image: '/data.jpg',
-        imageAlt: 'Illustrative technology image', // SEO/A11y
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/3DprinterPrinting.jpg/960px-3DprinterPrinting.jpg',
+        imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,
         fullDescription: 'Select compatible materials and maintenance accessories according to equipment requirements.',
@@ -221,8 +221,8 @@ const servicesData = [
         description: 'Technical specification and compliance review',
         icon: Layers,
         span: 'col-span-1 row-span-1',
-        image: '/sys.jpg',
-        imageAlt: 'Illustrative technology image', // SEO/A11y
+        image: 'https://upload.wikimedia.org/wikipedia/commons/f/f0/CNC_Mill_1.jpg',
+        imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,
         fullDescription: 'Compare manufacturer configurations against the requested tender or commercial specification.',
