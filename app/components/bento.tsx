@@ -1,7 +1,7 @@
 'use client'
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 // 1. PERFORMANCE: Import Next.js Image component for optimization
-import Image from 'next/image'; 
+import Image from 'next/image'; 
 import { Code, Palette, Smartphone, Globe, Database, Shield, Cpu, Cloud, Lock, Zap, Layers, Settings, X, Phone } from 'lucide-react';
 
 const DEFAULT_GLOW_COLOR = '239, 68, 68'; // Red color
@@ -260,22 +260,22 @@ interface ServiceDetails extends Omit<typeof servicesData[0], 'icon'> {
 }
 
 // 4. MODIFIED ServiceDetailsModal Component (A11y & Image Performance)
-const ServiceDetailsModal: React.FC<{ 
-    service: ServiceDetails | null; 
-    onClose: () => void 
+const ServiceDetailsModal: React.FC<{ 
+    service: ServiceDetails | null; 
+    onClose: () => void 
 }> = ({ service, onClose }) => {
     if (!service) return null;
 
     return (
         // A11Y: Added role and aria-modal for screen readers
-        <div 
+        <div 
             className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8 animate-fade-in"
             onClick={onClose}
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-title"
         >
-            <div 
+            <div 
                 className="w-full max-w-4xl bg-stone-900 border border-stone-800 rounded-3xl shadow-2xl max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain transform scale-95 opacity-0 sm:scale-100 sm:opacity-100 transition-all duration-300 ease-out"
                 onClick={(e) => e.stopPropagation()} // Prevent closing when clicking inside the modal
                 style={{ animation: 'slide-up-modal 0.5s ease-out forwards' }}
@@ -286,8 +286,8 @@ const ServiceDetailsModal: React.FC<{ 
                         <div className="absolute inset-0">
                             {service.image && (
                                 // PERFORMANCE: Use Next.js Image component
-                                <Image 
-                                    src={service.image} 
+                                <Image 
+                                    src={service.image} 
                                     alt={service.imageAlt} // SEO/A11y: Use descriptive alt text
                                     width={service.width}
                                     height={service.height}
@@ -305,9 +305,9 @@ const ServiceDetailsModal: React.FC<{ 
                             {/* A11Y: Title of modal */}
                             <h2 id="modal-title" className="text-3xl sm:text-4xl font-bold text-white mb-4 leading-snug">{service.title}</h2>
                             <p className="text-stone-300 text-lg mb-6">{service.description}</p>
-                             
+                             
                             {/* Contact Button */}
-                            <a 
+                            <a 
                                 href={service.contactLink}
                                 target="_blank"
                                 rel="noopener noreferrer"
@@ -325,7 +325,7 @@ const ServiceDetailsModal: React.FC<{ 
                         <p className="text-stone-400 text-base leading-relaxed mb-8 flex-grow">
                             {service.fullDescription}
                         </p>
-                         
+                         
                         <button
                             onClick={onClose}
                             className="w-full py-3 border border-stone-700 rounded-xl text-stone-300 hover:text-white hover:bg-stone-800 transition-all duration-200 mt-4 flex items-center justify-center"
@@ -336,7 +336,7 @@ const ServiceDetailsModal: React.FC<{ 
                         </button>
                     </div>
                 </div>
-                 
+                 
                 {/* Top Right Close Button for convenience on larger screens */}
                 <button
                     onClick={onClose}
@@ -346,7 +346,7 @@ const ServiceDetailsModal: React.FC<{ 
                     <X className="w-6 h-6" aria-hidden="true" />
                 </button>
             </div>
-             
+             
             <style jsx global>{`
                 /* ... (Original Modal CSS) ... */
                 @keyframes slide-up-modal {
@@ -373,8 +373,8 @@ const ServiceDetailsModal: React.FC<{ 
 
 
 // 5. MODIFIED ServiceCard Component (A11y, Performance, Mobile Hiding, ANCHOR LINKS)
-const ServiceCard: React.FC<{ 
-    service: typeof servicesData[0]; 
+const ServiceCard: React.FC<{ 
+    service: typeof servicesData[0]; 
     index: number;
     onClick: (service: typeof servicesData[0]) => void;
 }> = ({ service, index, onClick }) => {
@@ -522,7 +522,7 @@ const ServiceCard: React.FC<{ 
                                     className="bg-gradient-to-br from-red-500/20 to-stone-700/20 rounded-lg animate-float"
                                     style={{
                                         animationDelay: `${i * 200}ms`,
-                                        opacity: Math.random() * 0.5 + 0.5
+                                        opacity: 0.5 + ((i * 7) % 10) / 20
                                     }}
                                 />
                             ))}
@@ -547,7 +547,7 @@ const ServiceCard: React.FC<{ 
                                     className="w-full h-full bg-red-500/30 rounded-full animate-pulse"
                                     style={{
                                         animationDelay: `${i * 100}ms`,
-                                        animationDuration: `${2 + Math.random() * 2}s`
+                                        animationDuration: `${2 + ((i * 7) % 19) / 10}s`
                                     }}
                                 />
                             ))}
@@ -652,7 +652,7 @@ const ServicesBento = () => {
     const openServiceModal = (service: typeof servicesData[0]) => {
         // Only open modal for 'text' type services, which contain the full info
         if (service.type === 'text') {
-            setSelectedService(service as ServiceDetails); 
+            setSelectedService(service as ServiceDetails); 
             setIsModalOpen(true);
             document.body.style.overflow = 'hidden'; // Disable background scroll
         }
@@ -756,7 +756,7 @@ const ServicesBento = () => {
                     ))}
                 </div>
             </div>
-             
+             
             {/* NEW: Render the Modal component */}
             {isModalOpen && (
                 <ServiceDetailsModal service={selectedService} onClose={closeServiceModal} />
