@@ -128,7 +128,7 @@ const Navbar: React.FC = () => {
       <div
       id="mobile-menu"
       className={`
-        fixed inset-0 z-[100] bg-black overflow-y-auto overscroll-contain transition-transform duration-300 ease-in-out
+        fixed top-0 left-0 right-0 h-[100dvh] w-full z-[100] bg-black overflow-y-auto overscroll-contain transition-transform duration-300 ease-in-out
         xl:hidden
         ${isOpen ? 'translate-x-0 visible' : 'translate-x-full invisible pointer-events-none'}
       `}
