@@ -111,11 +111,7 @@ export default function TeamIntroSection() {
                         containerClassName="text-center"
                         textClassName="text-white"
                     >
-                        We are a collective of passionate developers, innovative designers, strategic experts,
-                        and creative problem-solvers who transform ideas into exceptional digital experiences.
-                        Our diverse team brings together decades of combined expertise in cutting-edge technologies,
-                        user-centric design, and business strategy to deliver solutions that don&apos;t just meet
-                        expectations—they exceed them.
+                        Bricklix (Pvt.) Ltd. is a Pakistan-based industrial machinery and engineering procurement company. We source precision equipment, advanced manufacturing technologies and industrial supplies for businesses and institutions.
                     </ScrollReveal>
                 </div>
 
@@ -123,58 +119,58 @@ export default function TeamIntroSection() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
                     <div className="group p-8 bg-gradient-to-br from-stone-900 to-black border border-stone-800 rounded-2xl hover:border-red-500/30 transition-all duration-300 hover:transform hover:-translate-y-2">
                         <Code className="w-12 h-12 text-red-400 mb-4 group-hover:scale-110 transition-transform duration-300" />
-                        <h3 className="text-xl font-bold text-white mb-3">Developers</h3>
+                        <h3 className="text-xl font-bold text-white mb-3">Technical Evaluation</h3>
                         <p className="text-stone-400 leading-relaxed">
-                            Expert engineers crafting scalable, performant applications using modern frameworks and best practices.
+                            Assessment of equipment configurations, capacity and technical requirements.
                         </p>
                     </div>
 
                     <div className="group p-8 bg-gradient-to-br from-stone-900 to-black border border-stone-800 rounded-2xl hover:border-red-500/30 transition-all duration-300 hover:transform hover:-translate-y-2">
                         <Palette className="w-12 h-12 text-red-400 mb-4 group-hover:scale-110 transition-transform duration-300" />
-                        <h3 className="text-xl font-bold text-white mb-3">Designers</h3>
+                        <h3 className="text-xl font-bold text-white mb-3">Equipment Sourcing</h3>
                         <p className="text-stone-400 leading-relaxed">
-                            Creative visionaries designing intuitive, beautiful interfaces that users love and remember.
+                            Manufacturer and supplier evaluation for project-specific equipment requirements.
                         </p>
                     </div>
                     <div className="group p-8 bg-gradient-to-br from-stone-900 to-black border border-stone-800 rounded-2xl hover:border-red-500/30 transition-all duration-300 hover:transform hover:-translate-y-2">
                         <Palette className="w-12 h-12 text-red-400 mb-4 group-hover:scale-110 transition-transform duration-300" />
                         <h3 className="text-xl font-bold text-white mb-3">Project Management</h3>
                         <p className="text-stone-400 leading-relaxed">
-                        We provide end-to-end project management and strategic consulting—owning delivery, aligning stakeholders, eliminating risk, and turning your ideas into on-time, on-budget results.                        </p>
+                        Coordination of specifications, commercial scope, logistics and delivery.                        </p>
                     </div>
 
                     <div className="group p-8 bg-gradient-to-br from-stone-900 to-black border border-stone-800 rounded-2xl hover:border-red-500/30 transition-all duration-300 hover:transform hover:-translate-y-2">
                         <Target className="w-12 h-12 text-red-400 mb-4 group-hover:scale-110 transition-transform duration-300" />
-                        <h3 className="text-xl font-bold text-white mb-3">Strategists</h3>
+                        <h3 className="text-xl font-bold text-white mb-3">Procurement</h3>
                         <p className="text-stone-400 leading-relaxed">
-                            Business experts aligning technology solutions with strategic goals for maximum impact.
+                            Specification-led sourcing and commercial evaluation.
                         </p>
                     </div>
 
                     <div className="group p-8 bg-gradient-to-br from-stone-900 to-black border border-stone-800 rounded-2xl hover:border-red-500/30 transition-all duration-300 hover:transform hover:-translate-y-2">
                         <Zap className="w-12 h-12 text-red-400 mb-4 group-hover:scale-110 transition-transform duration-300" />
-                        <h3 className="text-xl font-bold text-white mb-3">Innovators</h3>
+                        <h3 className="text-xl font-bold text-white mb-3">Advanced Manufacturing</h3>
                         <p className="text-stone-400 leading-relaxed">
-                            Forward-thinking pioneers exploring emerging technologies and pushing creative boundaries.
+                            Machining, metrology, additive manufacturing and engineering technologies.
                         </p>
                     </div>
 
                     
                     <div className="group p-8 bg-gradient-to-br from-stone-900 to-black border border-stone-800 rounded-2xl hover:border-red-500/30 transition-all duration-300 hover:transform hover:-translate-y-2">
                         <Users className="w-12 h-12 text-red-400 mb-4 group-hover:scale-110 transition-transform duration-300" />
-                        <h3 className="text-xl font-bold text-white mb-3">Consultants</h3>
+                        <h3 className="text-xl font-bold text-white mb-3">Technical Support</h3>
                         <p className="text-stone-400 leading-relaxed">
-                            Trusted advisors guiding digital transformation with proven methodologies and insights.
+                            Installation, training and warranty coordination as agreed.
                         </p>
                     </div>
                 </div>
 
                 {/* Stats Section */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-16">
-                    <StatCard icon={Users} number="50+" label="Team Members" />
-                    <StatCard icon={Code} number="120+" label="Projects Delivered" />
-                    <StatCard icon={Target} number="7+" label="Years Experience" />
-                    <StatCard icon={Zap} number="98%" label="Client Satisfaction" />
+                    <StatCard icon={Users} number="CNC" label="Machining" />
+                    <StatCard icon={Code} number="CMM" label="Metrology" />
+                    <StatCard icon={Target} number="3D" label="Additive" />
+                    <StatCard icon={Zap} number="RFQ" label="Procurement" />
                 </div>
 
                 {/* Secondary ScrollReveal Text */}
@@ -183,9 +179,7 @@ export default function TeamIntroSection() {
                         containerClassName="text-center"
                         textClassName="text-stone-300"
                     >
-                        Every member of our team is carefully selected not just for their technical prowess,
-                        but for their passion, creativity, and commitment to excellence. Together, we create
-                        digital solutions that inspire, engage, and drive real business results.
+                        Our focus is on technical alignment, clear commercial terms and coordinated equipment supply.
                     </ScrollReveal>
                 </div>
             </div>

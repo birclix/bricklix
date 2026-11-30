@@ -35,7 +35,7 @@ export default function CTASection() {
                 {/* Main CTA Content Container - Simplified from the original */}
                 <div className="relative p-0 overflow-hidden min-h-[400px]">
                     <p className="text-stone-400 text-center uppercase tracking-widest text-sm mb-4 transition-opacity duration-1000">
-                        Let's Collaborate With Us
+                        Work With Bricklix
                     </p>
 
                     {/* 2. Heading is now a standard <h1> with the text directly inside */}
@@ -43,7 +43,7 @@ export default function CTASection() {
                         className={`text-6xl sm:text-7xl md:text-8xl lg:text-[8rem] xl:text-[8rem] font-extrabold text-white text-center leading-none transition-all duration-1200 delay-400 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                             }`}
                     >
-                        Ready To Transform Your Digital Presence?
+                        Ready To Advance Your Operations?
                         {/* DecryptedText component has been removed */}
                     </h1>
                     
@@ -55,7 +55,7 @@ export default function CTASection() {
                                 }`}
                         >
                             <p className="text-stone-300 text-base leading-relaxed">
-                                Let's discuss your project and explore how we can help you achieve your business goals
+                                Share your equipment specifications and let us discuss the right sourcing options.
                             </p>
                         </div>
 
@@ -66,7 +66,7 @@ export default function CTASection() {
                         >
                             <Link href="/contact" className="group relative px-6 py-3 bg-red-700 hover:bg-red-800 text-white rounded-lg font-medium text-base transition-all duration-300 hover:shadow-xl hover:shadow-red-700/50 flex items-center">
                                 <span className="relative z-10 flex items-center">
-                                    Book Free Consultation
+                                    Request a Quotation
                                     <ChevronRight className="w-5 h-5 ml-2 group-hover:translate-x-0.5 transition-transform duration-300" />
                                 </span>
                             </Link>
@@ -82,7 +82,7 @@ export default function CTASection() {
                         }`}
                 >
                     <p className="text-stone-500 text-sm mb-8">
-                        Supported and loved by a growing community of developers and creators
+                        Industrial equipment and engineering procurement
                     </p>
                     <div className="flex flex-wrap justify-center gap-12">
                         {/* Community Metric 1: Discord/Slack Members */}

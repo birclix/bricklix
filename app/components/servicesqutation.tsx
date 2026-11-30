@@ -9,7 +9,7 @@ const ServicesQuotation = () => {
 
       {/* With custom props */}
       <CurvedLoop 
-        marqueeText="WEB✦ APP ✦ AI ✦ DESIGN ✦ CLOUD ✦ DIGITAL ✦ BLOCKCHAIN ✦ "
+        marqueeText="CNC ✦ CMM ✦ VMC ✦ 3D PRINTING ✦ TOOLING ✦ PROCUREMENT ✦ "
         speed={3}
         curveAmount={-100} // Significantly reduced from 300
         direction="right"

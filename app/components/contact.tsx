@@ -6,10 +6,10 @@ type InquiryType = 'contactSales' | 'takeService' | 'workOnProject' | 'workWithT
 // Define inquiry options with an explicit index for directional change logic
 const inquiryOptions: { id: InquiryType; label: string; index: number }[] = [
     { id: 'contactSales', label: 'Contact Sales', index: 4 },
-    { id: 'takeService', label: 'Get Service', index: 1 },
-    { id: 'workOnProject', label: 'New Project', index: 2 },
-    { id: 'workWithTeam', label: 'Staff Augmentation', index: 3 },
-    { id: 'outsourceProject', label: 'Outsourcing', index: 4 },
+    { id: 'takeService', label: 'Equipment RFQ', index: 1 },
+    { id: 'workOnProject', label: 'Project Procurement', index: 2 },
+    { id: 'workWithTeam', label: 'Training & Support', index: 3 },
+    { id: 'outsourceProject', label: 'Import Sourcing', index: 4 },
 ];
 
 // Define the type for the formData object
@@ -86,7 +86,7 @@ const ConditionalFields: React.FC<{
                     <AnimatedInput
                         label="Company Name"
                         id="company"
-                        placeholder="Acme Software Solutions"
+                        placeholder="Company or institution"
                         value={formData.company}
                         onChange={handleChange}
                     />
@@ -104,17 +104,17 @@ const ConditionalFields: React.FC<{
             content = (
                 <>
                     <AnimatedInput
-                        label="Platform Type"
+                        label="Equipment Category"
                         id="platform"
-                        placeholder="React, Angular, Django"
+                        placeholder="CNC, CMM, 3D printing"
                         required
                         value={formData.platform}
                         onChange={handleChange}
                     />
                     <AnimatedInput
-                        label="Uptime Requirement"
+                        label="Technical Requirement"
                         id="uptime"
-                        placeholder="99.9%"
+                        placeholder="Capacity, accuracy or controller"
                         required
                         value={formData.uptime}
                         onChange={handleChange}
@@ -127,7 +127,7 @@ const ConditionalFields: React.FC<{
             content = (
                 <>
                     <AnimatedInput
-                        label="Launch Date"
+                        label="Required Delivery Date"
                         id="launchDate"
                         type="date"
                         placeholder=""
@@ -135,9 +135,9 @@ const ConditionalFields: React.FC<{
                         onChange={handleChange}
                     />
                     <AnimatedInput
-                        label="Tech Stack"
+                        label="Equipment Specifications"
                         id="techStack"
-                        placeholder="Next.js, FastAPI"
+                        placeholder="Model, configuration, quantity"
                         value={formData.techStack}
                         onChange={handleChange}
                     />
@@ -148,9 +148,9 @@ const ConditionalFields: React.FC<{
             content = (
                 <>
                     <AnimatedInput
-                        label="Required Role"
+                        label="Support Required"
                         id="role"
-                        placeholder="Senior Frontend Developer"
+                        placeholder="Installation or operator training"
                         required
                         value={formData.role}
                         onChange={handleChange}

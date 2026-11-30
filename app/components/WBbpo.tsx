@@ -130,28 +130,28 @@ export default function FeaturesGridSection() {
 
     const featureData = [
         {
-            title: "Cost-Effective Offshore Ops",
-            description: "Reduce staffing and operational expenses by up to 60% while maintaining professional quality and seamless integration with your existing workflows."
+            title: "Technical alignment",
+      description: "Review the application and specifications before selecting suitable equipment."
         },
         {
-            title: "U.S.-Aligned Communication",
-            description: "Leadership team fluent in U.S. business culture, sales methodologies, and service-delivery standards. No translation layers, no miscommunication."
+            title: "Manufacturer evaluation",
+      description: "Compare configurations, options and commercial terms."
         },
         {
-            title: "Scalable Team Model",
-            description: "Start with a single dedicated agent and scale to a full operational team as your business grows. Infrastructure ready for rapid expansion."
+            title: "Project-specific scope",
+      description: "Define the right equipment and accessories for each requirement."
         },
         {
-            title: "Technology-Enabled BPO",
-            description: "Modern outsourcing powered by intelligent automation, CRM integrations, AI-assisted workflows, and real-time performance dashboards."
+            title: "Procurement coordination",
+      description: "Coordinate sourcing, documentation and logistics."
         },
         {
-            title: "Flexible Engagements",
-            description: "Choose from part-time support, full-time dedicated agents, project-based teams, or fully managed operational units tailored to your needs."
+            title: "Flexible supply arrangements",
+      description: "Agree installation, commissioning and training scope in the quotation."
         },
         {
-            title: "Managed Service Partner",
-            description: "We provide structure, reporting, quality assurance, and active supervision — not just remote workers. A true extension of your organization."
+            title: "After-sales coordination",
+      description: "Coordinate warranty and support in accordance with manufacturer and contract terms."
         }
     ];
 

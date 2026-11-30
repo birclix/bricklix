@@ -15,96 +15,7 @@ interface TeamMember {
     color: string;
 }
 
-const teamMembers: TeamMember[] = [
-    {
-        id: 1,
-        image: '/ab.jpg',
-        name: 'Abubakr',
-        role: 'Ai Engineer & Data Scientist',
-        color: 'from-red-800 to-stone-800'
-    },
-    {
-        id: 2,
-        image: '/abd.jpg', 
-        name: 'Abdullah',
-        role: 'DevOps Engineer',
-        color: 'from-stone-700 to-red-900'
-    },
-    {
-        id: 3,
-        image: '/u.jpg',
-        name: 'Umar Riaz',
-        role: 'Ai Scientist',
-        color: 'from-red-700 to-red-900'
-    },
-    {
-        id: 4,
-        image: '/Oan.png',
-        name: 'Oan Ali',
-        role: 'Project Manager',
-        color: 'from-stone-600 to-red-800'
-    },
-    {
-        id: 5,
-        image: '/k.jpg',
-        name: 'Kashif Awan',
-        role: 'CEO',
-        color: 'from-stone-700 to-stone-900'
-        
-    },
-    {
-        id: 6,
-        image: '/a.jpeg',
-        name: 'Anas Shahid',
-        role: 'Managing Director',
-        color: 'from-red-900 to-stone-900'
-    },
-    {
-        id: 7,
-        image: '/t1.jpg',
-        name: 'Riley Johnson',
-        role: 'Product Manager',
-        color: 'from-red-700 to-stone-900'
-    },
-    {
-        id: 7,
-        image: '/fahad.jpg',
-        name: 'Fahad ',
-        role: 'Product Coordinator',
-        color: 'from-red-700 to-stone-900'
-    },
-    {
-        id: 8,
-        image: '/t2.jpg',
-        name: 'Quinn Martinez',
-        role: 'Data Analyst',
-        color: 'from-stone-800 to-red-800'
-    },
-    {
-        id: 9,
-        image: '/t3.jpg',
-        name: 'Quinn Martinez',
-        role: 'Data Analyst',
-        color: 'from-stone-800 to-red-800'
-    }
-    ,
-    {
-        id: 10,
-        image: '/t4.jpg',
-        name: 'Quinn Martinez',
-        role: 'Data Analyst',
-        color: 'from-stone-800 to-red-800'
-    }
-
-    ,
-    {
-        id: 11,
-        image: '/t5.jpg',
-        name: 'Quinn Martinez',
-        role: 'Data Analyst',
-        color: 'from-stone-800 to-red-800'
-    }
-];
+const teamMembers: TeamMember[] = [{id:5,image:'/k.jpg',name:'Kashif Zulfiqar Awan',role:'CEO / President',color:'from-stone-700 to-stone-900'},{id:6,image:'/a.jpeg',name:'Anas Shahid',role:'Managing Director',color:'from-red-900 to-stone-900'}];
 
 // Component for individual team member card (150x150 strict size)
 const TeamCard = ({ member }: { member: TeamMember }) => {
@@ -203,7 +114,7 @@ export default function TeamFamilySection() {
                         , One Family.
                     </h1>
                     <p className="text-stone-300 text-lg md:text-xl max-w-4xl mx-auto leading-relaxed">
-                        Teamwork is the force behind our success. See our members scroll by in an endless display of dedication and synergy.
+                        Meet the leadership guiding Bricklix’s industrial equipment and procurement business.
                     </p>
                 </div>
 

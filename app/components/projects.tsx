@@ -13,69 +13,69 @@ interface Project {
 const PROJECTS: Project[] = [
   {
     id: 1,
-    title: 'Lemon Tree & Co/',
-    year: 2022,
-    url: 'https://www.lemontreeandco.com/',
+    title: 'Industrial Manufacturing',
+    year: 0,
+    url: '/contact',
     // Using an abstract light sculpture image
     imageUrl: './A1.png',
   },
  
   {
     id: 2,
-    title: 'Bricklix',
-    year: 2025,
-    url: '/portfolio',
+    title: 'Public Sector Institutions',
+    year: 0,
+    url: '/contact',
     // Using a motion blur running figure
     imageUrl: './bricklix.png',
   },
  
   {
     id: 3,
-    title: 'Luma Health/',
-    year: 2024,
-    url: 'https://www.luma.health/',
+    title: 'Engineering Education',
+    year: 0,
+    url: '/contact',
     // Using a bicycle detail shot
     imageUrl: './A5.png',
   },
  
   {
     id: 4,
-    title: 'Sherlock',
-    year: 2024,
-    url: 'https://sherlock.bio/',
+    title: 'Research & Development',
+    year: 0,
+    url: '/contact',
     // Using a bicycle detail shot
     imageUrl: './A7.png',
   },
  
   {
     id: 5,
-    title: 'Mya Well Being',
-    year: 2023,
-    url: 'https://myawellbeing.com/',
+    title: 'Commercial Equipment',
+    year: 0,
+    url: '/contact',
     // Using a bicycle detail shot
     imageUrl: './A9.png',
   },
   {
     id: 6,
-    title: 'Prontoms',
-    year: 2023,
-    url: 'https://prontoms.com/',
+    title: 'Precision Machining',
+    year: 0,
+    url: '/contact',
     // Using a bicycle detail shot
     imageUrl: './a10.png',
   },
   {
     id: 7,
-    title: 'pBear Maintenance',
-    year: 2023,
-    url: 'https://pbearmaintenance.com/',
+    title: 'Quality Inspection',
+    year: 0,
+    url: '/contact',
     // Using a bicycle detail shot
     imageUrl: './a11.png',
   },
   {
     id: 8,
-    title: 'Fog Control Solution',
-    year: 2023,
-    url: 'https://fogcontrolsolution.com/',
+    title: 'Prototyping',
+    year: 0,
+    url: '/contact',
     // Using a bicycle detail shot
     imageUrl: './a12.png',
   },
@@ -96,7 +96,7 @@ const ImageMatchingShowcase: React.FC = () => {
         <div className="text-center md:text-left mb-12">
           {/* Replicating the two-line header as seen in the image */}
           <h1 className="text-3xl font-normal text-white tracking-tight leading-snug">
-            Showcasing creative work <br className="hidden sm:inline" /> that inspires growth
+            Supporting industrial sectors <br className="hidden sm:inline" /> with precision equipment
           </h1>
         </div>
 
@@ -142,7 +142,7 @@ const ImageMatchingShowcase: React.FC = () => {
 
                   {/* Year: Right-aligned and muted, slightly offset below the card */}
                   <p className="text-sm text-stone-500 tracking-wider">
-                    /{project.year}
+                    / {String(project.id).padStart(2, '0')}
                   </p>
 
                 </div>

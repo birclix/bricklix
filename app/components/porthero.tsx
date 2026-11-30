@@ -135,10 +135,10 @@ export default function PortfolioCarousel() {
                 {/* Hero Content */}
                 <div className="text-center pt-20 pb-20 md:pt-28 md:pb-32">
                     <h1 className="text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight mb-6">
-                        <span className="text-red-500">/</span>Elevating Brands,
+                        <span className="text-red-500">/</span>Advancing Industry,
                     </h1>
                     <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light text-stone-300">
-                        One Portfolio at a Time.
+                        One Application at a Time.
                     </h2>
 
                     {/* Buttons */}

@@ -44,21 +44,21 @@ const footerData: FooterSection[] = [
         title: "Company",
         links: [
             { label: "Home", href: "/" },
-            { label: "Services", href: "/services" },
-            { label: "Portfolio", href: "/portfolio" },
-            { label: "Team", href: "/team" },
+            { label: "Equipment", href: "/services" },
+            { label: "Industries", href: "/portfolio" },
+            { label: "About Us", href: "/team" },
             { label: "Contact", href: "/contact" }
         ]
     },
     {
-        title: "Services",
+        title: "Equipment",
         links: [
             // Links now point to a specific section ID on the services page
-            { label: "Web Design & Development", href: `/services#${createSlug("Web Development")}` },
-            { label: "App Design & Development", href: `/services#${createSlug("Mobile Apps")}` },
-            { label: "Visual Design", href: `/services#${createSlug("UI/UX Design")}` },
-            { label: "AI Integrations", href: `/services#${createSlug("AI Solutions")}` },
-            { label: "Cybersecurity", href: `/services#${createSlug("Cybersecurity")}` }
+            { label: "CNC Milling", href: `/services#${createSlug("CNC Milling")}` },
+            { label: "CNC Turning", href: `/services#${createSlug("CNC Turning")}` },
+            { label: "Precision Metrology", href: `/services#${createSlug("Precision Metrology")}` },
+            { label: "Additive Manufacturing", href: `/services#${createSlug("Additive Manufacturing")}` },
+            { label: "Industrial Accessories", href: `/services#${createSlug("Industrial Accessories")}` }
         ]
     }
 ];
@@ -208,21 +208,15 @@ const SupportInfo = () => {
                             <p className="font-semibold text-white">{support.label}</p>
                             <p className="text-gray-200">{support.email}</p>
                             <div className="flex flex-wrap gap-2">
+                                    
                                     <a
-                                        href="tel:+12248445596"
-                                        className="text-gray-200 underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-500 focus-visible:outline-none rounded"
-                                        aria-label="Call us at +1 (224) 844 5596"
-                                    >
-                                        +1 (224) 844 5596
-                                    </a>
-                                    <a
-                                        href="https://maps.google.com/?q=8402+Captons+Ln,+104,+Darien,+IL+60561"
+                                        href="https://maps.google.com/?q=Hashim+Center+AA+Block+Bahria+Town+Lahore+Pakistan"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="text-gray-200 underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-500 focus-visible:outline-none rounded"
                                         aria-label="View our location on Google Maps"
                                     >
-                                        8402 Captons Ln, # 104, Darien, IL 60561
+                                        Office G-03, Hashim Center, 2021–22 AA Block, Sector D, Bahria Town, Lahore, Punjab, Pakistan
                                     </a>
                                     <a
                                         href={`mailto:${support.email}`}
@@ -302,7 +296,7 @@ export default function Footer() {
                                 
                             </div>
                             <p className="text-gray-400 text-sm sm:text-base leading-relaxed max-w-xs sm:max-w-sm">
-                                Transforming businesses through innovative digital solutions and cutting-edge technology.
+                                Supplying industrial machinery, engineering equipment and precision manufacturing technologies.
                             </p>
                         </motion.div>
 

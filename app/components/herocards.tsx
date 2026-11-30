@@ -161,27 +161,27 @@ interface CardData {
 const cardData: CardData[] = [
     {
         id: 1,
-        title: "Creative Design",
-        description: "Transform your vision into stunning visual experiences with our innovative design solutions. We craft memorable brands that resonate with your audience and drive meaningful engagement.",
+        title: "Industrial Manufacturing",
+        description: "Precision machining, production equipment and inspection systems for modern manufacturing environments.",
         image: "/4.jpg",
-        altText: "Creative design workspace",
-        captionText: "Hover to explore creative possibilities"
+        altText: "Illustrative technology image",
+        captionText: "Explore manufacturing solutions"
     },
     {
         id: 2,
-        title: "Digital Innovation",
-        description: "Stay ahead of the curve with cutting-edge digital strategies that revolutionize your business processes. Our technology solutions are designed to scale with your ambitions.",
+        title: "Public Sector Procurement",
+        description: "Specification-led machinery and equipment sourcing for institutional and public sector requirements.",
         image: "/5.jpg",
-        altText: "Digital innovation concept",
-        captionText: "Discover the future of technology"
+        altText: "Illustrative technology image",
+        captionText: "Explore institutional procurement"
     },
     {
         id: 3,
-        title: "Strategic Growth",
-        description: "Unlock your potential with data-driven strategies that accelerate growth and maximize ROI. We partner with you to build sustainable success through intelligent planning.",
+        title: "Research & Education",
+        description: "Prototyping, CNC training, simulation and laboratory equipment for engineering education and research.",
         image: "/6.jpg",
-        altText: "Strategic growth planning",
-        captionText: "Navigate your path to success"
+        altText: "Illustrative technology image",
+        captionText: "Explore technical education"
     }
 ];
 
@@ -199,10 +199,10 @@ export default function TiltedCardsSection() {
                         viewport={{ once: true }}
                     >
                         <h2 className="text-5xl md:text-6xl font-light text-white mb-6">
-                            Enchanted   <span className="text-red-500 font-normal">Domains</span>
+                            Industrial   <span className="text-red-500 font-normal">Sectors</span>
                         </h2>
                         <p className="text-gray-100 font-light text-xl max-w-3xl mx-auto leading-relaxed">
-                            Explore our comprehensive suite of services designed to elevate your business to new heights. Each solution is crafted with precision and passion.
+                            Equipment and sourcing solutions for industry, institutions and research environments.
                         </p>
                     </motion.div>
                 </div>
@@ -264,7 +264,7 @@ export default function TiltedCardsSection() {
                     className="text-center mt-20"
                 >
                     <p className="text-gray-400 mb-8 text-lg font-light">
-                        Ready to transform your business with our expertise?
+                        Looking for equipment tailored to your application?
                     </p>
                     <Link href="/services">
                         <motion.button
@@ -272,7 +272,7 @@ export default function TiltedCardsSection() {
                             whileTap={{ scale: 0.95 }}
                             className="px-6 py-3 bg-white text-black font-normal text-lg rounded-sm hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl"
                         >
-                            Enter the Realm
+                            Explore equipment
                         </motion.button>
                     </Link>
                 </motion.div>

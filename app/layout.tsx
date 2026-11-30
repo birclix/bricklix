@@ -27,11 +27,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.bricklix.com'),
   title: {
-    default: "Bricklix | Strategic Technology For Intelligent Growth",
+    default: "Bricklix | Industrial Equipment & Engineering Procurement",
     template: "%s | Bricklix"
   },
-  description: "Strategic Technology For Intelligent Growth. Transform your business with innovative digital solutions, cutting-edge technology, and expert development services.",
-  keywords: ["digital agency", "web development", "app development", "AI solutions", "cybersecurity", "UI/UX design", "technology consulting", "digital transformation"],
+  description: "Industrial Equipment & Engineering Procurement. Industrial machinery, precision metrology, additive manufacturing and strategic equipment procurement in Pakistan.",
+  keywords: ["CNC machines", "industrial machinery", "CMM", "3D printing", "industrial procurement", "Pakistan"],
   authors: [{ name: "Bricklix" }],
   creator: "Bricklix",
   publisher: "Bricklix",
@@ -59,21 +59,21 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.bricklix.com",
     siteName: "Bricklix",
-    title: "Bricklix | Strategic Technology For Intelligent Growth",
-    description: "Transform your business with innovative digital solutions, cutting-edge technology, and expert development services.",
+    title: "Bricklix | Industrial Equipment & Engineering Procurement",
+    description: "Industrial machinery, precision metrology, additive manufacturing and strategic equipment procurement in Pakistan.",
     images: [
       {
         url: "/bricklix.png",
         width: 1200,
         height: 630,
-        alt: "Bricklix - Strategic Technology For Intelligent Growth",
+        alt: "Bricklix - Industrial Equipment & Engineering Procurement",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bricklix | Strategic Technology For Intelligent Growth",
-    description: "Transform your business with innovative digital solutions, cutting-edge technology, and expert development services.",
+    title: "Bricklix | Industrial Equipment & Engineering Procurement",
+    description: "Industrial machinery, precision metrology, additive manufacturing and strategic equipment procurement in Pakistan.",
     images: ["/bricklix.png"],
     creator: "@bricklix",
   },
@@ -109,18 +109,16 @@ export default function RootLayout({
     "name": "Bricklix",
     "url": "https://www.bricklix.com",
     "logo": "https://www.bricklix.com/logo.svg",
-    "description": "Strategic Technology For Intelligent Growth. Transform your business with innovative digital solutions.",
+    "description": "Industrial Equipment & Engineering Procurement. Machinery, engineering technologies and industrial equipment procurement in Pakistan.",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "8402 Captons Ln, # 104",
-      "addressLocality": "Darien",
-      "addressRegion": "IL",
-      "postalCode": "60561",
-      "addressCountry": "US"
+      "streetAddress": "Office G-03, Hashim Center, 2021–22 AA Block, Sector D, Bahria Town",
+      "addressLocality": "Lahore",
+      "addressRegion": "Punjab",
+      "addressCountry": "PK"
     },
     "contactPoint": {
       "@type": "ContactPoint",
-      "telephone": "+1-224-844-5596",
       "contactType": "customer service",
       "email": "support@bricklix.com"
     },

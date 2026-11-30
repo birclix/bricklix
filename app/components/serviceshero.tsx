@@ -39,14 +39,14 @@ const ServicesHero: React.FC = () => {
     
     // Define optimized sources
     const videoSrc = "/servbg.mp4";
-    const imageFallbackSrc = "/servbg-fallback.webp"; // Using an optimized WebP image fallback
+    const imageFallbackSrc = "/hero.webp"; // Using an optimized WebP image fallback
 
     return (
         // SEO: Use <section> with a descriptive role
         <section 
             className="relative bg-black text-white min-h-screen flex flex-col items-center overflow-hidden font-['Poppins']"
             role="region"
-            aria-label="Digital Agency Services Overview"
+            aria-label="Industrial Equipment Overview"
         >
             
             {/* 1. Background Media and Overlay (Performance & Accessibility) */}
@@ -97,17 +97,17 @@ const ServicesHero: React.FC = () => {
                     
                     {/* Pre-headline (SEO: Use a semantic paragraph) */}
                     <p className="text-sm font-medium tracking-widest uppercase text-red-500 py-1 mx-auto lg:mx-0">
-                        Crafting Beautiful and Functional Results
+                        Precision Equipment for Modern Industry
                     </p>
 
                     {/* H1 (SEO: Must be the main focus of the page) */}
                     <h1 className="text-5xl md:text-7xl lg:text-[5.5rem] font-extrabold leading-tight tracking-tighter">
-                        Transforming <br className="hidden md:block"/> Visions Into Digital Reality
+                        Engineering <br className="hidden md:block"/> Industrial Progress
                     </h1>
                     
                     {/* Description */}
                     <p className="max-w-xl text-lg font-light text-gray-300 mx-auto lg:mx-0">
-                        We’re a full-service digital agency specializing in cutting-edge web development, strategic branding, and data-driven marketing solutions that propel businesses to new heights.
+                        We source machinery, precision measuring systems, additive manufacturing technologies and industrial equipment aligned with your application and technical requirements.
                     </p>
 
                     {/* Call to Action Buttons (UX & SEO: Critical for conversion) */}
@@ -117,7 +117,7 @@ const ServicesHero: React.FC = () => {
                             href="/contact"
                             className="group flex items-center justify-center px-8 py-4 font-semibold text-lg bg-red-600 text-white rounded-xl transition-all duration-300 hover:bg-red-700 shadow-lg red-glow-shadow focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-500 max-w-xs sm:max-w-none mx-auto sm:mx-0"
                         >
-                            Start Your Project
+                            Request a Quotation
                             <ArrowRight className="ml-3 w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
                         </Link>
                         
@@ -127,7 +127,7 @@ const ServicesHero: React.FC = () => {
                     {/* Social Proof (Accessibility: Use an ARIA role) */}
                     <div className="flex items-center space-x-3 text-sm pt-8 justify-center lg:justify-start" role="note" aria-label="Social proof statistic">
                         <p className="font-light">
-                            <span className="font-semibold text-white">500+</span> people & brands have used our services
+                            <span className="font-semibold text-white">RFQ</span> based technical and commercial evaluation
                         </p>
                     </div>
                 </div>
@@ -138,19 +138,19 @@ const ServicesHero: React.FC = () => {
                     {/* Added isPrimary=true for the highest value card for a nice visual accent */}
                     <StatCard 
                         icon={TrendingUp} 
-                        value="98%" 
-                        label="Client Satisfaction" 
+                        value="CNC" 
+                        label="Precision Machining" 
                         isPrimary={true}
                     />
                     <StatCard 
                         icon={BarChart3} 
-                        value="200+" 
-                        label="Projects Completed" 
+                        value="CMM" 
+                        label="Precision Metrology" 
                     />
                     <StatCard 
                         icon={Users} 
-                        value="50+" 
-                        label="Expert Teams" 
+                        value="3D" 
+                        label="Additive Manufacturing" 
                     />
                 </div>
             </div>

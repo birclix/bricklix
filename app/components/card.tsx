@@ -17,35 +17,35 @@ interface CardData {
 const cardData: CardData[] = [
   {
     id: 1,
-    title: "Advanced Analytics",
-    description: "Unlock powerful insights with our comprehensive analytics platform that transforms your data into actionable intelligence.",
+    title: "CNC Machining",
+    description: "Vertical machining centres, CNC milling machines and precision turning systems for industrial manufacturing.",
     image: "/7.jpg",
-    imageAlt: "Analytics dashboard",
-    tag: "Data Science"
+    imageAlt: "Illustrative technology image",
+    tag: "CNC"
   },
   {
     id: 2,
-    title: "Cloud Infrastructure",
-    description: "Scalable cloud solutions designed to grow with your business while maintaining peak performance and security.",
+    title: "Precision Metrology",
+    description: "Coordinate measuring machines, probing systems and dimensional inspection solutions.",
     image: "/8.jpg",
-    imageAlt: "Cloud infrastructure",
-    tag: "DevOps"
+    imageAlt: "Illustrative technology image",
+    tag: "CMM"
   },
   {
     id: 3,
-    title: "AI Integration",
-    description: "Seamlessly integrate artificial intelligence into your workflow to automate processes and enhance decision-making.",
+    title: "Additive Manufacturing",
+    description: "Industrial and professional 3D printers, scanning systems, resins and filaments.",
     image: "/9.jpg",
-    imageAlt: "AI technology",
-    tag: "Machine Learning"
+    imageAlt: "Illustrative technology image",
+    tag: "3D Printing"
   },
   {
     id: 4,
-    title: "Security Solutions",
-    description: "Enterprise-grade security measures that protect your digital assets while ensuring compliance and peace of mind.",
+    title: "Engineering Equipment",
+    description: "CNC simulation, workshop accessories, tooling and project-specific industrial supplies.",
     image: "/10.jpg",
-    imageAlt: "Security systems",
-    tag: "Cybersecurity"
+    imageAlt: "Illustrative technology image",
+    tag: "Industrial Supply"
   }
 ];
 
@@ -121,7 +121,7 @@ const SpotlightCardsSection = () => {
             </Link>
           </div>
           <p className="text-gray-200 font-light text-lg max-w-2xl mx-auto">
-            Discover how our cutting-edge technologies can transform your business and drive unprecedented growth.
+            Explore our range of machinery, precision technologies and industrial equipment, sourced to your technical requirements.
           </p>
         </div>
 

@@ -4,7 +4,7 @@ import React from "react";
 // Removed useState and all click/state logic for 100% performance
 
 // --- Data Structure ---
-type TierName = "Basic Assurance" | "Premium Support" | "Enterprise Custom";
+type TierName = "Equipment Supply" | "Supply & Installation" | "Turnkey Scope";
 
 interface ServiceTier {
   name: TierName;
@@ -16,44 +16,44 @@ interface ServiceTier {
 
 // Full list of all potential features (Features will become the rows of the table)
 const allFeatures = [
-  "24/7 Monitoring",
-  "Monthly Security Patches",
-  "99.5% Uptime Guarantee",
-  "Basic Incident Response",
-  "Web & DNS Management",
-  "Real-time Threat Detection",
-  "Cloud Infrastructure Optimization",
-  "Proactive Code Review",
-  "24/7 Dedicated Engineer",
-  "Full Disaster Recovery Plan",
+  "Technical specification review",
+  "Manufacturer evaluation",
+  "Commercial quotation",
+  "Delivery coordination",
+  "Equipment documentation",
+  "Installation coordination",
+  "Commissioning support",
+  "Operator training",
+  "Project-specific technical support",
+  "Agreed warranty service coordination",
 ];
 
 const serviceTiers: ServiceTier[] = [
   // IMPORTANT: Ordered for logical comparison (lowest to highest)
   {
-    name: "Basic Assurance",
-    tagline: "Best for beginners who want to explore the platform.",
+    name: "Equipment Supply",
+    tagline: "Equipment sourcing and delivery.",
     style: "default",
     excludedFeatures: [
-      "Real-time Threat Detection",
-      "Cloud Infrastructure Optimization",
-      "Proactive Code Review",
-      "24/7 Dedicated Engineer",
-      "Full Disaster Recovery Plan",
+      "Installation coordination",
+      "Commissioning support",
+      "Operator training",
+      "Project-specific technical support",
+      "Agreed warranty service coordination",
     ],
   },
   {
-    name: "Premium Support",
-    tagline: "Perfect for professionals who need advanced tools.",
+    name: "Supply & Installation",
+    tagline: "Equipment supply with agreed implementation support.",
     style: "gradient", // Highlighted style for the middle/recommended tier
     excludedFeatures: [
-      "24/7 Dedicated Engineer",
-      "Full Disaster Recovery Plan",
+      "Project-specific technical support",
+      "Agreed warranty service coordination",
     ],
   },
   {
-    name: "Enterprise Custom",
-    tagline: "For businesses and power users who want it all.",
+    name: "Turnkey Scope",
+    tagline: "Project-specific scope and support.",
     style: "default",
     excludedFeatures: [],
   },
@@ -183,7 +183,7 @@ export default function ComparisonPricingTable() {
         
         <div className="text-center mt-12">
             <p className="text-stone-400 text-sm italic">
-                Note: The Enterprise Custom tier is highly flexible and includes additional features not listed here.
+                Note: The Turnkey Scope tier is highly flexible and includes additional features not listed here.
             </p>
         </div>
 

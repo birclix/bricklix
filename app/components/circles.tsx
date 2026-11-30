@@ -68,43 +68,43 @@ const AgendaSection = () => {
     const agendaSteps = [
         {
             title: "Requirements Survey",
-            subtitle: "Confluence, Miro: Define project scope and documentation.",
+            subtitle: "Review technical specifications and the intended application.",
             color: "from-yellow-400 to-yellow-500",
             bgColor: "bg-yellow-50",
             borderColor: "border-yellow-300"
         },
         {
-            title: "UX Design",
-            subtitle: "Acceptance Criteria: User flows, wireframes, and sitemaps.",
+            title: "Technical Evaluation",
+            subtitle: "Assess machine capacity, accuracy and compliance.",
             color: "from-yellow-400 to-yellow-500",
             bgColor: "bg-yellow-50",
             borderColor: "border-yellow-300"
         },
         {
-            title: "UI Design",
-            subtitle: "Figma: Visual design, branding, and interactive prototypes.",
+            title: "Manufacturer Selection",
+            subtitle: "Compare manufacturer configurations and options.",
             color: "from-orange-400 to-orange-500",
             bgColor: "bg-orange-100",
             borderColor: "border-orange-300",
             highlight: true
         },
         {
-            title: "Architecture",
-            subtitle: "MVC, MVVM, Clean: Choosing the right scalable system design.",
+            title: "Commercial Quotation",
+            subtitle: "Agree pricing, scope, warranty and delivery.",
             color: "from-yellow-400 to-yellow-500",
             bgColor: "bg-yellow-50",
             borderColor: "border-stone-300"
         },
         {
-            title: "Development",
-            subtitle: "React, Node.js or PHP Laravel, Express, MongoDB: Clean, documented code.",
+            title: "Supply Coordination",
+            subtitle: "Coordinate sourcing, logistics and delivery.",
             color: "from-yellow-400 to-yellow-500",
             bgColor: "bg-yellow-50",
             borderColor: "border-stone-300"
         },
         {
-            title: "Quality Assurance",
-            subtitle: "Selenium, Jest/ts, Postman: Comprehensive testing and validation.",
+            title: "Installation & Support",
+            subtitle: "Arrange commissioning and training as agreed.",
             color: "from-yellow-400 to-yellow-500",
             bgColor: "bg-yellow-50",
             borderColor: "border-stone-300"
@@ -143,7 +143,7 @@ const AgendaSection = () => {
                             <div className="space-y-4 lg:space-y-6">
                                 <div className="inline-flex items-center px-3 py-1 lg:px-4 lg:py-2 bg-red-100 text-red-600 rounded-full text-xs lg:text-sm font-medium">
                                     <CheckCircle className="w-3 h-3 lg:w-4 lg:h-4 mr-2" />
-                                    Our Agendas Before We Offer You Any Services
+                                    Our Approach to Equipment Procurement
                                 </div>
 
                                 <h2 className="text-3xl sm:text-4xl lg:text-6xl font-extrabold text-stone-50 leading-snug lg:leading-tight">
@@ -155,7 +155,7 @@ const AgendaSection = () => {
                                 </h2>
 
                                 <p className="text-stone-400 text-base lg:text-xl leading-relaxed">
-                                    Our end to end Development Cycle
+                                    Our end to end Procurement Cycle
                                     <ArrowRight className="inline-block w-4 h-4 lg:w-6 lg:h-6 ml-2 text-red-500" />
                                 </p>
 

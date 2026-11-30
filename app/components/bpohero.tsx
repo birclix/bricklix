@@ -107,7 +107,7 @@ export default function HeroPortfolioSection() {
                     className="inline-flex items-center gap-2.5 bg-stone-900/40 border border-stone-800/80 rounded-full px-4 py-1.5 text-xs uppercase tracking-wider text-red-500 font-medium mb-10 backdrop-blur-sm"
                 >
                   
-                    Next-Gen Global Architecture
+                    Strategic Industrial Procurement
                 </motion.div>
 
                 {/* Main Heading */}
@@ -117,8 +117,8 @@ export default function HeroPortfolioSection() {
                     transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
                     className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight uppercase leading-[1.05] mb-8 text-stone-50"
                 >
-                    Outsource <span className="text-red-700">Smarter.</span><br />
-                    Operate <span className="text-stone-500">Leaner.</span>
+                    Source <span className="text-red-700">Smarter.</span><br />
+                    Deliver <span className="text-stone-500">Better.</span>
                 </motion.h1>
 
                 {/* Paragraph Description */}
@@ -128,8 +128,7 @@ export default function HeroPortfolioSection() {
                     transition={{ duration: 0.8, delay: 0.2 }}
                     className="max-w-2xl mx-auto text-stone-400 text-base sm:text-lg font-normal leading-relaxed mb-12"
                 >
-                    Bricklix engineered a unified platform fusing elite offshore talent, advanced AI automations, 
-                    and premium software engineering across the U.S., Europe, Middle East, and Pakistan.
+                    Bricklix coordinates industrial equipment procurement, technical evaluation, manufacturer selection and delivery for institutional and commercial requirements across Pakistan.
                 </motion.p>
 
                 

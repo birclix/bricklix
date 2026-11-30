@@ -21,73 +21,73 @@ export default function BpoServices() {
   const services: ServiceItem[] = [
     {
       id: 'customer-support',
-      title: 'Customer Support',
+      title: 'Equipment sourcing',
       icon: <Headphones className="w-6 h-6 text-indigo-400" />,
-      description: '24/7 seamless omnichannel support to keep your customers delighted and loyal.',
-      features: ['Inbound/outbound calls', 'Email & live chat', 'Complaint resolution', 'Order follow-up']
+      description: 'Machinery selection aligned with your technical specifications.',
+    features: ["CNC machining","CMM systems","3D printers","Engineering equipment"]
     },
     {
       id: 'virtual-assistants',
-      title: 'Virtual Assistants',
+      title: 'Technical review',
       icon: <UserCheck className="w-6 h-6 text-purple-400" />,
-      description: 'High-caliber administrative experts to streamline your day-to-day workflow.',
-      features: ['Scheduling & calendar', 'Inbox management', 'CRM updates', 'Research & documents']
+      description: 'Assess configurations and requirements against the intended application.',
+    features: ["Capacity","Accuracy","Controllers","Options"]
     },
     {
       id: 'sales-lead-gen',
-      title: 'Sales & Lead Generation',
+      title: 'Supplier evaluation',
       icon: <TrendingUp className="w-6 h-6 text-pink-400" />,
-      description: 'Aggressive pipeline growth driven by trained offshore sales professionals.',
-      features: ['Cold calling', 'Lead qualification', 'Appointment setting', 'Pipeline follow-up']
+      description: 'Compare technical and commercial proposals.',
+    features: ["Manufacturer options","Scope comparison","Documentation","Delivery terms"]
     },
     {
       id: 'back-office',
-      title: 'Back-Office Operations',
+      title: 'Tender support',
       icon: <Database className="w-6 h-6 text-blue-400" />,
-      description: 'Error-free data management and repetitive processing scaled instantly.',
-      features: ['Data entry', 'Document processing', 'Reporting & records', 'Online research']
+      description: 'Specification-led procurement for institutions.',
+    features: ["Compliance review","RFQ preparation","Technical comparison","Commercial offer"]
     },
     {
       id: 'real-estate',
-      title: 'Real Estate Support',
+      title: 'Import coordination',
       icon: <Home className="w-6 h-6 text-emerald-400" />,
-      description: 'End-to-end coordination keeping agents on the field and deals closing.',
-      features: ['Property research', 'CRM & cold calling', 'Listing management', 'Transaction coordination']
+      description: 'Coordinate equipment sourcing and delivery.',
+    features: ["Supplier coordination","Shipping","Logistics","Delivery location"]
     },
     {
       id: 'healthcare',
-      title: 'Healthcare & Professional',
+      title: 'Installation',
       icon: <HeartPulse className="w-6 h-6 text-rose-400" />,
-      description: 'HIPAA-compliant, empathetic support handling critical medical administration.',
-      features: ['Patient scheduling', 'Intake & verification', 'Insurance follow-up', 'Admin processing']
+      description: 'Arrange agreed installation and commissioning.',
+    features: ["Site readiness","Installation scope","Commissioning","Acceptance"]
     },
     {
       id: 'ecommerce',
-      title: 'E-Commerce Support',
+      title: 'Training',
       icon: <ShoppingCart className="w-6 h-6 text-amber-400" />,
-      description: 'Keep your digital storefront running flawlessly around the clock.',
-      features: ['Product listings', 'Order processing', 'Returns & refunds', 'Inventory & marketplaces']
+      description: 'Arrange operator training according to the agreed scope.',
+    features: ["Operation","Safety","Maintenance basics","Training schedule"]
     },
     {
       id: 'finance-admin',
-      title: 'Finance & Admin',
+      title: 'Commercial coordination',
       icon: <Landmark className="w-6 h-6 text-cyan-400" />,
-      description: 'Tight, compliant, and transparent back-end financial management.',
-      features: ['Invoice processing', 'Bookkeeping', 'Payment tracking', 'Expense reporting']
+      description: 'Clearly defined equipment quotation terms.',
+    features: ["Pricing","Payment terms","Delivery","Warranty"]
     },
     {
       id: 'tax-filing',
-      title: 'Tax Filing & Returns',
+      title: 'Accessories & materials',
       icon: <FileText className="w-6 h-6 text-violet-400" />,
-      description: 'Meticulous documentation and preparation to ensure seamless compliance.',
-      features: ['Tax preparation support', 'Filing assistance', 'Returns processing', 'Compliance tracking']
+      description: 'Source complementary accessories and consumables.',
+    features: ["Tooling","Chip handling","Filaments","Resins"]
     },
     {
       id: 'it-bpo',
-      title: 'IT BPO',
+      title: 'After-sales support',
       icon: <Server className="w-6 h-6 text-teal-400" />,
-      description: 'Technical problem-solvers keeping your internal and external software live.',
-      features: ['Help desk', 'Technical support', 'Application support', 'Tier 1/2 troubleshooting']
+      description: 'Coordinate manufacturer and contract-specific support.',
+    features: ["Warranty","Service requests","Spare parts","Technical assistance"]
     }
   ];
 
@@ -105,10 +105,10 @@ export default function BpoServices() {
             ⚡ Flagship Solution
           </span>
           <h2 className="text-4xl md:text-6xl font-black tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent mb-6">
-            Managed BPO Services
+            Industrial Procurement Services
           </h2>
           <p className="text-lg md:text-xl text-slate-400 leading-relaxed">
-            Dependable, highly trained, cost-efficient offshore teams that run your daily operations—<span className="text-white font-medium">minus the overhead</span> of hiring, infrastructure, HR, and overhead supervision.
+            A specification-led sourcing approach—<span className="text-white font-medium">from technical evaluation</span> to equipment delivery and implementation support.
           </p>
         </div>
 
@@ -165,13 +165,13 @@ export default function BpoServices() {
         {/* Global CTA Banner */}
         <div className="mt-16 rounded-3xl p-8 md:p-12 bg-gradient-to-r from-red-950/40 via-amber-950/20 to-amber-900/40 border border-indigo-500/20 backdrop-blur-md flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
           <div>
-            <h4 className="text-xl md:text-2xl font-bold text-white mb-2">Ready to scale without the headache?</h4>
-            <p className="text-slate-400 max-w-xl text-sm md:text-base">Let’s map out a dedicated, cost-efficient offshore structure custom-built for your specific operational workflow.</p>
+            <h4 className="text-xl md:text-2xl font-bold text-white mb-2">Ready to source your next machine?</h4>
+            <p className="text-slate-400 max-w-xl text-sm md:text-base">Share your technical requirements and we will assess suitable sourcing options.</p>
           </div>
           
           <Link href="/contact" passHref>
   <button className="px-8 py-4 bg-white text-slate-950 rounded-2xl font-bold shadow-lg hover:bg-slate-100 hover:shadow-xl hover:shadow-indigo-500/10 active:scale-[0.98] transition-all whitespace-nowrap">
-    Build Your 
+    Request a Quote
   </button>
 </Link>
         </div>
