@@ -23,13 +23,6 @@ const credits = [
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
   },
   {
-    "title": "Industrial production line operating in a large modern factory.jpg",
-    "author": "Nenad Stojković (Shixart1985)",
-    "license": "CC BY 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Industrial_production_line_operating_in_a_large_modern_factory.jpg",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
-  },
-  {
     "title": "Workers operating machinery in a factory setting.jpg",
     "author": "Nenad Stojković (Shixart1985)",
     "license": "CC BY 2.0",
@@ -63,13 +56,6 @@ const credits = [
     "license": "Public domain (US government work)",
     "source": "https://commons.wikimedia.org/wiki/File:20201119-TFAA-LSC-0052-CLIP.webm",
     "licenseUrl": null
-  },
-  {
-    "title": "Assembly line.webm",
-    "author": "See original file for creator",
-    "license": "CC BY 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Assembly_line.webm",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   {
     "title": "Armadas-assembly-timelapse.webm",
@@ -434,6 +420,13 @@ const credits = [
     "license": "CC BY 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Close_view_of_a_robotic_arm_with_a_precision_tool_in_a_modern_manufacturing_facility.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  {
+    "title": "CMM precision inspection — Industries hero",
+    "author": "AI-generated for Bricklix using Higgsfield",
+    "license": "Illustrative generated footage, not an actual Bricklix installation",
+    "source": "https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261130_204032_db1a8f7d-8a0a-46f7-a957-b04547eeac3a.mp4",
+    "licenseUrl": null
   }
 ];
 export default function ImageCredits(){return <section className="bg-black text-white min-h-screen px-6 py-28"><div className="max-w-4xl mx-auto"><h1 className="text-4xl md:text-6xl font-light mb-6">Image <span className="text-red-500">credits</span></h1><p className="text-gray-300 mb-10">Illustrative industrial photography and footage, not Bricklix-owned facilities or delivered installations. Media is scaled or cropped responsively, and hero footage is muted and looped. The original file pages provide full creator and licensing information.</p><ul className="space-y-6">{credits.map(item=><li key={item.title} className="border-b border-white/10 pb-5"><a href={item.source} className="text-white underline underline-offset-4" target="_blank" rel="noreferrer">{item.title}</a><p className="text-gray-400">{item.author} · {item.licenseUrl ? <a href={item.licenseUrl} target="_blank" rel="noreferrer" className="underline">{item.license}</a> : item.license}</p></li>)}</ul></div></section>}

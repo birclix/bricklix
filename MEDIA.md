@@ -4,13 +4,11 @@ Each distinct section uses its own source file. A hero poster may be reused sole
 - Close up view of industrial machine part with cooling system.jpg — https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Close_up_view_of_industrial_machine_part_with_cooling_system.jpg/960px-Close_up_view_of_industrial_machine_part_with_cooling_system.jpg
 - Machinery setup at a manufacturing facility.jpg — https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Machinery_setup_at_a_manufacturing_facility.jpg/960px-Machinery_setup_at_a_manufacturing_facility.jpg
 - Warehouse interior showcasing organized shelving and packages.jpg — https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Warehouse_interior_showcasing_organized_shelving_and_packages.jpg/960px-Warehouse_interior_showcasing_organized_shelving_and_packages.jpg
-- Industrial production line operating in a large modern factory.jpg — https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Industrial_production_line_operating_in_a_large_modern_factory.jpg/960px-Industrial_production_line_operating_in_a_large_modern_factory.jpg
 - Workers operating machinery in a factory setting.jpg — https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Workers_operating_machinery_in_a_factory_setting.jpg/960px-Workers_operating_machinery_in_a_factory_setting.jpg
 - Worker interacts with machine control panel in a manufacturing facility.jpg — https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Worker_interacts_with_machine_control_panel_in_a_manufacturing_facility.jpg/960px-Worker_interacts_with_machine_control_panel_in_a_manufacturing_facility.jpg
 - CNC lathe.webm — https://upload.wikimedia.org/wikipedia/commons/8/86/CNC_lathe.webm
 - Timelapse of Bambu Lab X1 Carbon printing in ABS filament.webm — https://upload.wikimedia.org/wikipedia/commons/9/9e/Timelapse_of_Bambu_Lab_X1_Carbon_printing_in_ABS_filament.webm
 - 20201119-TFAA-LSC-0052-CLIP.webm — https://upload.wikimedia.org/wikipedia/commons/c/c0/20201119-TFAA-LSC-0052-CLIP.webm
-- Assembly line.webm — https://upload.wikimedia.org/wikipedia/commons/a/a4/Assembly_line.webm
 - Armadas-assembly-timelapse.webm — https://upload.wikimedia.org/wikipedia/commons/9/98/Armadas-assembly-timelapse.webm
 - 3D-printing.webm — https://upload.wikimedia.org/wikipedia/commons/a/a8/3D-printing.webm
 - CNC milling machine.jpg — https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/CNC_milling_machine.jpg/960px-CNC_milling_machine.jpg
@@ -63,3 +61,4 @@ Each distinct section uses its own source file. A hero poster may be reused sole
 - Machine prepares materials for processing at a manufacturing facility.jpg — https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Machine_prepares_materials_for_processing_at_a_manufacturing_facility.jpg/960px-Machine_prepares_materials_for_processing_at_a_manufacturing_facility.jpg
 - Control panel of a robotic arm in a factory.jpg — https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Control_panel_of_a_robotic_arm_in_a_factory.jpg/960px-Control_panel_of_a_robotic_arm_in_a_factory.jpg
 - Close view of a robotic arm with a precision tool in a modern manufacturing facility.jpg — https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Close_view_of_a_robotic_arm_with_a_precision_tool_in_a_modern_manufacturing_facility.jpg/960px-Close_view_of_a_robotic_arm_with_a_precision_tool_in_a_modern_manufacturing_facility.jpg
+- CMM precision inspection (AI-generated, Industries hero only) — https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261130_204032_db1a8f7d-8a0a-46f7-a957-b04547eeac3a.mp4

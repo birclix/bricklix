@@ -115,16 +115,16 @@ export default function PortfolioCarousel() {
     return (
         <div className="relative min-h-screen bg-black text-white pt-20 pb-16 overflow-hidden">
             {/* 1. Background Video Element */}
-            <video poster="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Industrial_production_line_operating_in_a_large_modern_factory.jpg/960px-Industrial_production_line_operating_in_a_large_modern_factory.jpg"
+            <video preload="auto"
                 autoPlay
                 loop
                 muted
                 playsInline
                 className="absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto object-cover transform -translate-x-1/2 -translate-y-1/2 z-0 opacity-100"
                 aria-hidden="true"
-                style={{ filter: "brightness(1.35) saturate(1.05)" }}
+                style={{ filter: "brightness(1.15) saturate(1.05)" }}
             >
-                <source src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Assembly_line.webm" type="video/webm" />
+                <source src="https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261130_204032_db1a8f7d-8a0a-46f7-a957-b04547eeac3a.mp4" type="video/mp4" />
                 Your browser does not support the video tag.
             </video>
 
