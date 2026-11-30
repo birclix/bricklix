@@ -86,8 +86,9 @@ export default function HeroPortfolioSection() {
                 loop
                 muted
                 playsInline
-                className="absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto object-cover transform -translate-x-1/2 -translate-y-1/2 z-0 opacity-75"
+                className="absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto object-cover transform -translate-x-1/2 -translate-y-1/2 z-0 opacity-100"
                 aria-hidden="true"
+                style={{ filter: "brightness(1.6) saturate(1.05)" }}
             >
                 <source src="https://upload.wikimedia.org/wikipedia/commons/c/c0/20201119-TFAA-LSC-0052-CLIP.webm" type="video/webm" />
                 Your browser does not support the video tag.
@@ -95,7 +96,7 @@ export default function HeroPortfolioSection() {
 
             {/* Compressed Premium Chroma Ambient Radial Aura */}
             <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-red-900/10 blur-[140px] rounded-full pointer-events-none mix-blend-screen z-10" />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/25 to-black/55 z-10" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/25 z-10" />
 
             {/* Content Container */}
             <div className="w-full max-w-7xl mx-auto text-center relative z-20">
@@ -115,10 +116,10 @@ export default function HeroPortfolioSection() {
                     initial={{ opacity: 0, y: 25 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                    className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight uppercase leading-[1.05] mb-8 text-stone-50"
+                    className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight uppercase leading-[1.05] mb-8 text-stone-50 drop-shadow-lg"
                 >
-                    Source <span className="text-red-700">Smarter.</span><br />
-                    Deliver <span className="text-stone-500">Better.</span>
+                    Source <span className="text-red-500 drop-shadow-lg">Smarter.</span><br />
+                    Deliver <span className="text-stone-200 drop-shadow-lg">Better.</span>
                 </motion.h1>
 
                 {/* Paragraph Description */}
@@ -126,7 +127,7 @@ export default function HeroPortfolioSection() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ duration: 0.8, delay: 0.2 }}
-                    className="max-w-2xl mx-auto text-stone-400 text-base sm:text-lg font-normal leading-relaxed mb-12"
+                    className="max-w-2xl mx-auto text-stone-100 drop-shadow-lg text-base sm:text-lg font-normal leading-relaxed mb-12"
                 >
                     Bricklix coordinates industrial equipment procurement, technical evaluation, manufacturer selection and delivery for institutional and commercial requirements across Pakistan.
                 </motion.p>

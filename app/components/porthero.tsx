@@ -120,21 +120,22 @@ export default function PortfolioCarousel() {
                 loop
                 muted
                 playsInline
-                className="absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto object-cover transform -translate-x-1/2 -translate-y-1/2 z-0 opacity-80"
+                className="absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto object-cover transform -translate-x-1/2 -translate-y-1/2 z-0 opacity-100"
                 aria-hidden="true"
+                style={{ filter: "brightness(1.35) saturate(1.05)" }}
             >
                 <source src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Assembly_line.webm" type="video/webm" />
                 Your browser does not support the video tag.
             </video>
 
             {/* Optional: Dark Overlay on Video for better text readability */}
-            <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/20 to-black/55 z-10" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/30 z-10" />
 
             {/* Content Container (z-20 to ensure it's above the video and overlay) */}
             <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Hero Content */}
                 <div className="text-center pt-20 pb-20 md:pt-28 md:pb-32">
-                    <h1 className="text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight mb-6">
+                    <h1 className="text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight mb-6 drop-shadow-lg">
                         <span className="text-red-500">/</span>Advancing Industry,
                     </h1>
                     <h2 className="text-3xl sm:text-5xl lg:text-6xl font-light text-stone-300">

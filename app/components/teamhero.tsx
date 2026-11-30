@@ -76,7 +76,8 @@ export default function TeamFamilySection() {
                 loop
                 muted
                 playsInline
-                className="absolute inset-0 w-full h-full object-cover opacity-65 grayscale"
+                className="absolute inset-0 w-full h-full object-cover opacity-95"
+                style={{ filter: "brightness(1.25)" }}
             // ! IMPORTANT: Replace this with the actual path to your video file
             // I suggest using a subtle, abstract, or tech-themed video.
             >

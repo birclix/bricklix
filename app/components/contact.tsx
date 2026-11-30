@@ -304,8 +304,8 @@ export default function App() {
 
     return (
         <section className="relative min-h-screen py-16 md:py-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-black font-inter">
-            <video aria-hidden="true" autoPlay loop muted playsInline preload="metadata" poster="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Worker_interacts_with_machine_control_panel_in_a_manufacturing_facility.jpg/960px-Worker_interacts_with_machine_control_panel_in_a_manufacturing_facility.jpg" className="absolute inset-0 w-full h-full object-cover opacity-65 pointer-events-none"><source src="https://upload.wikimedia.org/wikipedia/commons/a/a8/3D-printing.webm" type="video/webm" /></video>
-            <div className={`absolute inset-0 transition-all duration-1000 ease-in-out ${currentGradient}`} />
+            <video aria-hidden="true" autoPlay loop muted playsInline preload="metadata" poster="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Worker_interacts_with_machine_control_panel_in_a_manufacturing_facility.jpg/960px-Worker_interacts_with_machine_control_panel_in_a_manufacturing_facility.jpg" className="absolute inset-0 w-full h-full object-cover opacity-90 brightness-125 pointer-events-none"><source src="https://upload.wikimedia.org/wikipedia/commons/a/a8/3D-printing.webm" type="video/webm" /></video>
+            <div className={`absolute inset-0 opacity-50 transition-all duration-1000 ease-in-out ${currentGradient}`} />
 
             <div className="absolute inset-0">
                 <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-red-600/20 rounded-full blur-[120px] animate-blob" />
