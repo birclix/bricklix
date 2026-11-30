@@ -8,15 +8,14 @@ import CTASection from "./components/Scale";
 import TestimonialsSection from "./components/testimonial";
 import FAQsSection from "./components/Faqs";
 import TextLoop from "./components/textloop";
-import Chatbot from "./components/chatbot";
 import BPOCTA from "./components/bpoCta";
 
 export const metadata: Metadata = {
   title: "Home",
-  description: "Transform your business with innovative digital solutions, cutting-edge technology, and expert development services. From web development to AI integration, we deliver results.",
+  description: "Industrial machinery, precision metrology, additive manufacturing and strategic procurement in Pakistan.",
   openGraph: {
-    title: "Bricklix | Strategic Technology For Intelligent Growth",
-    description: "Transform your business with innovative digital solutions, cutting-edge technology, and expert development services.",
+    title: "Bricklix | Industrial Equipment & Engineering Procurement",
+    description: "Industrial machinery and engineering procurement for public and private sector requirements.",
     url: "https://www.bricklix.com",
   },
 };
@@ -32,8 +31,7 @@ export default function Home() {
       <CTASection />
       <TestimonialsSection />
       <FAQsSection />
-      <Chatbot />
-      <TextLoop texts={['Future-Proof Architecture Scalability Built-In Transparent Processes Exceptional Performance Security First Results-Driven Partnership Innovation Delivered Custom Solutions']} />
+      <TextLoop texts={['Precision Machining Coordinate Metrology Additive Manufacturing Technical Sourcing Global Procurement Industrial Equipment Installation Operator Training']} />
     </>
   );
 }

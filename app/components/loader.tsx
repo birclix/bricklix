@@ -7,7 +7,7 @@ export default function LoadingScreen() {
     const [isLoaded, setIsLoaded] = useState(false);
     const [isMounted, setIsMounted] = useState(false);
 
-    const services = ['ai.', 'web.', 'app.', 'cloud.', 'mobile.', 'design.'];
+    const services = ['cnc.', 'metrology.', '3d printing.', 'procurement.', 'engineering.', 'precision.'];
 
     useEffect(() => {
         setIsMounted(true);
@@ -15,7 +15,7 @@ export default function LoadingScreen() {
         // Cycle through services
         const serviceInterval = setInterval(() => {
             setCurrentService((prev) => (prev + 1) % services.length);
-        }, 500);
+        }, 300);
 
         // Fade out loading screen after 3.5 seconds
         const loadTimer = setTimeout(() => {
@@ -63,7 +63,7 @@ export default function LoadingScreen() {
                 {/* Service Text with blinking effect */}
                 <div className="text-reveal">
                     <div className="h-12 flex items-center justify-center">
-                        <span className="text-3xl font-bold text-white tracking-wider service-blink">
+                        <span className="text-2xl sm:text-3xl font-bold text-white tracking-wide service-blink text-center px-4">
                             {services[currentService]}
                         </span>
                     </div>
@@ -123,9 +123,12 @@ export default function LoadingScreen() {
         }
 
         .service-blink {
-          animation: service-blink 0.5s ease-in-out infinite;
+          animation: service-blink 0.3s ease-in-out infinite;
         }
 
+        @media (prefers-reduced-motion: reduce) {
+          .logo-reveal, .text-reveal, .service-blink { animation: none; opacity: 1; transform: none; }
+        }
         .animation-delay-200 {
           animation-delay: 0.2s;
         }

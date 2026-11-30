@@ -14,28 +14,28 @@ interface FAQData {
 const faqsData: FAQData[] = [
   {
     id: 1,
-    question: "What services does Bricklix offer?",
-    answer: "At Bricklix, we specialize in digital creation that ignites passion and innovation. Our core services include custom software development, AI model integration, UI/UX design, web and mobile app development, branding, and digital illustrations. Whether you’re a startup or a scaling enterprise, we tailor each solution to your goals — no cookie-cutter work here."
+    question: "What equipment does Bricklix supply?",
+    answer: "We source CNC milling and turning machines, coordinate measuring machines, 3D printers, scanning technologies, industrial accessories and project-specific engineering equipment."
   },
   {
     id: 2,
-    question: "How does Bricklix approach new client projects?",
-    answer: "We start with deep discovery sessions to understand your vision, goals, and challenges. From there, we build a custom roadmap — from concept to execution — ensuring you’re involved at every step. Our process blends creativity with precision, keeping your product not just functional, but unforgettable."
+    question: "How does Bricklix approach an RFQ?",
+    answer: "We review your technical specifications, evaluate suitable manufacturer options and prepare a quotation covering the agreed equipment, delivery and commercial terms."
   },
   {
     id: 3,
     question: "What industries does Bricklix work with?",
-    answer: "Our team thrives on diversity. We’ve worked across tech, education, fashion, gaming, design, and AI-driven industries. But truth be told — we don’t limit ourselves. If your project has innovation written all over it, we’re in."
+    answer: "We serve industrial manufacturers, public sector institutions, engineering organisations, educational facilities and commercial businesses in Pakistan."
   },
   {
     id: 4,
-    question: "How long does it take to complete a project?",
-    answer: "Timelines depend on the project’s scope and complexity. A standard web design might take 2–4 weeks, while full-scale applications or AI systems can range from 2–6 months. We always provide a transparent timeline and regular progress updates, so you’re never left in the dark."
+    question: "What are your delivery timelines?",
+    answer: "Delivery depends on the model, configuration, stock and shipping arrangements. Timelines are specified in each quotation."
   },
   {
     id: 5,
-    question: "Why should I choose Bricklix over other software agencies?",
-    answer: "Because Bricklix isn’t just about code — it’s about creating digital experiences that inspire. Our blend of artistic creativity, technical precision, and genuine passion makes us stand out. We don’t just deliver projects; we build long-term partnerships fueled by innovation and trust."
+    question: "Do you offer installation, training and warranty?",
+    answer: "Installation, commissioning, operator training and warranty support can be arranged according to the agreed scope and manufacturer terms."
   }
 ];
 

@@ -17,35 +17,35 @@ interface CardData {
 const cardData: CardData[] = [
   {
     id: 1,
-    title: "Advanced Analytics",
-    description: "Unlock powerful insights with our comprehensive analytics platform that transforms your data into actionable intelligence.",
-    image: "/7.jpg",
-    imageAlt: "Analytics dashboard",
-    tag: "Data Science"
+    title: "CNC Machining",
+    description: "Vertical machining centres, CNC milling machines and precision turning systems for industrial manufacturing.",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/CNC_milling_machine.jpg/960px-CNC_milling_machine.jpg",
+    imageAlt: "Illustrative industrial equipment photograph",
+    tag: "CNC"
   },
   {
     id: 2,
-    title: "Cloud Infrastructure",
-    description: "Scalable cloud solutions designed to grow with your business while maintaining peak performance and security.",
-    image: "/8.jpg",
-    imageAlt: "Cloud infrastructure",
-    tag: "DevOps"
+    title: "Precision Metrology",
+    description: "Coordinate measuring machines, probing systems and dimensional inspection solutions.",
+    image: "https://upload.wikimedia.org/wikipedia/commons/3/3d/Coordinate_Measuring_Machines_(5885465714).jpg",
+    imageAlt: "Illustrative industrial equipment photograph",
+    tag: "CMM"
   },
   {
     id: 3,
-    title: "AI Integration",
-    description: "Seamlessly integrate artificial intelligence into your workflow to automate processes and enhance decision-making.",
-    image: "/9.jpg",
-    imageAlt: "AI technology",
-    tag: "Machine Learning"
+    title: "Additive Manufacturing",
+    description: "Industrial and professional 3D printers, scanning systems, resins and filaments.",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/3DprinterPrinting.jpg/960px-3DprinterPrinting.jpg",
+    imageAlt: "Illustrative industrial equipment photograph",
+    tag: "3D Printing"
   },
   {
     id: 4,
-    title: "Security Solutions",
-    description: "Enterprise-grade security measures that protect your digital assets while ensuring compliance and peace of mind.",
-    image: "/10.jpg",
-    imageAlt: "Security systems",
-    tag: "Cybersecurity"
+    title: "Engineering Equipment",
+    description: "CNC simulation, workshop accessories, tooling and project-specific industrial supplies.",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg/960px-Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg",
+    imageAlt: "Illustrative industrial equipment photograph",
+    tag: "Industrial Supply"
   }
 ];
 
@@ -121,7 +121,7 @@ const SpotlightCardsSection = () => {
             </Link>
           </div>
           <p className="text-gray-200 font-light text-lg max-w-2xl mx-auto">
-            Discover how our cutting-edge technologies can transform your business and drive unprecedented growth.
+            Explore our range of machinery, precision technologies and industrial equipment, sourced to your technical requirements.
           </p>
         </div>
 

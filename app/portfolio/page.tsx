@@ -4,14 +4,14 @@ import type { Metadata } from "next";
 import React from 'react';
 import PortHero from "../components/porthero";
 import Projects from "../components/projects";
-import Chatbot from "../components/chatbot"
+
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "Explore our portfolio of 120+ successful projects. See how we've helped businesses across 10+ countries achieve digital transformation and growth.",
+  title: "Industries",
+  description: "Equipment and procurement solutions for industrial manufacturing, institutions, engineering education and commercial requirements.",
   openGraph: {
-    title: "Portfolio | Bricklix",
-    description: "Explore our portfolio of 120+ successful projects across 10+ countries.",
+    title: "Industries | Bricklix",
+    description: "Equipment and procurement solutions for industrial manufacturing, institutions, engineering education and commercial requirements.",
     url: "https://www.bricklix.com/portfolio",
   },
 };
@@ -21,7 +21,7 @@ export default function PortfolioPage() {
         <>
             <PortHero />
             <Projects />
-            <Chatbot />
+
         </>
     );
 }

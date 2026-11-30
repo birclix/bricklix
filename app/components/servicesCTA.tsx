@@ -35,27 +35,27 @@ export default function CTASection() {
                 {/* Main CTA Content Container - Simplified from the original */}
                 <div className="relative p-0 overflow-hidden min-h-[400px]">
                     <p className="text-stone-400 text-center uppercase tracking-widest text-sm mb-4 transition-opacity duration-1000">
-                        Let's Collaborate With Us
+                        Work With Bricklix
                     </p>
 
                     {/* 2. Heading is now a standard <h1> with the text directly inside */}
                     <h1 // Use an h1 for semantic correctness, and pass its styles as className
-                        className={`text-6xl sm:text-7xl md:text-8xl lg:text-[8rem] xl:text-[8rem] font-extrabold text-white text-center leading-none transition-all duration-1200 delay-400 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+                        className={`text-[clamp(2.25rem,9vw,3.75rem)] sm:text-6xl md:text-7xl lg:text-[clamp(4.5rem,8.5vw,8rem)] font-extrabold text-white text-center leading-none transition-all duration-1200 delay-400 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                             }`}
                     >
-                        Ready To Transform Your Digital Presence?
+                        Ready To Advance Your Operations?
                         {/* DecryptedText component has been removed */}
                     </h1>
                     
                     {/* Footer Content and Button - Positioned to the bottom-left and bottom-right */}
-                    <div className="mt-16 flex justify-between items-end pt-12 border-t border-stone-800">
+                    <div className="mt-10 sm:mt-16 flex flex-col sm:flex-row gap-6 justify-between items-start sm:items-end pt-8 sm:pt-12 border-t border-stone-800">
                         {/* Description - Bottom Left */}
                         <div
                             className={`max-w-md transition-all duration-1200 delay-600 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                                 }`}
                         >
                             <p className="text-stone-300 text-base leading-relaxed">
-                                Let's discuss your project and explore how we can help you achieve your business goals
+                                Share your equipment specifications and let us discuss the right sourcing options.
                             </p>
                         </div>
 
@@ -66,7 +66,7 @@ export default function CTASection() {
                         >
                             <Link href="/contact" className="group relative px-6 py-3 bg-red-700 hover:bg-red-800 text-white rounded-lg font-medium text-base transition-all duration-300 hover:shadow-xl hover:shadow-red-700/50 flex items-center">
                                 <span className="relative z-10 flex items-center">
-                                    Book Free Consultation
+                                    Request a Quotation
                                     <ChevronRight className="w-5 h-5 ml-2 group-hover:translate-x-0.5 transition-transform duration-300" />
                                 </span>
                             </Link>
@@ -74,31 +74,29 @@ export default function CTASection() {
                     </div>
                 </div>
 
-                ---
-
                 {/* Community Endorsement - RETAINED AS REQUESTED */}
                 <div
                     className={`mt-12 text-center transition-all duration-1200 delay-1200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                         }`}
                 >
                     <p className="text-stone-500 text-sm mb-8">
-                        Supported and loved by a growing community of developers and creators
+                        Industrial equipment and engineering procurement
                     </p>
                     <div className="flex flex-wrap justify-center gap-12">
                         {/* Community Metric 1: Discord/Slack Members */}
                         <div className="text-center">
-                            <p className="text-3xl font-bold text-white">2,500+</p>
-                            <p className="text-stone-400 text-sm">Community Members</p>
+                            <p className="text-3xl font-bold text-white">CNC</p>
+                            <p className="text-stone-400 text-sm">Precision machining</p>
                         </div>
                         {/* Community Metric 2: Open Source Stars/Forks (e.g., GitHub) */}
                         <div className="text-center">
-                            <p className="text-3xl font-bold text-white">400+</p>
-                            <p className="text-stone-400 text-sm">GitHub Stars/Forks</p>
+                            <p className="text-3xl font-bold text-white">CMM</p>
+                            <p className="text-stone-400 text-sm">Dimensional metrology</p>
                         </div>
                         {/* Call to Action for Trust */}
                         <div className="text-center">
-                            <p className="text-3xl font-bold text-white">Active</p>
-                            <p className="text-stone-400 text-sm">Weekly Development</p>
+                            <p className="text-3xl font-bold text-white">3D</p>
+                            <p className="text-stone-400 text-sm">Additive manufacturing</p>
                         </div>
                     </div>
                     <a

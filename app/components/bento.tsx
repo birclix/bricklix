@@ -1,7 +1,7 @@
 'use client'
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 // 1. PERFORMANCE: Import Next.js Image component for optimization
-import Image from 'next/image'; 
+import Image from 'next/image'; 
 import { Code, Palette, Smartphone, Globe, Database, Shield, Cpu, Cloud, Lock, Zap, Layers, Settings, X, Phone } from 'lucide-react';
 
 const DEFAULT_GLOW_COLOR = '239, 68, 68'; // Red color
@@ -21,16 +21,16 @@ const servicesData = [
     {
         id: 1,
         type: 'text',
-        label: 'Development',
-        title: 'Web Development',
-        description: 'Modern, responsive websites built with latest technologies',
+        label: 'Machining',
+        title: 'CNC Milling',
+        description: 'Vertical machining centres and CNC milling equipment',
         icon: Code,
         span: 'col-span-1 row-span-1',
-        image: '/web.avif',
-        imageAlt: 'An abstract code structure representing modern web development', // SEO/A11y
+        image: 'https://upload.wikimedia.org/wikipedia/commons/f/f0/CNC_Mill_1.jpg',
+        imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600, // PERFORMANCE: Explicit dimensions to prevent CLS
         height: 350,
-        fullDescription: 'We specialize in building high-performance, scalable web applications using modern frameworks like React, Next.js, and TypeScript. Our focus is on clean architecture, seamless user experience, and optimized performance for all devices. We handle everything from single-page applications to complex enterprise solutions.',
+        fullDescription: 'Assess spindle, axis travels, controller, tooling, cutting performance and installation scope against your technical specifications.',
         contactLink: '/contact'
     },
     {
@@ -42,31 +42,31 @@ const servicesData = [
     {
         id: 3,
         type: 'text',
-        label: 'Design',
-        title: 'UI/UX Design',
-        description: 'Beautiful, intuitive interfaces that users love',
+        label: 'Inspection',
+        title: 'Precision Metrology',
+        description: 'Coordinate measuring machines and probing systems',
         icon: Palette,
         span: 'col-span-1 row-span-1',
-        image: '/uiux.avif',
-        imageAlt: 'A palette and color swatches symbolizing creative UI UX design process', // SEO/A11y
+        image: 'https://upload.wikimedia.org/wikipedia/commons/a/a3/Three_VIEW_CMMs.jpg',
+        imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,
-        fullDescription: 'Our design philosophy centers on the user. We create beautiful, intuitive, and accessible user interfaces (UI) and conduct thorough user experience (UX) research to ensure your product is not just attractive, but genuinely easy and enjoyable to use. We deliver prototypes, wireframes, and final design assets.',
+        fullDescription: 'Source CMMs and inspection equipment with probe and accuracy requirements evaluated for the application.',
         contactLink: '/contact' // Example link
     },
     {
         id: 4,
         type: 'text',
-        label: 'Mobile',
-        title: 'Mobile Apps',
-        description: 'Native and cross-platform mobile applications',
+        label: 'Machining',
+        title: 'CNC Turning',
+        description: 'CNC lathes and turning centres',
         icon: Smartphone,
         span: 'col-span-1 row-span-1',
-        image: '/mobile.jpg',
-        imageAlt: 'Multiple mobile phone screens displaying app interfaces', // SEO/A11y
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Small_CNC_Turning_Center.jpg/960px-Small_CNC_Turning_Center.jpg',
+        imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,
-        fullDescription: 'Develop robust, high-quality mobile applications for iOS and Android. Whether you need native performance using Swift/Kotlin or cross-platform efficiency with React Native or Flutter, we deliver apps that leverage device capabilities for a superior mobile experience.',
+        fullDescription: 'Review turning capacity, bed design, tool stations, tailstock and controller options for production requirements.',
         contactLink: '/contact'
     },
     {
@@ -78,46 +78,46 @@ const servicesData = [
     {
         id: 6,
         type: 'text',
-        label: 'Innovation',
-        title: 'Cloud Solutions',
-        description: 'Scalable cloud infrastructure and deployment',
+        label: 'Sourcing',
+        title: 'Industrial Procurement',
+        description: 'Specification-led industrial equipment procurement',
         icon: Database,
         span: 'lg:col-span-2 row-span-1',
-        image: '/cloud.jpg',
-        imageAlt: 'Abstract representation of cloud computing infrastructure and data flow', // SEO/A11y
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Warehouse_filled_with_stacked_pallets_showcasing_efficient_space_usage_during_daytime_operations.jpg/960px-Warehouse_filled_with_stacked_pallets_showcasing_efficient_space_usage_during_daytime_operations.jpg',
+        imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 900,
         height: 350,
-        fullDescription: 'Leverage the power of the cloud (AWS, Azure, GCP) to achieve unmatched scalability, reliability, and cost-efficiency. We provide consultation, migration, and management for cloud infrastructure, ensuring your application is always running optimally.',
+        fullDescription: 'Coordinate manufacturer selection, technical comparison, commercial proposals and delivery arrangements.',
         contactLink: '/contact'
     },
     {
         id: 7,
         type: 'text',
-        label: 'Digital',
-        title: 'Digital Strategy',
-        description: 'Data-driven strategies to grow your presence',
+        label: 'Engineering',
+        title: 'Engineering Equipment',
+        description: 'Industrial and commercial engineering supplies',
         icon: Globe,
         span: 'col-span-1 row-span-1',
-        image: '/digi.jpg',
-        imageAlt: 'Global map with data points and connections, symbolizing digital reach', // SEO/A11y
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Mechanical_equipment_works_on_a_production_line_in_a_factory.jpg/960px-Mechanical_equipment_works_on_a_production_line_in_a_factory.jpg',
+        imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,
-        fullDescription: 'We help define your digital roadmap. From market analysis and audience definition to content strategy and performance measurement, our data-driven approach ensures your digital presence is aligned with your business goals and delivers measurable results.',
+        fullDescription: 'Source workshop machinery and project-specific equipment to meet institutional and manufacturing needs.',
         contactLink: '/contact'
     },
     {
         id: 8,
         type: 'text',
-        label: 'Integration',
-        title: 'API Integration',
-        description: 'Seamless third-party service connections',
+        label: 'Training',
+        title: 'CNC Simulation',
+        description: 'Controller-based CNC simulation systems',
         icon: Settings,
         span: 'col-span-1 row-span-1',
-        image: '/api.avif',
-        imageAlt: 'Interconnected digital nodes, representing API and system integration', // SEO/A11y
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Control_panel_shows_buttons_and_knobs_in_a_machine_workshop.jpg/960px-Control_panel_shows_buttons_and_knobs_in_a_machine_workshop.jpg',
+        imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,
-        fullDescription: 'Integrate your core systems with essential third-party services, payment gateways, and external APIs. We build secure, reliable, and well-documented APIs to ensure seamless communication between different software systems, streamlining your business processes.',
+        fullDescription: 'Evaluate simulator controllers, axis configurations and training objectives for technical education.',
         contactLink: '/contact'
     },
     {
@@ -129,31 +129,31 @@ const servicesData = [
     {
         id: 10,
         type: 'text',
-        label: 'AI/ML',
-        title: 'AI Solutions',
-        description: 'Intelligent automation and machine learning',
+        label: '3D Printing',
+        title: 'Additive Manufacturing',
+        description: 'FDM and resin printing systems',
         icon: Cpu,
         span: 'col-span-1 row-span-1',
-        image: '/ai.jpg',
-        imageAlt: 'A futuristic human brain graphic with digital connections for AI and machine learning', // SEO/A11y
+        image: 'https://upload.wikimedia.org/wikipedia/commons/f/f4/3D_Printing.jpg',
+        imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,
-        fullDescription: 'Harness the power of Artificial Intelligence and Machine Learning to automate tasks, gain deeper insights from data, and create smarter products. Our services include model development, deployment, and integration for solutions like predictive analytics and natural language processing.',
+        fullDescription: 'Source professional 3D printers, post-processing equipment and scanning technologies with application-specific configurations.',
         contactLink: '/contact'
     },
     {
         id: 11,
         type: 'text',
-        label: 'Infrastructure',
-        title: 'DevOps',
-        description: 'CI/CD pipelines and infrastructure automation',
+        label: 'Support',
+        title: 'Installation & Training',
+        description: 'Commissioning and operator training',
         icon: Cloud,
         span: 'col-span-1 row-span-1',
-        image: '/devops.jpeg',
-        imageAlt: 'Flowchart diagram symbolizing Continuous Integration and Continuous Deployment (CI/CD) pipeline', // SEO/A11y
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Worker_operates_a_machine_in_a_workshop_setting.jpg/960px-Worker_operates_a_machine_in_a_workshop_setting.jpg',
+        imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,
-        fullDescription: 'Implement robust DevOps practices, including Continuous Integration and Continuous Deployment (CI/CD), infrastructure as code (IaC), and automated testing. This accelerates your release cycles, improves reliability, and ensures a smooth operational workflow.',
+        fullDescription: 'Arrange installation, commissioning and training in accordance with the agreed scope.',
         contactLink: '/contact'
     },
     {
@@ -165,46 +165,46 @@ const servicesData = [
     {
         id: 13,
         type: 'text',
-        label: 'Security',
-        title: 'Cybersecurity',
-        description: 'Enterprise-grade security solutions',
+        label: 'Accessories',
+        title: 'Industrial Accessories',
+        description: 'Tooling, extraction and chip handling equipment',
         icon: Shield,
         span: 'col-span-1 row-span-1',
-        image: '/cyber.jpeg',
-        imageAlt: 'A digital shield icon representing comprehensive cybersecurity protection', // SEO/A11y
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Precision_equipment_streams_aluminum_on_a_conveyor_line_within_a_busy_industrial_workshop.jpg/960px-Precision_equipment_streams_aluminum_on_a_conveyor_line_within_a_busy_industrial_workshop.jpg',
+        imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,
-        fullDescription: 'Protect your assets with comprehensive cybersecurity services. We offer penetration testing, security audits, compliance checks, and implementation of advanced security protocols to safeguard your application and user data against emerging threats.',
+        fullDescription: 'Evaluate appropriate machine accessories, chip conveyors, extraction systems and consumables.',
         contactLink: '/contact'
     },
     {
         id: 14,
         type: 'text',
-        label: 'Performance',
-        title: 'Optimization',
-        description: 'Speed and performance enhancement',
+        label: 'Digitisation',
+        title: '3D Scanning',
+        description: 'Scanning and reverse engineering equipment',
         icon: Zap,
         span: 'lg:col-span-2 row-span-1',
-        image: '/seo.jpg',
-        imageAlt: 'A graphic representing high-speed data flow and system optimization', // SEO/A11y
+        image: 'https://upload.wikimedia.org/wikipedia/commons/2/26/VIUscan_handheld_3D_scanner_in_use.jpg',
+        imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 900,
         height: 350,
-        fullDescription: 'Maximize your application speed and efficiency. Our optimization services include code profiling, database tuning, caching strategies, and load balancing to ensure your product delivers a fast, seamless experience even under high traffic.',
+        fullDescription: 'Source scanning systems according to accuracy, scanning volume, portability and application requirements.',
         contactLink: '/contact'
     },
     {
         id: 15,
         type: 'text',
-        label: 'Protection',
-        title: 'Data Security',
-        description: 'Secure data storage and encryption',
+        label: 'Materials',
+        title: 'Consumables',
+        description: 'Filaments, resins and maintenance supplies',
         icon: Lock,
         span: 'col-span-1 row-span-1',
-        image: '/data.jpg',
-        imageAlt: 'A digital padlock icon over a secure database, representing data security', // SEO/A11y
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/3D_Printing_Filament_789.jpg/960px-3D_Printing_Filament_789.jpg',
+        imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,
-        fullDescription: 'Ensure the confidentiality and integrity of your sensitive data. We implement industry-leading encryption standards, secure database configurations, and robust access control mechanisms to protect data both at rest and in transit.',
+        fullDescription: 'Select compatible materials and maintenance accessories according to equipment requirements.',
         contactLink: '/contact'
     },
     {
@@ -216,16 +216,16 @@ const servicesData = [
     {
         id: 17,
         type: 'text',
-        label: 'Architecture',
-        title: 'System Design',
-        description: 'Scalable architecture and microservices',
+        label: 'Compliance',
+        title: 'Technical Evaluation',
+        description: 'Technical specification and compliance review',
         icon: Layers,
         span: 'col-span-1 row-span-1',
-        image: '/sys.jpg',
-        imageAlt: 'Layered abstract design, symbolizing complex system architecture', // SEO/A11y
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Digital_display_shows_measurement_tools_in_a_workshop_setting.jpg/960px-Digital_display_shows_measurement_tools_in_a_workshop_setting.jpg',
+        imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,
-        fullDescription: 'Design resilient and scalable system architectures, transitioning from monolithic structures to modern microservices where appropriate. We focus on creating a foundation that can easily handle future growth and evolution of your business needs.',
+        fullDescription: 'Compare manufacturer configurations against the requested tender or commercial specification.',
         contactLink: '/contact'
     }
 ];
@@ -260,23 +260,23 @@ interface ServiceDetails extends Omit<typeof servicesData[0], 'icon'> {
 }
 
 // 4. MODIFIED ServiceDetailsModal Component (A11y & Image Performance)
-const ServiceDetailsModal: React.FC<{ 
-    service: ServiceDetails | null; 
-    onClose: () => void 
+const ServiceDetailsModal: React.FC<{ 
+    service: ServiceDetails | null; 
+    onClose: () => void 
 }> = ({ service, onClose }) => {
     if (!service) return null;
 
     return (
         // A11Y: Added role and aria-modal for screen readers
-        <div 
+        <div 
             className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8 animate-fade-in"
             onClick={onClose}
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-title"
         >
-            <div 
-                className="w-full max-w-4xl bg-stone-900 border border-stone-800 rounded-3xl shadow-2xl overflow-hidden transform scale-95 opacity-0 sm:scale-100 sm:opacity-100 transition-all duration-300 ease-out"
+            <div 
+                className="w-full max-w-4xl bg-stone-900 border border-stone-800 rounded-3xl shadow-2xl max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain transform scale-95 opacity-0 sm:scale-100 sm:opacity-100 transition-all duration-300 ease-out"
                 onClick={(e) => e.stopPropagation()} // Prevent closing when clicking inside the modal
                 style={{ animation: 'slide-up-modal 0.5s ease-out forwards' }}
             >
@@ -286,8 +286,8 @@ const ServiceDetailsModal: React.FC<{ 
                         <div className="absolute inset-0">
                             {service.image && (
                                 // PERFORMANCE: Use Next.js Image component
-                                <Image 
-                                    src={service.image} 
+                                <Image 
+                                    src={service.image} 
                                     alt={service.imageAlt} // SEO/A11y: Use descriptive alt text
                                     width={service.width}
                                     height={service.height}
@@ -305,16 +305,16 @@ const ServiceDetailsModal: React.FC<{ 
                             {/* A11Y: Title of modal */}
                             <h2 id="modal-title" className="text-3xl sm:text-4xl font-bold text-white mb-4 leading-snug">{service.title}</h2>
                             <p className="text-stone-300 text-lg mb-6">{service.description}</p>
-                             
+                             
                             {/* Contact Button */}
-                            <a 
+                            <a 
                                 href={service.contactLink}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center justify-center px-6 py-3 border border-red-500 text-base font-semibold rounded-full text-white bg-red-600 hover:bg-red-700 transition-all duration-300 shadow-lg shadow-red-500/20"
                             >
                                 <Phone className="w-5 h-5 mr-3" aria-hidden="true" />
-                                Free Consultation
+                                Request a Quotation
                             </a>
                         </div>
                     </div>
@@ -325,7 +325,7 @@ const ServiceDetailsModal: React.FC<{ 
                         <p className="text-stone-400 text-base leading-relaxed mb-8 flex-grow">
                             {service.fullDescription}
                         </p>
-                         
+                         
                         <button
                             onClick={onClose}
                             className="w-full py-3 border border-stone-700 rounded-xl text-stone-300 hover:text-white hover:bg-stone-800 transition-all duration-200 mt-4 flex items-center justify-center"
@@ -336,7 +336,7 @@ const ServiceDetailsModal: React.FC<{ 
                         </button>
                     </div>
                 </div>
-                 
+                 
                 {/* Top Right Close Button for convenience on larger screens */}
                 <button
                     onClick={onClose}
@@ -346,7 +346,7 @@ const ServiceDetailsModal: React.FC<{ 
                     <X className="w-6 h-6" aria-hidden="true" />
                 </button>
             </div>
-             
+             
             <style jsx global>{`
                 /* ... (Original Modal CSS) ... */
                 @keyframes slide-up-modal {
@@ -373,8 +373,8 @@ const ServiceDetailsModal: React.FC<{ 
 
 
 // 5. MODIFIED ServiceCard Component (A11y, Performance, Mobile Hiding, ANCHOR LINKS)
-const ServiceCard: React.FC<{ 
-    service: typeof servicesData[0]; 
+const ServiceCard: React.FC<{ 
+    service: typeof servicesData[0]; 
     index: number;
     onClick: (service: typeof servicesData[0]) => void;
 }> = ({ service, index, onClick }) => {
@@ -484,10 +484,11 @@ const ServiceCard: React.FC<{ 
             id={serviceId} // <--- ANCHOR ID IMPLEMENTED HERE for footer linking
             // Only clickable for service.type === 'text'
             onClick={service.type === 'text' ? () => onClick(service) : undefined}
+            onKeyDown={service.type === 'text' ? (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onClick(service); } } : undefined}
             role={service.type === 'text' ? 'button' : undefined}
             tabIndex={service.type === 'text' ? 0 : undefined}
             aria-label={service.type === 'text' ? `View detailed description for ${service.title}` : undefined} // A11y
-            className={`service-card ${service.span} relative overflow-hidden rounded-2xl border border-stone-800 p-0 group ${service.type === 'text' ? 'cursor-pointer' : 'cursor-default'} transition-all duration-300 ease-in-out block ${isVisible ? 'animate-slide-up' : 'opacity-0'
+            className={`service-card ${service.span} relative overflow-hidden rounded-2xl border border-stone-800 p-0 group ${service.type === 'text' ? 'cursor-pointer' : 'cursor-default'} transition-all duration-300 ease-in-out ${service.type === 'image-only' ? 'hidden md:block' : 'block'} ${isVisible ? 'animate-slide-up' : 'opacity-0'
                 } ${service.type === 'text' ? 'bg-black' : 'bg-gradient-to-br from-stone-700 to-black'} ${mobileHideClass}`}
             style={{
                 aspectRatio: service.type === 'image-only' ? '1 / 1' : undefined,
@@ -521,7 +522,7 @@ const ServiceCard: React.FC<{ 
                                     className="bg-gradient-to-br from-red-500/20 to-stone-700/20 rounded-lg animate-float"
                                     style={{
                                         animationDelay: `${i * 200}ms`,
-                                        opacity: Math.random() * 0.5 + 0.5
+                                        opacity: 0.5 + ((i * 7) % 10) / 20
                                     }}
                                 />
                             ))}
@@ -546,7 +547,7 @@ const ServiceCard: React.FC<{ 
                                     className="w-full h-full bg-red-500/30 rounded-full animate-pulse"
                                     style={{
                                         animationDelay: `${i * 100}ms`,
-                                        animationDuration: `${2 + Math.random() * 2}s`
+                                        animationDuration: `${2 + ((i * 7) % 19) / 10}s`
                                     }}
                                 />
                             ))}
@@ -651,7 +652,7 @@ const ServicesBento = () => {
     const openServiceModal = (service: typeof servicesData[0]) => {
         // Only open modal for 'text' type services, which contain the full info
         if (service.type === 'text') {
-            setSelectedService(service as ServiceDetails); 
+            setSelectedService(service as ServiceDetails); 
             setIsModalOpen(true);
             document.body.style.overflow = 'hidden'; // Disable background scroll
         }
@@ -734,11 +735,11 @@ const ServicesBento = () => {
                     <h2 className="text-4xl sm:text-5xl md:text-6xl font-light text-white mb-6 animate-fade-in" style={{ animationDelay: '200ms' }}>
                         Our{' '}
                         <span className="bg-gradient-to-r from-red-500 to-red-600 bg-clip-text font-normal text-transparent">
-                            Services
+                            Equipment
                         </span>
                     </h2>
                     <p className="text-stone-400 text-base sm:text-lg max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: '400ms' }}>
-                        Comprehensive solutions tailored to transform your digital presence
+                        Industrial equipment selected around your technical and operational requirements
                     </p>
                 </div>
 
@@ -755,7 +756,7 @@ const ServicesBento = () => {
                     ))}
                 </div>
             </div>
-             
+             
             {/* NEW: Render the Modal component */}
             {isModalOpen && (
                 <ServiceDetailsModal service={selectedService} onClose={closeServiceModal} />

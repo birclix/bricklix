@@ -8,28 +8,28 @@ import ServicesBentoGrid from "../components/bento";
 import PricingSection from "../components/servpricing";
 import ServicesQuotation from "../components/servicesqutation";
 import CTASection from "../components/servicesCTA";
-import Chatbot from "../components/chatbot";
+
 
 export const metadata: Metadata = {
-  title: "Services",
-  description: "Comprehensive digital services including web development, mobile apps, UI/UX design, AI solutions, cybersecurity, and more. 30+ services to transform your business.",
+  title: "Equipment",
+  description: "CNC milling, CNC turning, CMMs, additive manufacturing, engineering equipment and industrial supplies.",
   openGraph: {
-    title: "Services | Bricklix",
-    description: "Comprehensive digital services including web development, mobile apps, UI/UX design, AI solutions, cybersecurity, and more.",
+    title: "Equipment | Bricklix",
+    description: "CNC milling, CNC turning, CMMs, additive manufacturing, engineering equipment and industrial supplies.",
     url: "https://www.bricklix.com/services",
   },
 };
 
 export default function servicesPage() {
   return (
-    <>
+    <div className="overflow-x-clip">
       <HeroSection />
       <AgendaSection />
       <ServicesBentoGrid />
       <ServicesQuotation />
       <PricingSection />
-      <Chatbot />
+
       <CTASection />
-    </>
+    </div>
   );
 }

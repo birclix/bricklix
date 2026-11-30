@@ -57,175 +57,175 @@ interface Logo {
 const logoData: Logo[] = [ // Use the Logo interface for the array type
   {
     icon: SiNextdotjs,
-    name: "Next.js",
+    name: "CNC",
     color: "text-black",
     hoverColor: "hover:text-gray-800",
   },
   {
     icon: SiFlutter,
-    name: "Flutter",
+    name: "VMC",
     color: "text-blue-500",
     hoverColor: "hover:text-blue-600",
   },
   {
     icon: SiTailwindcss,
-    name: "Tailwind CSS",
+    name: "CMM",
     color: "text-cyan-500",
     hoverColor: "hover:text-cyan-600",
   },
   {
     icon: SiBootstrap,
-    name: "Bootstrap",
+    name: "3D Printing",
     color: "text-purple-600",
     hoverColor: "hover:text-purple-700",
   },
   {
     icon: SiKaggle,
-    name: "Kaggle",
+    name: "Turning",
     color: "text-blue-400",
     hoverColor: "hover:text-blue-500",
   },
   {
     icon: SiNodedotjs,
-    name: "Node.js",
+    name: "Milling",
     color: "text-green-600",
     hoverColor: "hover:text-green-700",
   },
   {
     icon: SiCplusplus,
-    name: "C++",
+    name: "FDM",
     color: "text-blue-600",
     hoverColor: "hover:text-blue-700",
   },
   {
     icon: SiPython,
-    name: "Python",
+    name: "Resin",
     color: "text-blue-500",
     hoverColor: "hover:text-blue-600",
   },
   {
     icon: SiRaspberrypi,
-    name: "Raspberry Pi",
+    name: "3D Scanning",
     color: "text-red-600",
     hoverColor: "hover:text-red-700",
   },
   {
     icon: SiArduino,
-    name: "Arduino",
+    name: "Tooling",
     color: "text-teal-600",
     hoverColor: "hover:text-teal-700",
   },
   {
     icon: SiGooglescholar,
-    name: "Google Scholar",
+    name: "Simulation",
     color: "text-blue-600",
     hoverColor: "hover:text-blue-700",
   },
   {
     icon: SiJupyter,
-    name: "Jupyter",
+    name: "Inspection",
     color: "text-orange-500",
     hoverColor: "hover:text-orange-600",
   },
   {
     icon: SiAmazon,
-    name: "AWS",
+    name: "Procurement",
     color: "text-orange-500",
     hoverColor: "hover:text-orange-600",
   },
   {
     icon: SiDocker,
-    name: "Docker",
+    name: "Logistics",
     color: "text-blue-500",
     hoverColor: "hover:text-blue-600",
   },
   {
     icon: SiGithub,
-    name: "GitHub",
+    name: "Installation",
     color: "text-gray-800",
     hoverColor: "hover:text-black",
   },
   {
     icon: SiVercel,
-    name: "Vercel",
+    name: "Training",
     color: "text-black",
     hoverColor: "hover:text-gray-800",
   },
   {
     icon: SiGodaddy,
-    name: "GoDaddy",
+    name: "Metrology",
     color: "text-green-600",
     hoverColor: "hover:text-green-700",
   },
   {
     icon: SiNamecheap,
-    name: "Namecheap",
+    name: "Engineering",
     color: "text-orange-600",
     hoverColor: "hover:text-orange-700",
   },
   {
     icon: SiFigma,
-    name: "Figma",
+    name: "Accessories",
     color: "text-purple-500",
     hoverColor: "hover:text-purple-600",
   },
   {
     icon: SiShopify,
-    name: "Shopify",
+    name: "Consumables",
     color: "text-green-600",
     hoverColor: "hover:text-green-700",
   },
   {
     icon: FaReact,
-    name: "React",
+    name: "Machining",
     color: "text-cyan-500",
     hoverColor: "hover:text-cyan-600",
   },
   {
     icon: FaWordpress,
-    name: "WordPress",
+    name: "Automation",
     color: "text-blue-600",
     hoverColor: "hover:text-blue-700",
   },
   {
     icon: FaElementor,
-    name: "Elementor",
+    name: "Workholding",
     color: "text-pink-500",
     hoverColor: "hover:text-pink-600",
   },
   {
     icon: FaPhp,
-    name: "PHP",
+    name: "Calibration",
     color: "text-indigo-600",
     hoverColor: "hover:text-indigo-700",
   },
   {
     icon: FaLaravel,
-    name: "Laravel",
+    name: "Precision",
     color: "text-red-600",
     hoverColor: "hover:text-red-700",
   },
   {
     icon: FaJs,
-    name: "JavaScript",
+    name: "Manufacturing",
     color: "text-yellow-500",
     hoverColor: "hover:text-yellow-600",
   },
   {
     icon: FaJava,
-    name: "Java",
+    name: "Technical Support",
     color: "text-red-600",
     hoverColor: "hover:text-red-700",
   },
   {
     icon: Brain,
-    name: "AI",
+    name: "Industrial Supply",
     color: "text-purple-500",
     hoverColor: "hover:text-purple-600",
   },
   {
     icon: Bot,
-    name: "Chatbot",
+    name: "RFQ",
     color: "text-green-500",
     hoverColor: "hover:text-green-600",
   }
@@ -233,7 +233,7 @@ const logoData: Logo[] = [ // Use the Logo interface for the array type
 
 // Logo component without href and zoom effects
 const LogoItem = ({ logo, index }: { logo: Logo; index: number }) => { // Set prop types
-  const IconComponent = logo.icon;
+  
 
   return (
     <motion.div
@@ -250,12 +250,7 @@ const LogoItem = ({ logo, index }: { logo: Logo; index: number }) => { // Set pr
       <div className="block transition-all duration-300">
         <div className="flex flex-col items-center space-y-2">
           <div className={`${logo.color} ${logo.hoverColor} transition-all duration-300`}>
-            <IconComponent
-              className="w-12 h-12 md:w-16 md:h-16"
-              style={{
-                filter: "drop-shadow(0 4px 8px rgba(255, 255, 255, 0.1))"
-              }}
-            />
+            <span className="text-lg font-semibold text-white">{logo.name}</span>
           </div>
           <span className="text-sm font-medium text-gray-400 group-hover:text-white transition-colors duration-300 opacity-0 group-hover:opacity-100">
             {logo.name}

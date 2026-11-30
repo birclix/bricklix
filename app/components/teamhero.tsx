@@ -15,96 +15,7 @@ interface TeamMember {
     color: string;
 }
 
-const teamMembers: TeamMember[] = [
-    {
-        id: 1,
-        image: '/ab.jpg',
-        name: 'Abubakr',
-        role: 'Ai Engineer & Data Scientist',
-        color: 'from-red-800 to-stone-800'
-    },
-    {
-        id: 2,
-        image: '/abd.jpg', 
-        name: 'Abdullah',
-        role: 'DevOps Engineer',
-        color: 'from-stone-700 to-red-900'
-    },
-    {
-        id: 3,
-        image: '/u.jpg',
-        name: 'Umar Riaz',
-        role: 'Ai Scientist',
-        color: 'from-red-700 to-red-900'
-    },
-    {
-        id: 4,
-        image: '/Oan.png',
-        name: 'Oan Ali',
-        role: 'Project Manager',
-        color: 'from-stone-600 to-red-800'
-    },
-    {
-        id: 5,
-        image: '/k.jpg',
-        name: 'Kashif Awan',
-        role: 'CEO',
-        color: 'from-stone-700 to-stone-900'
-        
-    },
-    {
-        id: 6,
-        image: '/a.jpeg',
-        name: 'Anas Shahid',
-        role: 'Managing Director',
-        color: 'from-red-900 to-stone-900'
-    },
-    {
-        id: 7,
-        image: '/t1.jpg',
-        name: 'Riley Johnson',
-        role: 'Product Manager',
-        color: 'from-red-700 to-stone-900'
-    },
-    {
-        id: 7,
-        image: '/fahad.jpg',
-        name: 'Fahad ',
-        role: 'Product Coordinator',
-        color: 'from-red-700 to-stone-900'
-    },
-    {
-        id: 8,
-        image: '/t2.jpg',
-        name: 'Quinn Martinez',
-        role: 'Data Analyst',
-        color: 'from-stone-800 to-red-800'
-    },
-    {
-        id: 9,
-        image: '/t3.jpg',
-        name: 'Quinn Martinez',
-        role: 'Data Analyst',
-        color: 'from-stone-800 to-red-800'
-    }
-    ,
-    {
-        id: 10,
-        image: '/t4.jpg',
-        name: 'Quinn Martinez',
-        role: 'Data Analyst',
-        color: 'from-stone-800 to-red-800'
-    }
-
-    ,
-    {
-        id: 11,
-        image: '/t5.jpg',
-        name: 'Quinn Martinez',
-        role: 'Data Analyst',
-        color: 'from-stone-800 to-red-800'
-    }
-];
+const teamMembers: TeamMember[] = [{"id":1,"image":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Rotating_machinery_operates_in_a_factory_setting.jpg/960px-Rotating_machinery_operates_in_a_factory_setting.jpg","name":"Rotating machinery operates in a factory setting","role":"Industrial capability","color":"from-stone-700 to-red-900"},{"id":2,"image":"https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Worker_organizes_metal_hardware_in_a_warehouse.jpg/960px-Worker_organizes_metal_hardware_in_a_warehouse.jpg","name":"Worker organizes metal hardware in a warehouse","role":"Industrial capability","color":"from-stone-700 to-red-900"},{"id":3,"image":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Control_panel_displays_settings_and_data_on_a_machine.jpg/960px-Control_panel_displays_settings_and_data_on_a_machine.jpg","name":"Control panel displays settings and data on a machine","role":"Industrial capability","color":"from-stone-700 to-red-900"},{"id":4,"image":"https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Robot_arm_picks_up_cylindrical_objects_in_a_factory_setting.jpg/960px-Robot_arm_picks_up_cylindrical_objects_in_a_factory_setting.jpg","name":"Robot arm picks up cylindrical objects in a factory setting","role":"Industrial capability","color":"from-stone-700 to-red-900"},{"id":5,"image":"https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Working_in_a_manufacturing_facility.jpg/960px-Working_in_a_manufacturing_facility.jpg","name":"Working in a manufacturing facility","role":"Industrial capability","color":"from-stone-700 to-red-900"},{"id":6,"image":"https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Machine_prepares_materials_for_processing_at_a_manufacturing_facility.jpg/960px-Machine_prepares_materials_for_processing_at_a_manufacturing_facility.jpg","name":"Machine prepares materials for processing at a manufacturing facility","role":"Industrial capability","color":"from-stone-700 to-red-900"},{"id":7,"image":"https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Control_panel_of_a_robotic_arm_in_a_factory.jpg/960px-Control_panel_of_a_robotic_arm_in_a_factory.jpg","name":"Control panel of a robotic arm in a factory","role":"Industrial capability","color":"from-stone-700 to-red-900"},{"id":8,"image":"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Close_view_of_a_robotic_arm_with_a_precision_tool_in_a_modern_manufacturing_facility.jpg/960px-Close_view_of_a_robotic_arm_with_a_precision_tool_in_a_modern_manufacturing_facility.jpg","name":"Close view of a robotic arm with a precision tool in a modern manufacturing facility","role":"Industrial capability","color":"from-stone-700 to-red-900"}];
 
 // Component for individual team member card (150x150 strict size)
 const TeamCard = ({ member }: { member: TeamMember }) => {
@@ -160,16 +71,17 @@ export default function TeamFamilySection() {
     return (
         <section className="relative bg-black py-20 px-4 overflow-hidden">
             {/* 🎥 BACKGROUND VIDEO CONTAINER 🎥 */}
-            <video
+            <video poster="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Workers_operating_machinery_in_a_factory_setting.jpg/960px-Workers_operating_machinery_in_a_factory_setting.jpg"
                 autoPlay
                 loop
                 muted
                 playsInline
-                className="absolute inset-0 w-full h-full object-cover opacity-10 grayscale"
+                className="absolute inset-0 w-full h-full object-cover opacity-95"
+                style={{ filter: "brightness(1.25)" }}
             // ! IMPORTANT: Replace this with the actual path to your video file
             // I suggest using a subtle, abstract, or tech-themed video.
             >
-                <source src="/teambg.mp4" type="video/mp4" />
+                <source src="https://upload.wikimedia.org/wikipedia/commons/9/98/Armadas-assembly-timelapse.webm" type="video/webm" />
                 {/* Fallback for browsers that don't support the video tag */}
                 Your browser does not support the video tag.
             </video>
@@ -194,7 +106,7 @@ export default function TeamFamilySection() {
                 {/* Header Section */}
                 <div className={`text-center mb-16 transition-all duration-1000 ${isHeaderVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
                     }`}>
-                    <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+                    <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
                         One Team,
                         <br />
                         <span className="bg-gradient-to-r from-red-500 to-red-600 bg-clip-text text-transparent">
@@ -203,13 +115,13 @@ export default function TeamFamilySection() {
                         , One Family.
                     </h1>
                     <p className="text-stone-300 text-lg md:text-xl max-w-4xl mx-auto leading-relaxed">
-                        Teamwork is the force behind our success. See our members scroll by in an endless display of dedication and synergy.
+                        Explore the engineering environments and industrial capabilities that inform our business.
                     </p>
                 </div>
 
                 {/* Infinite Loop Container - Fixed height to ensure only 2 rows are visible (responsive width) */}
                 {/* Card height is ~205px. Total height is set to 415px to account for small gaps */}
-                <div className="w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]" style={{ height: '415px' }}>
+                <div className="w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]" style={{ height: 'clamp(320px, 60vh, 415px)' }}>
 
                     {/* Row 1: Scrolls Left */}
                     <div className="flex w-fit mb-1 animate-scroll-left">

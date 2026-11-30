@@ -13,11 +13,11 @@ interface NavLink {
 // Define the links requested by the user, excluding "Contact us" which is the CTA button
 const navLinks: NavLink[] = [
   { name: 'Home', href: '/' },
-  { name: 'Services', href: '/services' },
-  { name: 'BPO & RPO', href: '/bpo' },
+  { name: 'Equipment', href: '/services' },
+  { name: 'Procurement', href: '/bpo' },
 
-  { name: 'Portfolio', href: '/portfolio' },
-  { name: 'Team', href: '/team' },
+  { name: 'Industries', href: '/portfolio' },
+  { name: 'About Us', href: '/team' },
 ];
 
 /**
@@ -91,7 +91,7 @@ const Navbar: React.FC = () => {
   const renderDesktopNav = () => (
     <div
       // Pill container styling: dark background, heavily rounded, subtle shadow/border effect
-      className="hidden md:flex items-center p-1 rounded-full 
+      className="hidden xl:flex items-center p-1 rounded-full 
              bg-opacity-100 backdrop-blur-lg shadow-xl
              border border-stone-800/50 " // Stone-like border
     >
@@ -103,7 +103,7 @@ const Navbar: React.FC = () => {
             href={link.href}
             // Link styling: Using red and stone combinations
             className={`
-              px-6 py-2 mx-1 text-sm font-semibold transition-all duration-200 rounded-full cursor-pointer
+              px-4 2xl:px-6 py-2 mx-1 text-sm font-semibold transition-all duration-200 rounded-full cursor-pointer
               focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-500 focus-visible:outline-none
               ${isActive
                 // Active state: Light stone background, deep red text
@@ -128,9 +128,9 @@ const Navbar: React.FC = () => {
       <div
       id="mobile-menu"
       className={`
-        fixed inset-0 z-[100] bg-black transition-transform duration-300 ease-in-out
-        md:hidden
-        ${isOpen ? 'translate-x-0' : 'translate-x-full'}
+        fixed top-0 left-0 right-0 h-[100dvh] w-full z-[100] bg-black overflow-y-auto overscroll-contain transition-transform duration-300 ease-in-out
+        xl:hidden
+        ${isOpen ? 'translate-x-0 visible' : 'translate-x-full invisible pointer-events-none'}
       `}
       aria-hidden={!isOpen}
     >
@@ -145,7 +145,7 @@ const Navbar: React.FC = () => {
         </button>
       </div>
 
-      <nav className="flex flex-col p-6 space-y-4 bg-black min-h-screen" aria-label="Mobile navigation">
+      <nav className="flex flex-col p-6 space-y-4 bg-black min-h-[calc(100dvh-4rem)]" aria-label="Mobile navigation">
         {navLinks.map((link) => {
           const isActive = pathname === link.href;
           return (
@@ -207,7 +207,7 @@ const Navbar: React.FC = () => {
   const renderCTAButton = () => (
       <Link
       href="/contact"
-      className="hidden md:inline-block px-8 py-2 text-base font-bold text-white rounded-full 
+      className="hidden xl:inline-block px-8 py-2 text-base font-bold text-white rounded-full 
                bg-gradient-to-r from-red-700 to-orange-500 
                hover:from-red-800 hover:to-orange-600 transition duration-300 
                shadow-xl shadow-red-900/50 transform hover:scale-[1.02] active:scale-95
@@ -244,7 +244,7 @@ const Navbar: React.FC = () => {
           {/* Mobile Menu Button (Hamburger) */}
           <button
             onClick={toggleMenu}
-            className="md:hidden p-2 text-white rounded-lg hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-500 focus-visible:outline-none"
+            className="xl:hidden p-2 text-white rounded-lg hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-500 focus-visible:outline-none"
             aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={isOpen}
             aria-controls="mobile-menu"

@@ -32,10 +32,10 @@ export async function POST(request: NextRequest) {
         // Build the email content based on inquiry type
         const inquiryOptions: Record<string, string> = {
             contactSales: 'Contact Sales',
-            takeService: 'Get Service',
-            workOnProject: 'New Project',
-            workWithTeam: 'Staff Augmentation',
-            outsourceProject: 'Outsource'
+            takeService: 'Equipment RFQ',
+            workOnProject: 'Project Procurement',
+            workWithTeam: 'Training & Support',
+            outsourceProject: 'Import Sourcing'
         };
 
         const inquiryLabel = inquiryOptions[inquiryType] || 'General Inquiry';
@@ -54,11 +54,11 @@ export async function POST(request: NextRequest) {
                     <h3 style="color: #333; border-bottom: 2px solid #eee; padding-bottom: 10px; margin-top: 20px;">Inquiry Details</h3>
                     ${company ? `<p><strong>Company:</strong> ${company}</p>` : ''}
                     ${budget ? `<p><strong>Budget Range:</strong> ${budget}</p>` : ''}
-                    ${platform ? `<p><strong>Platform Type:</strong> ${platform}</p>` : ''}
-                    ${uptime ? `<p><strong>Uptime Requirement:</strong> ${uptime}</p>` : ''}
-                    ${launchDate ? `<p><strong>Launch Date:</strong> ${launchDate}</p>` : ''}
-                    ${techStack ? `<p><strong>Tech Stack:</strong> ${techStack}</p>` : ''}
-                    ${role ? `<p><strong>Required Role:</strong> ${role}</p>` : ''}
+                    ${platform ? `<p><strong>Equipment Category:</strong> ${platform}</p>` : ''}
+                    ${uptime ? `<p><strong>Technical Requirement:</strong> ${uptime}</p>` : ''}
+                    ${launchDate ? `<p><strong>Required Delivery Date:</strong> ${launchDate}</p>` : ''}
+                    ${techStack ? `<p><strong>Equipment Specifications:</strong> ${techStack}</p>` : ''}
+                    ${role ? `<p><strong>Support Required:</strong> ${role}</p>` : ''}
                     ${duration ? `<p><strong>Duration:</strong> ${duration} months</p>` : ''}
                     
                     ${message ? `
@@ -81,11 +81,11 @@ ${contactNumber ? `Contact Number: ${contactNumber}` : ''}
 Inquiry Details:
 ${company ? `Company: ${company}` : ''}
 ${budget ? `Budget Range: ${budget}` : ''}
-${platform ? `Platform Type: ${platform}` : ''}
-${uptime ? `Uptime Requirement: ${uptime}` : ''}
-${launchDate ? `Launch Date: ${launchDate}` : ''}
-${techStack ? `Tech Stack: ${techStack}` : ''}
-${role ? `Required Role: ${role}` : ''}
+${platform ? `Equipment Category: ${platform}` : ''}
+${uptime ? `Technical Requirement: ${uptime}` : ''}
+${launchDate ? `Required Delivery Date: ${launchDate}` : ''}
+${techStack ? `Equipment Specifications: ${techStack}` : ''}
+${role ? `Support Required: ${role}` : ''}
 ${duration ? `Duration: ${duration} months` : ''}
 
 ${message ? `Message:\n${message}` : ''}

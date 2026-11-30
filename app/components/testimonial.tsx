@@ -38,19 +38,8 @@ const testimonialsData: TestimonialData[] = [
 
     id: 1,
 
-    content:
-
-      "We blend art with analytics, using behavioral insights and predictive modeling to fuel design decisions. The result: experiences that aren't just visually stunning but also measurably effective.",
-
-    author: {
-
-      name: 'Chris Boggs',
-
-      title: 'Managing Director',
-
-      company: '@Imperials',
-
-      avatar: '/14.jpg', // 👈 Adjusted avatar path for Next.js Image
+    content: "We assess equipment against the intended application, capacity and technical compliance requirements.",
+    author: {name: 'Technical alignment', title: 'Specification review', company: 'Bricklix', avatar: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Control_panel_displays_settings_and_data_for_industrial_equipment.jpg/960px-Control_panel_displays_settings_and_data_for_industrial_equipment.jpg', // 👈 Adjusted avatar path for Next.js Image
 
     },
 
@@ -60,19 +49,8 @@ const testimonialsData: TestimonialData[] = [
 
     id: 2,
 
-    content:
-
-      "Their innovative approach transformed our digital presence completely. The team's dedication to understanding our business goals resulted in a solution that exceeded all expectations.",
-
-    author: {
-
-      name: 'Sarah Mitchell',
-
-      title: 'CEO',
-
-      company: '@TechVision',
-
-      avatar: '/15.jpg', // 👈 Adjusted avatar path
+    content: "We compare manufacturer configurations and commercial options to support informed procurement decisions.",
+    author: {name: 'Manufacturer evaluation', title: 'Equipment sourcing', company: 'Bricklix', avatar: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Machine_tools_are_busy_in_a_factory_giving_shape_to_materials_in_a_factory.jpg/960px-Machine_tools_are_busy_in_a_factory_giving_shape_to_materials_in_a_factory.jpg', // 👈 Adjusted avatar path
 
     },
 
@@ -82,19 +60,8 @@ const testimonialsData: TestimonialData[] = [
 
     id: 3,
 
-    content:
-
-      'Working with this team has been transformative. Their strategic insights and creative solutions have helped us achieve unprecedented growth in our digital channels.',
-
-    author: {
-
-      name: 'Michael Chen',
-
-      title: 'CTO',
-
-      company: '@InnovateCorp',
-
-      avatar: '/16.jpg', // 👈 Adjusted avatar path
+    content: "Delivery, installation, warranty and payment terms are defined in the commercial offer.",
+    author: {name: 'Commercial clarity', title: 'Quotation', company: 'Bricklix', avatar: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Worker_holds_metal_parts_in_a_warehouse.jpg/960px-Worker_holds_metal_parts_in_a_warehouse.jpg', // 👈 Adjusted avatar path
 
     },
 
@@ -104,19 +71,8 @@ const testimonialsData: TestimonialData[] = [
 
     id: 4,
 
-    content:
-
-      'The attention to detail and commitment to excellence is unmatched. Every aspect of our project was handled with professionalism, resulting in a product that truly resonates.',
-
-    author: {
-
-      name: 'Kevin Rodriguez',
-
-      title: 'Product Director',
-
-      company: '@FutureScale',
-
-      avatar: '/17.jpg', // 👈 Adjusted avatar path
+    content: "We coordinate sourcing and delivery arrangements around the requirements of each project.",
+    author: {name: 'Import coordination', title: 'Logistics', company: 'Bricklix', avatar: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Forklift_parked_inside_a_warehouse_in_an_industrial_setting.jpg/960px-Forklift_parked_inside_a_warehouse_in_an_industrial_setting.jpg', // 👈 Adjusted avatar path
 
     },
 
@@ -126,19 +82,8 @@ const testimonialsData: TestimonialData[] = [
 
     id: 5,
 
-    content:
-
-      'From concept to execution, the process was seamless. Their ability to translate complex requirements into elegant solutions has made them an invaluable partner.',
-
-    author: {
-
-      name: 'David Thompson',
-
-      title: 'VP of Innovation',
-
-      company: '@NextGen',
-
-      avatar: '/12.jpg', // 👈 Adjusted avatar path
+    content: "Commissioning and operator training can be arranged according to the agreed scope.",
+    author: {name: 'Implementation', title: 'Installation & training', company: 'Bricklix', avatar: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Worker_uses_machinery_to_assemble_parts_in_a_factory_setting.jpg/960px-Worker_uses_machinery_to_assemble_parts_in_a_factory_setting.jpg', // 👈 Adjusted avatar path
 
     },
 
@@ -148,19 +93,8 @@ const testimonialsData: TestimonialData[] = [
 
     id: 6,
 
-    content:
-
-      'Outstanding results that speak for themselves. The strategic approach combined with creative excellence has positioned our brand at the forefront of our industry.',
-
-    author: {
-
-      name: 'Jared Anderson',
-
-      title: 'CMO',
-
-      company: '@BrandEvolution',
-
-      avatar: '/18.jpg', // 👈 Adjusted avatar path
+    content: "Warranty and service support are coordinated in line with the applicable manufacturer and contract terms.",
+    author: {name: 'After-sales coordination', title: 'Support', company: 'Bricklix', avatar: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Worker_operates_machinery_in_a_factory.jpg/960px-Worker_operates_machinery_in_a_factory.jpg', // 👈 Adjusted avatar path
 
     },
 
@@ -280,19 +214,17 @@ export default function TestimonialsSection() {
 
           <h1 className="text-3xl md:text-5xl font-extralight text-white mb-3 leading-tight">
 
-            Real <span className="text-red-400 italic font-normal">Success</span>,
+            Our <span className="text-red-400 italic font-normal">Approach</span>,
 
-            Happy{' '}
+            Our{' '}
 
-            <span className="text-red-400 italic font-normal">Clients</span>
+            <span className="text-red-400 italic font-normal">Commitments</span>
 
           </h1>
 
           <p className="text-gray-400 text-base md:text-lg max-w-2xl mx-auto font-light">
 
-            Our Strategies help Business grow & to Exhibit themselves in the
-
-            modern world.
+            A specification-led approach to industrial equipment procurement.
 
           </p>
 

@@ -6,10 +6,10 @@ type InquiryType = 'contactSales' | 'takeService' | 'workOnProject' | 'workWithT
 // Define inquiry options with an explicit index for directional change logic
 const inquiryOptions: { id: InquiryType; label: string; index: number }[] = [
     { id: 'contactSales', label: 'Contact Sales', index: 4 },
-    { id: 'takeService', label: 'Get Service', index: 1 },
-    { id: 'workOnProject', label: 'New Project', index: 2 },
-    { id: 'workWithTeam', label: 'Staff Augmentation', index: 3 },
-    { id: 'outsourceProject', label: 'Outsourcing', index: 4 },
+    { id: 'takeService', label: 'Equipment RFQ', index: 1 },
+    { id: 'workOnProject', label: 'Project Procurement', index: 2 },
+    { id: 'workWithTeam', label: 'Training & Support', index: 3 },
+    { id: 'outsourceProject', label: 'Import Sourcing', index: 4 },
 ];
 
 // Define the type for the formData object
@@ -86,7 +86,7 @@ const ConditionalFields: React.FC<{
                     <AnimatedInput
                         label="Company Name"
                         id="company"
-                        placeholder="Acme Software Solutions"
+                        placeholder="Company or institution"
                         value={formData.company}
                         onChange={handleChange}
                     />
@@ -104,17 +104,17 @@ const ConditionalFields: React.FC<{
             content = (
                 <>
                     <AnimatedInput
-                        label="Platform Type"
+                        label="Equipment Category"
                         id="platform"
-                        placeholder="React, Angular, Django"
+                        placeholder="CNC, CMM, 3D printing"
                         required
                         value={formData.platform}
                         onChange={handleChange}
                     />
                     <AnimatedInput
-                        label="Uptime Requirement"
+                        label="Technical Requirement"
                         id="uptime"
-                        placeholder="99.9%"
+                        placeholder="Capacity, accuracy or controller"
                         required
                         value={formData.uptime}
                         onChange={handleChange}
@@ -127,7 +127,7 @@ const ConditionalFields: React.FC<{
             content = (
                 <>
                     <AnimatedInput
-                        label="Launch Date"
+                        label="Required Delivery Date"
                         id="launchDate"
                         type="date"
                         placeholder=""
@@ -135,9 +135,9 @@ const ConditionalFields: React.FC<{
                         onChange={handleChange}
                     />
                     <AnimatedInput
-                        label="Tech Stack"
+                        label="Equipment Specifications"
                         id="techStack"
-                        placeholder="Next.js, FastAPI"
+                        placeholder="Model, configuration, quantity"
                         value={formData.techStack}
                         onChange={handleChange}
                     />
@@ -148,9 +148,9 @@ const ConditionalFields: React.FC<{
             content = (
                 <>
                     <AnimatedInput
-                        label="Required Role"
+                        label="Support Required"
                         id="role"
-                        placeholder="Senior Frontend Developer"
+                        placeholder="Installation or operator training"
                         required
                         value={formData.role}
                         onChange={handleChange}
@@ -173,7 +173,7 @@ const ConditionalFields: React.FC<{
 
     return (
         <div key={inquiryType} className={`conditional-fields ${slideDirection === 'right' ? 'slide-in-right' : 'slide-in-left'}`}>
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
                 {content}
             </div>
         </div>
@@ -304,7 +304,8 @@ export default function App() {
 
     return (
         <section className="relative min-h-screen py-16 md:py-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-black font-inter">
-            <div className={`absolute inset-0 transition-all duration-1000 ease-in-out ${currentGradient}`} />
+            <video aria-hidden="true" autoPlay loop muted playsInline preload="metadata" poster="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Worker_interacts_with_machine_control_panel_in_a_manufacturing_facility.jpg/960px-Worker_interacts_with_machine_control_panel_in_a_manufacturing_facility.jpg" className="absolute inset-0 w-full h-full object-cover opacity-90 brightness-125 pointer-events-none"><source src="https://upload.wikimedia.org/wikipedia/commons/a/a8/3D-printing.webm" type="video/webm" /></video>
+            <div className={`absolute inset-0 opacity-50 transition-all duration-1000 ease-in-out ${currentGradient}`} />
 
             <div className="absolute inset-0">
                 <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-red-600/20 rounded-full blur-[120px] animate-blob" />
@@ -315,9 +316,9 @@ export default function App() {
             <div className="max-w-7xl mx-auto relative z-10">
                 <div className={`transition-all duration-1000 ${isVisible ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-10'}`}>
                     <div className="backdrop-blur-2xl bg-gradient-to-br from-stone-900/60 to-black/70 border border-red-900/20 rounded-3xl overflow-hidden shadow-2xl shadow-black/90">
-                        <div className="grid md:grid-cols-5">
+                        <div className="grid lg:grid-cols-5">
 
-                            <div className="md:col-span-2 p-8 md:p-12 backdrop-blur-3xl bg-gradient-to-br from-red-900/10 to-stone-900/60 border-r border-red-900/30 relative overflow-hidden">
+                            <div className="min-w-0 lg:col-span-2 p-5 sm:p-8 lg:p-10 xl:p-12 backdrop-blur-3xl bg-gradient-to-br from-red-900/10 to-stone-900/60 border-r border-red-900/30 relative overflow-hidden">
                                 <div className="absolute inset-0 bg-gradient-to-br from-red-900/5 via-transparent to-transparent opacity-50" />
 
                                 <div className="relative z-10">
@@ -325,7 +326,7 @@ export default function App() {
                                         <span className="text-red-400 text-sm font-medium">Inquire Now</span>
                                     </div>
 
-                                    <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
+                                    <h1 className="text-3xl sm:text-4xl xl:text-5xl font-bold text-white mb-4 leading-tight">
                                         Forge a <br />
                                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-red-600">Connection</span>
                                     </h1>
@@ -340,7 +341,7 @@ export default function App() {
                                                 key={option.id}
                                                 onClick={() => handleTabChange(option.id as InquiryType)}
                                                 className={`w-full text-left px-4 py-3 rounded-xl backdrop-blur-md transition-all duration-300 ${inquiryType === option.id
-                                                    ? 'bg-gradient-to-r from-red-600/80 to-red-700/80 text-white shadow-lg shadow-red-600/30 scale-105 border border-red-500/50 font-semibold'
+                                                    ? 'bg-gradient-to-r from-red-600/80 to-red-700/80 text-white shadow-lg shadow-red-600/30 sm:scale-[1.02] border border-red-500/50 font-semibold'
                                                     : 'bg-white/5 text-stone-400 hover:bg-white/10 hover:text-white hover:scale-102 border border-stone-800/50'
                                                     }`}
                                             >
@@ -351,7 +352,7 @@ export default function App() {
                                 </div>
                             </div>
 
-                            <div className="md:col-span-3 p-8 md:p-12 backdrop-blur-2xl bg-black/50 relative overflow-hidden">
+                            <div className="min-w-0 lg:col-span-3 p-5 sm:p-8 lg:p-10 xl:p-12 backdrop-blur-2xl bg-black/50 relative overflow-hidden">
                                 <div className="relative z-10">
                                     <h2 className="text-3xl font-bold text-white mb-2">Detailed Inquiry</h2>
                                     <p className="text-stone-400 mb-8">Fill out the general and specific details below.</p>
@@ -366,7 +367,7 @@ export default function App() {
                                     )}
 
                                     <form onSubmit={handleSubmit} className="space-y-6">
-                                        <div className="grid md:grid-cols-2 gap-6">
+                                        <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
                                             <AnimatedInput
                                                 label="First Name"
                                                 id="firstName"
@@ -385,7 +386,7 @@ export default function App() {
                                             />
                                         </div>
 
-                                        <div className="grid md:grid-cols-2 gap-6">
+                                        <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
                                             <AnimatedInput
                                                 label="Contact Number"
                                                 id="contactNumber"

@@ -15,32 +15,32 @@ interface ProcessStep {
 const steps: ProcessStep[] = [
   {
     number: "01",
-    title: "Discover",
-    description: "Deep-dive into your goals, challenges, and success metrics. We map your landscape to find the optimal path forward.",
+    title: "Specify",
+    description: "Review application, capacity and technical specifications.",
     icon: <Target className="w-8 h-8" />,
     color: "#ef4444",
     gradient: "from-red-500/20 to-orange-500/20"
   },
   {
     number: "02",
-    title: "Design",
-    description: "Architect tailored solutions with the right team, models, tools, and reporting frameworks for your unique needs.",
+    title: "Evaluate",
+    description: "Compare manufacturer options, technical compliance and commercial terms.",
     icon: <Palette className="w-8 h-8" />,
     color: "#f97316",
     gradient: "from-orange-500/20 to-amber-500/20"
   },
   {
     number: "03",
-    title: "Onboard",
-    description: "Seamless integration with your processes, systems, and brand voice. Your team hits the ground running.",
+    title: "Source",
+    description: "Coordinate equipment sourcing, logistics and delivery.",
     icon: <Users className="w-8 h-8" />,
     color: "#eab308",
     gradient: "from-amber-500/20 to-yellow-500/20"
   },
   {
     number: "04",
-    title: "Manage",
-    description: "Transparent metrics, continuous QA, and iterative improvement. We optimize while you focus on growth.",
+    title: "Support",
+    description: "Arrange agreed installation, training and warranty coordination.",
     icon: <BarChart3 className="w-8 h-8" />,
     color: "#22c55e",
     gradient: "from-green-500/20 to-emerald-500/20"

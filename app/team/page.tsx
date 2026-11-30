@@ -5,14 +5,14 @@ import React from "react";
 import TeamHeroSection from "../components/teamhero";
 import ProfilesSection from "../components/profiles";
 import TeamIntroSection from "../components/teams";
-import Chatbot from "../components/chatbot";
+
 
 export const metadata: Metadata = {
-  title: "Our Team",
-  description: "Meet the talented team behind Bricklix. Our experts in web development, design, AI, and cybersecurity are dedicated to delivering exceptional results.",
+  title: "About Us",
+  description: "Meet the leadership of Bricklix (Pvt.) Ltd., a Pakistan-based industrial machinery and engineering procurement company.",
   openGraph: {
-    title: "Our Team | Bricklix",
-    description: "Meet the talented team behind Bricklix. Experts dedicated to delivering exceptional results.",
+    title: "About Us | Bricklix",
+    description: "Meet the leadership of Bricklix (Pvt.) Ltd., a Pakistan-based industrial machinery and engineering procurement company.",
     url: "https://www.bricklix.com/team",
   },
 };
@@ -21,7 +21,7 @@ export default function TeamPage() {
   return (
     <>
       <TeamHeroSection />
-      <Chatbot />
+
       <ProfilesSection />
       <TeamIntroSection />
     </>
