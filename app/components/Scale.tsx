@@ -59,15 +59,15 @@ export default function CTASection() {
             viewport={{ once: true }}
             className="text-center mb-8 "
           >
-            <h1 className="text-3xl md:text-5xl lg:text-6xl font-normal italic text-white mb-6 leading-tight p-10">
+            <h1 className="text-3xl md:text-5xl lg:text-6xl font-normal italic text-white mb-6 leading-tight px-2 py-6 sm:p-10">
               Ready to{' '}
               <span className="italic text-red-400 font-extralight text-gray-300">Advance</span>{' '}
-              your<br className="hidden sm:block" />
+              your{' '}<br className="hidden sm:block" />
                production to new{' '}
               <span className="italic text-red-400 font-extralight text-gray-300">Standards</span>?
             </h1>
 
-            <p className="text-white text-base md:text-lg max-w-2xl mx-auto leading-relaxed font-light p-5">
+            <p className="text-white text-base md:text-lg max-w-2xl mx-auto leading-relaxed font-light px-2 py-4 sm:p-5">
               Share your specifications with us. We coordinate equipment selection, sourcing and delivery around your requirements.
             </p>
           </motion.div>
@@ -85,7 +85,7 @@ export default function CTASection() {
               onClick={handleBookMeeting}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="px-8 py-4 bg-white text-black font-semibold text-base md:text-lg rounded-sm hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+              className="px-4 sm:px-8 py-4 bg-white text-black font-semibold text-base md:text-lg rounded-sm hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
             >
               Discuss your requirements
             </motion.button>

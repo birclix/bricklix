@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function servicesPage() {
   return (
-    <>
+    <div className="overflow-x-clip">
       <HeroSection />
       <AgendaSection />
       <ServicesBentoGrid />
@@ -30,6 +30,6 @@ export default function servicesPage() {
       <PricingSection />
 
       <CTASection />
-    </>
+    </div>
   );
 }
