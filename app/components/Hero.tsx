@@ -75,7 +75,7 @@ const OptimizedHero: React.FC = () => {
         {!mediaFailed ? (
           // Use <video> for background
           <video poster="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Close_up_view_of_industrial_machine_part_with_cooling_system.jpg/960px-Close_up_view_of_industrial_machine_part_with_cooling_system.jpg"
-            className="w-full h-full object-cover opacity-70"
+            className="w-full h-full object-cover opacity-85"
             autoPlay
             loop
             muted
@@ -97,7 +97,7 @@ const OptimizedHero: React.FC = () => {
             src={imageFallbackSrc}
             alt=""
             fill
-            className="object-cover opacity-70"
+            className="object-cover opacity-85"
             priority={true}
             sizes="100vw"
             aria-hidden="true"
@@ -105,7 +105,7 @@ const OptimizedHero: React.FC = () => {
         )}
         
         {/* Overlay gradient for better text contrast */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" aria-hidden="true" role="presentation"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" aria-hidden="true" role="presentation"></div>
       </div>
 
       {/* 2. Main Content Wrapper */}

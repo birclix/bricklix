@@ -59,7 +59,7 @@ const ServicesHero: React.FC = () => {
                         loop
                         muted
                         playsInline
-                        className="absolute inset-0 w-full h-full object-cover opacity-60"
+                        className="absolute inset-0 w-full h-full object-cover opacity-85"
                         aria-hidden="true" // Hide decorative video from screen readers
                         onError={() => setMediaFailed(true)} // Set flag on error
                     />
@@ -69,7 +69,7 @@ const ServicesHero: React.FC = () => {
                         src={imageFallbackSrc}
                         alt="Industrial manufacturing workshop"
                         fill
-                        className="absolute inset-0 w-full h-full object-cover opacity-60"
+                        className="absolute inset-0 w-full h-full object-cover opacity-85"
                         priority={true} // Performance: Essential for LCP
                         sizes="100vw"
                     />
@@ -77,7 +77,7 @@ const ServicesHero: React.FC = () => {
                 
                 {/* Optimized Gradient Overlay (Matches previous dark theme) */}
                 <div 
-                    className="absolute inset-0 w-full h-full bg-gradient-to-b from-black/80 via-black/30 to-black/90"
+                    className="absolute inset-0 w-full h-full bg-gradient-to-b from-black/60 via-black/15 to-black/75"
                     aria-hidden="true"
                 ></div>
                 

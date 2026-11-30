@@ -86,7 +86,7 @@ export default function HeroPortfolioSection() {
                 loop
                 muted
                 playsInline
-                className="absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto object-cover transform -translate-x-1/2 -translate-y-1/2 z-0 opacity-15"
+                className="absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto object-cover transform -translate-x-1/2 -translate-y-1/2 z-0 opacity-75"
                 aria-hidden="true"
             >
                 <source src="https://upload.wikimedia.org/wikipedia/commons/c/c0/20201119-TFAA-LSC-0052-CLIP.webm" type="video/webm" />
@@ -95,7 +95,7 @@ export default function HeroPortfolioSection() {
 
             {/* Compressed Premium Chroma Ambient Radial Aura */}
             <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-red-900/10 blur-[140px] rounded-full pointer-events-none mix-blend-screen z-10" />
-            <div className="absolute inset-0 bg-black/40 z-10" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/25 to-black/55 z-10" />
 
             {/* Content Container */}
             <div className="w-full max-w-7xl mx-auto text-center relative z-20">
