@@ -63,7 +63,7 @@ const OptimizedHero: React.FC = () => {
   ];
 
   const videoSrc = "https://upload.wikimedia.org/wikipedia/commons/8/86/CNC_lathe.webm";
-  const imageFallbackSrc = "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/CNC_milling_machine.jpg/1280px-CNC_milling_machine.jpg"; // Use existing optimized image
+  const imageFallbackSrc = "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Close_up_view_of_industrial_machine_part_with_cooling_system.jpg/960px-Close_up_view_of_industrial_machine_part_with_cooling_system.jpg"; // Use existing optimized image
 
 
   return (
@@ -74,7 +74,7 @@ const OptimizedHero: React.FC = () => {
       <div className="absolute inset-0 z-0">
         {!mediaFailed ? (
           // Use <video> for background
-          <video poster="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/CNC_milling_machine.jpg/1280px-CNC_milling_machine.jpg"
+          <video poster="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Close_up_view_of_industrial_machine_part_with_cooling_system.jpg/960px-Close_up_view_of_industrial_machine_part_with_cooling_system.jpg"
             className="w-full h-full object-cover opacity-70"
             autoPlay
             loop

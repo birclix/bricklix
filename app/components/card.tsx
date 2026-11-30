@@ -19,7 +19,7 @@ const cardData: CardData[] = [
     id: 1,
     title: "CNC Machining",
     description: "Vertical machining centres, CNC milling machines and precision turning systems for industrial manufacturing.",
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/CNC_milling_machine.jpg/1280px-CNC_milling_machine.jpg",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/CNC_milling_machine.jpg/960px-CNC_milling_machine.jpg",
     imageAlt: "Illustrative industrial equipment photograph",
     tag: "CNC"
   },
@@ -27,7 +27,7 @@ const cardData: CardData[] = [
     id: 2,
     title: "Precision Metrology",
     description: "Coordinate measuring machines, probing systems and dimensional inspection solutions.",
-    image: "https://upload.wikimedia.org/wikipedia/commons/3/3d/Coordinate_Measuring_Machines_%285885465714%29.jpg",
+    image: "https://upload.wikimedia.org/wikipedia/commons/3/3d/Coordinate_Measuring_Machines_(5885465714).jpg",
     imageAlt: "Illustrative industrial equipment photograph",
     tag: "CMM"
   },
@@ -43,7 +43,7 @@ const cardData: CardData[] = [
     id: 4,
     title: "Engineering Equipment",
     description: "CNC simulation, workshop accessories, tooling and project-specific industrial supplies.",
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg/1280px-Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg/960px-Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg",
     imageAlt: "Illustrative industrial equipment photograph",
     tag: "Industrial Supply"
   }

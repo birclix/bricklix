@@ -38,8 +38,8 @@ const ServicesHero: React.FC = () => {
     const [mediaFailed, setMediaFailed] = useState<boolean>(false);
     
     // Define optimized sources
-    const videoSrc = "https://upload.wikimedia.org/wikipedia/commons/8/86/CNC_lathe.webm";
-    const imageFallbackSrc = "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg/1280px-Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg"; // Using an optimized WebP image fallback
+    const videoSrc = "https://upload.wikimedia.org/wikipedia/commons/9/9e/Timelapse_of_Bambu_Lab_X1_Carbon_printing_in_ABS_filament.webm";
+    const imageFallbackSrc = "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Machinery_setup_at_a_manufacturing_facility.jpg/960px-Machinery_setup_at_a_manufacturing_facility.jpg"; // Using an optimized WebP image fallback
 
     return (
         // SEO: Use <section> with a descriptive role
@@ -53,7 +53,7 @@ const ServicesHero: React.FC = () => {
             <div className="absolute inset-0 z-0 flex items-center justify-center">
                 {!mediaFailed ? (
                     // Video element
-                    <video poster="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg/1280px-Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg"
+                    <video poster="https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Machinery_setup_at_a_manufacturing_facility.jpg/960px-Machinery_setup_at_a_manufacturing_facility.jpg"
                         src={videoSrc}
                         autoPlay
                         loop

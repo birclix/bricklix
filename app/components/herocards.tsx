@@ -163,7 +163,7 @@ const cardData: CardData[] = [
         id: 1,
         title: "Industrial Manufacturing",
         description: "Precision machining, production equipment and inspection systems for modern manufacturing environments.",
-        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg/1280px-Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Machine_working_in_a_factory_while_cutting_material_on_a_production_line_in_the_workshop.jpg/960px-Machine_working_in_a_factory_while_cutting_material_on_a_production_line_in_the_workshop.jpg",
         altText: "Illustrative industrial equipment photograph",
         captionText: "Explore manufacturing solutions"
     },
@@ -171,7 +171,7 @@ const cardData: CardData[] = [
         id: 2,
         title: "Public Sector Procurement",
         description: "Specification-led machinery and equipment sourcing for institutional and public sector requirements.",
-        image: "https://upload.wikimedia.org/wikipedia/commons/1/1c/Warehouse_and_logistics_hub.jpg",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Container_Loading.jpg/960px-Container_Loading.jpg",
         altText: "Illustrative industrial equipment photograph",
         captionText: "Explore institutional procurement"
     },
@@ -179,7 +179,7 @@ const cardData: CardData[] = [
         id: 3,
         title: "Research & Education",
         description: "Prototyping, CNC training, simulation and laboratory equipment for engineering education and research.",
-        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Lathe_machinist.jpg/1280px-Lathe_machinist.jpg",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Worker_adjusts_a_metal_lathe_in_a_machine_workshop.jpg/960px-Worker_adjusts_a_metal_lathe_in_a_machine_workshop.jpg",
         altText: "Illustrative industrial equipment photograph",
         captionText: "Explore technical education"
     }

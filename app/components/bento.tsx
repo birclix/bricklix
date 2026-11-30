@@ -47,7 +47,7 @@ const servicesData = [
         description: 'Coordinate measuring machines and probing systems',
         icon: Palette,
         span: 'col-span-1 row-span-1',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/3/3d/Coordinate_Measuring_Machines_%285885465714%29.jpg',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/a/a3/Three_VIEW_CMMs.jpg',
         imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,
@@ -62,7 +62,7 @@ const servicesData = [
         description: 'CNC lathes and turning centres',
         icon: Smartphone,
         span: 'col-span-1 row-span-1',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Small_CNC_Turning_Center.jpg/1280px-Small_CNC_Turning_Center.jpg',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Small_CNC_Turning_Center.jpg/960px-Small_CNC_Turning_Center.jpg',
         imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,
@@ -83,7 +83,7 @@ const servicesData = [
         description: 'Specification-led industrial equipment procurement',
         icon: Database,
         span: 'lg:col-span-2 row-span-1',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/1/1c/Warehouse_and_logistics_hub.jpg',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Warehouse_filled_with_stacked_pallets_showcasing_efficient_space_usage_during_daytime_operations.jpg/960px-Warehouse_filled_with_stacked_pallets_showcasing_efficient_space_usage_during_daytime_operations.jpg',
         imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 900,
         height: 350,
@@ -98,7 +98,7 @@ const servicesData = [
         description: 'Industrial and commercial engineering supplies',
         icon: Globe,
         span: 'col-span-1 row-span-1',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg/1280px-Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Mechanical_equipment_works_on_a_production_line_in_a_factory.jpg/960px-Mechanical_equipment_works_on_a_production_line_in_a_factory.jpg',
         imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,
@@ -113,7 +113,7 @@ const servicesData = [
         description: 'Controller-based CNC simulation systems',
         icon: Settings,
         span: 'col-span-1 row-span-1',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Lathe_machinist.jpg/1280px-Lathe_machinist.jpg',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Control_panel_shows_buttons_and_knobs_in_a_machine_workshop.jpg/960px-Control_panel_shows_buttons_and_knobs_in_a_machine_workshop.jpg',
         imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,
@@ -134,7 +134,7 @@ const servicesData = [
         description: 'FDM and resin printing systems',
         icon: Cpu,
         span: 'col-span-1 row-span-1',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/3DprinterPrinting.jpg/960px-3DprinterPrinting.jpg',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/f/f4/3D_Printing.jpg',
         imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,
@@ -149,7 +149,7 @@ const servicesData = [
         description: 'Commissioning and operator training',
         icon: Cloud,
         span: 'col-span-1 row-span-1',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Lathe_machinist.jpg/1280px-Lathe_machinist.jpg',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Worker_operates_a_machine_in_a_workshop_setting.jpg/960px-Worker_operates_a_machine_in_a_workshop_setting.jpg',
         imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,
@@ -170,7 +170,7 @@ const servicesData = [
         description: 'Tooling, extraction and chip handling equipment',
         icon: Shield,
         span: 'col-span-1 row-span-1',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/CNC_milling_machine.jpg/1280px-CNC_milling_machine.jpg',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Precision_equipment_streams_aluminum_on_a_conveyor_line_within_a_busy_industrial_workshop.jpg/960px-Precision_equipment_streams_aluminum_on_a_conveyor_line_within_a_busy_industrial_workshop.jpg',
         imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,
@@ -185,7 +185,7 @@ const servicesData = [
         description: 'Scanning and reverse engineering equipment',
         icon: Zap,
         span: 'lg:col-span-2 row-span-1',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/3/3d/Coordinate_Measuring_Machines_%285885465714%29.jpg',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/2/26/VIUscan_handheld_3D_scanner_in_use.jpg',
         imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 900,
         height: 350,
@@ -200,7 +200,7 @@ const servicesData = [
         description: 'Filaments, resins and maintenance supplies',
         icon: Lock,
         span: 'col-span-1 row-span-1',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/3DprinterPrinting.jpg/960px-3DprinterPrinting.jpg',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/3D_Printing_Filament_789.jpg/960px-3D_Printing_Filament_789.jpg',
         imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,
@@ -221,7 +221,7 @@ const servicesData = [
         description: 'Technical specification and compliance review',
         icon: Layers,
         span: 'col-span-1 row-span-1',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/f/f0/CNC_Mill_1.jpg',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Digital_display_shows_measurement_tools_in_a_workshop_setting.jpg/960px-Digital_display_shows_measurement_tools_in_a_workshop_setting.jpg',
         imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,

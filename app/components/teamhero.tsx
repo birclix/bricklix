@@ -15,7 +15,7 @@ interface TeamMember {
     color: string;
 }
 
-const teamMembers: TeamMember[] = [{id:5,image:'/k.jpg',name:'Kashif Zulfiqar Awan',role:'CEO / President',color:'from-stone-700 to-stone-900'},{id:6,image:'/a.jpeg',name:'Anas Shahid',role:'Managing Director',color:'from-red-900 to-stone-900'}];
+const teamMembers: TeamMember[] = [{"id":1,"image":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Rotating_machinery_operates_in_a_factory_setting.jpg/960px-Rotating_machinery_operates_in_a_factory_setting.jpg","name":"Rotating machinery operates in a factory setting","role":"Industrial capability","color":"from-stone-700 to-red-900"},{"id":2,"image":"https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Worker_organizes_metal_hardware_in_a_warehouse.jpg/960px-Worker_organizes_metal_hardware_in_a_warehouse.jpg","name":"Worker organizes metal hardware in a warehouse","role":"Industrial capability","color":"from-stone-700 to-red-900"},{"id":3,"image":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Control_panel_displays_settings_and_data_on_a_machine.jpg/960px-Control_panel_displays_settings_and_data_on_a_machine.jpg","name":"Control panel displays settings and data on a machine","role":"Industrial capability","color":"from-stone-700 to-red-900"},{"id":4,"image":"https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Robot_arm_picks_up_cylindrical_objects_in_a_factory_setting.jpg/960px-Robot_arm_picks_up_cylindrical_objects_in_a_factory_setting.jpg","name":"Robot arm picks up cylindrical objects in a factory setting","role":"Industrial capability","color":"from-stone-700 to-red-900"},{"id":5,"image":"https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Working_in_a_manufacturing_facility.jpg/960px-Working_in_a_manufacturing_facility.jpg","name":"Working in a manufacturing facility","role":"Industrial capability","color":"from-stone-700 to-red-900"},{"id":6,"image":"https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Machine_prepares_materials_for_processing_at_a_manufacturing_facility.jpg/960px-Machine_prepares_materials_for_processing_at_a_manufacturing_facility.jpg","name":"Machine prepares materials for processing at a manufacturing facility","role":"Industrial capability","color":"from-stone-700 to-red-900"},{"id":7,"image":"https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Control_panel_of_a_robotic_arm_in_a_factory.jpg/960px-Control_panel_of_a_robotic_arm_in_a_factory.jpg","name":"Control panel of a robotic arm in a factory","role":"Industrial capability","color":"from-stone-700 to-red-900"},{"id":8,"image":"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Close_view_of_a_robotic_arm_with_a_precision_tool_in_a_modern_manufacturing_facility.jpg/960px-Close_view_of_a_robotic_arm_with_a_precision_tool_in_a_modern_manufacturing_facility.jpg","name":"Close view of a robotic arm with a precision tool in a modern manufacturing facility","role":"Industrial capability","color":"from-stone-700 to-red-900"}];
 
 // Component for individual team member card (150x150 strict size)
 const TeamCard = ({ member }: { member: TeamMember }) => {
@@ -71,7 +71,7 @@ export default function TeamFamilySection() {
     return (
         <section className="relative bg-black py-20 px-4 overflow-hidden">
             {/* 🎥 BACKGROUND VIDEO CONTAINER 🎥 */}
-            <video poster="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Lathe_machinist.jpg/1280px-Lathe_machinist.jpg"
+            <video poster="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Workers_operating_machinery_in_a_factory_setting.jpg/960px-Workers_operating_machinery_in_a_factory_setting.jpg"
                 autoPlay
                 loop
                 muted
@@ -80,7 +80,7 @@ export default function TeamFamilySection() {
             // ! IMPORTANT: Replace this with the actual path to your video file
             // I suggest using a subtle, abstract, or tech-themed video.
             >
-                <source src="https://upload.wikimedia.org/wikipedia/commons/8/86/CNC_lathe.webm" type="video/webm" />
+                <source src="https://upload.wikimedia.org/wikipedia/commons/9/98/Armadas-assembly-timelapse.webm" type="video/webm" />
                 {/* Fallback for browsers that don't support the video tag */}
                 Your browser does not support the video tag.
             </video>
@@ -114,7 +114,7 @@ export default function TeamFamilySection() {
                         , One Family.
                     </h1>
                     <p className="text-stone-300 text-lg md:text-xl max-w-4xl mx-auto leading-relaxed">
-                        Meet the leadership guiding Bricklix’s industrial equipment and procurement business.
+                        Explore the engineering environments and industrial capabilities that inform our business.
                     </p>
                 </div>
 
