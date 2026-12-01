@@ -120,6 +120,10 @@ const ServicesHero: React.FC = () => {
                             Request a Quotation
                             <ArrowRight className="ml-3 w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
                         </Link>
+                        <Link href="/services#product-catalogue" className="group flex items-center justify-center px-6 py-4 font-semibold text-lg text-white rounded-xl border border-white/50 bg-black/20 transition-colors hover:bg-white hover:text-black max-w-xs sm:max-w-none mx-auto sm:mx-0">
+                            Browse Products
+                            <ArrowRight className="ml-3 w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+                        </Link>
                         
                         
                     </div>
