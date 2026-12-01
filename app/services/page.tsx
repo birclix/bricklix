@@ -28,10 +28,10 @@ export default function servicesPage() {
       <AgendaSection />
       <ServicesBentoGrid />
       <ServicesQuotation />
-      <PricingSection />
 
       <CTASection />
       <IndustrialAccessories context="equipment" />
+      <PricingSection />
     </div>
   );
 }
