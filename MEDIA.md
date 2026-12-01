@@ -9,7 +9,6 @@ Each distinct section uses its own source file. A hero poster may be reused sole
 - CNC lathe.webm — https://upload.wikimedia.org/wikipedia/commons/8/86/CNC_lathe.webm
 - Timelapse of Bambu Lab X1 Carbon printing in ABS filament.webm — https://upload.wikimedia.org/wikipedia/commons/9/9e/Timelapse_of_Bambu_Lab_X1_Carbon_printing_in_ABS_filament.webm
 - 20201119-TFAA-LSC-0052-CLIP.webm — https://upload.wikimedia.org/wikipedia/commons/c/c0/20201119-TFAA-LSC-0052-CLIP.webm
-- Armadas-assembly-timelapse.webm — https://upload.wikimedia.org/wikipedia/commons/9/98/Armadas-assembly-timelapse.webm
 - 3D-printing.webm — https://upload.wikimedia.org/wikipedia/commons/a/a8/3D-printing.webm
 - CNC milling machine.jpg — https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/CNC_milling_machine.jpg/960px-CNC_milling_machine.jpg
 - Coordinate Measuring Machines (5885465714).jpg — https://upload.wikimedia.org/wikipedia/commons/3/3d/Coordinate_Measuring_Machines_(5885465714).jpg
@@ -62,3 +61,6 @@ Each distinct section uses its own source file. A hero poster may be reused sole
 - Control panel of a robotic arm in a factory.jpg — https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Control_panel_of_a_robotic_arm_in_a_factory.jpg/960px-Control_panel_of_a_robotic_arm_in_a_factory.jpg
 - Close view of a robotic arm with a precision tool in a modern manufacturing facility.jpg — https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Close_view_of_a_robotic_arm_with_a_precision_tool_in_a_modern_manufacturing_facility.jpg/960px-Close_view_of_a_robotic_arm_with_a_precision_tool_in_a_modern_manufacturing_facility.jpg
 - CMM precision inspection (AI-generated, Industries hero only) — https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261130_204032_db1a8f7d-8a0a-46f7-a957-b04547eeac3a.mp4
+
+- About Us: Stäubli TP80 industrial pick-and-place robot — https://upload.wikimedia.org/wikipedia/commons/transcoded/6/64/Staubli_TP80_pick_and_place.ogv/Staubli_TP80_pick_and_place.ogv.720p.vp9.webm (CC BY 3.0, no_kids_for_dads; cropped, muted and looped).
+- Industries: existing custom CMM video retained; automatic looping and native controls disabled.

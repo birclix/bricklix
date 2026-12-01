@@ -71,20 +71,27 @@ export default function TeamFamilySection() {
     return (
         <section className="relative bg-black py-20 px-4 overflow-hidden">
             {/* 🎥 BACKGROUND VIDEO CONTAINER 🎥 */}
-            <video poster="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Workers_operating_machinery_in_a_factory_setting.jpg/960px-Workers_operating_machinery_in_a_factory_setting.jpg"
+            <video poster="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Staubli_TP80_pick_and_place.ogv/1280px--Staubli_TP80_pick_and_place.ogv.jpg"
+                preload="metadata"
+                controls={false}
+                disablePictureInPicture
+                disableRemotePlayback
+                tabIndex={-1}
+                aria-hidden="true"
                 autoPlay
                 loop
                 muted
                 playsInline
-                className="absolute inset-0 w-full h-full object-cover opacity-95"
-                style={{ filter: "brightness(1.25)" }}
+                className="absolute inset-0 w-full h-full object-cover opacity-100 pointer-events-none"
+                style={{ filter: "brightness(0.95) saturate(0.9)" }}
             // ! IMPORTANT: Replace this with the actual path to your video file
             // I suggest using a subtle, abstract, or tech-themed video.
             >
-                <source src="https://upload.wikimedia.org/wikipedia/commons/9/98/Armadas-assembly-timelapse.webm" type="video/webm" />
+                <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/6/64/Staubli_TP80_pick_and_place.ogv/Staubli_TP80_pick_and_place.ogv.720p.vp9.webm" type="video/webm" />
                 {/* Fallback for browsers that don't support the video tag */}
                 Your browser does not support the video tag.
             </video>
+            <div className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-b from-black/40 via-black/30 to-black/60" aria-hidden="true" />
 
 
             {/* Existing Background Grid Pattern and Floating Elements (Aesthetic) - Now over the video */}
@@ -106,7 +113,7 @@ export default function TeamFamilySection() {
                 {/* Header Section */}
                 <div className={`text-center mb-16 transition-all duration-1000 ${isHeaderVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
                     }`}>
-                    <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+                    <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
                         One Team,
                         <br />
                         <span className="bg-gradient-to-r from-red-500 to-red-600 bg-clip-text text-transparent">
@@ -114,7 +121,7 @@ export default function TeamFamilySection() {
                         </span>
                         , One Family.
                     </h1>
-                    <p className="text-stone-300 text-lg md:text-xl max-w-4xl mx-auto leading-relaxed">
+                    <p className="text-stone-100 drop-shadow-md text-lg md:text-xl max-w-4xl mx-auto leading-relaxed">
                         Explore the engineering environments and industrial capabilities that inform our business.
                     </p>
                 </div>

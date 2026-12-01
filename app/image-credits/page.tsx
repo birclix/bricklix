@@ -58,13 +58,6 @@ const credits = [
     "licenseUrl": null
   },
   {
-    "title": "Armadas-assembly-timelapse.webm",
-    "author": "NASA",
-    "license": "Public domain (US government work)",
-    "source": "https://commons.wikimedia.org/wiki/File:Armadas-assembly-timelapse.webm",
-    "licenseUrl": null
-  },
-  {
     "title": "3D-printing.webm",
     "author": "See original file for creator",
     "license": "CC BY-SA 2.0",
@@ -427,6 +420,13 @@ const credits = [
     "license": "Illustrative generated footage, not an actual Bricklix installation",
     "source": "https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261130_204032_db1a8f7d-8a0a-46f7-a957-b04547eeac3a.mp4",
     "licenseUrl": null
+  },
+  {
+    "title": "Staubli TP80 pick and place.ogv",
+    "author": "no_kids_for_dads",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Staubli_TP80_pick_and_place.ogv",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
   }
 ];
 export default function ImageCredits(){return <section className="bg-black text-white min-h-screen px-6 py-28"><div className="max-w-4xl mx-auto"><h1 className="text-4xl md:text-6xl font-light mb-6">Image <span className="text-red-500">credits</span></h1><p className="text-gray-300 mb-10">Illustrative industrial photography and footage, not Bricklix-owned facilities or delivered installations. Media is scaled or cropped responsively, and hero footage is muted and looped. The original file pages provide full creator and licensing information.</p><ul className="space-y-6">{credits.map(item=><li key={item.title} className="border-b border-white/10 pb-5"><a href={item.source} className="text-white underline underline-offset-4" target="_blank" rel="noreferrer">{item.title}</a><p className="text-gray-400">{item.author} · {item.licenseUrl ? <a href={item.licenseUrl} target="_blank" rel="noreferrer" className="underline">{item.license}</a> : item.license}</p></li>)}</ul></div></section>}
