@@ -513,17 +513,101 @@ const credits = [
     "licenseUrl": null
   },
   {
+    "title": "Gear shaving machines — catalogue reference photograph",
+    "author": "www.emag.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.emag.com/products-services/machines/gear-cutting-machines/shaving-machines/raso-400/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Gear skiving machines — catalogue reference photograph",
+    "author": "www.rikienterprises.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.rikienterprises.com/en/listings/6039800-yunil-neops-200",
+    "licenseUrl": null
+  },
+  {
+    "title": "Conventional lathes — catalogue reference photograph",
+    "author": "www.cormak.pl",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.cormak.pl/gb/511-conventional-lathes",
+    "licenseUrl": null
+  },
+  {
     "title": "Conventional milling machines — catalogue reference photograph",
-    "author": "Grizzly Industrial",
+    "author": "www.grizzly.com",
     "license": "Third-party reference; publication permission not verified",
     "source": "https://www.grizzly.com/products/grizzly-9-x-42-vertical-mill-w-power-feed/g9901",
     "licenseUrl": null
   },
   {
-    "title": "Drilling machines — catalogue reference photograph",
-    "author": "KAKA listing",
+    "title": "Conventional grinding machines — catalogue reference photograph",
+    "author": "www.fortunepacific.net",
     "license": "Third-party reference; publication permission not verified",
-    "source": "https://www.ebay.com/itm/334890941945",
+    "source": "https://www.fortunepacific.net/sg2550f-ah-ahr-ahd-saddle-moving-surface-grinder-p00220p1.html",
+    "licenseUrl": null
+  },
+  {
+    "title": "Band saw machines — catalogue reference photograph",
+    "author": "www.bandsaw.com.tw",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.bandsaw.com.tw/h-400",
+    "licenseUrl": null
+  },
+  {
+    "title": "Circular saw machines — catalogue reference photograph",
+    "author": "www.penntoolco.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.penntoolco.com/baileigh-cs-350eu-manual-circular-cold-saw-14-blade-ba9-1002535/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Hacksaw machines — catalogue reference photograph",
+    "author": "www.ajax-mach.co.uk",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.ajax-mach.co.uk/sawing-machines/power-hacksaws/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Drilling machines — catalogue reference photograph",
+    "author": "www.sgs-engineering.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.sgs-engineering.com/sip-industrial-f40-ida-vari-speed-2.2kw-400v-floor-pillar-drill",
+    "licenseUrl": null
+  },
+  {
+    "title": "Tapping machines — catalogue reference photograph",
+    "author": "www.sytbrother.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.sytbrother.com/html/product/2017-3-27/132.html",
+    "licenseUrl": null
+  },
+  {
+    "title": "Thread rolling machines — catalogue reference photograph",
+    "author": "www.hesindustries.com.my",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.hesindustries.com.my/service.html",
+    "licenseUrl": null
+  },
+  {
+    "title": "Shearing machines — catalogue reference photograph",
+    "author": "www.aajjo.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.aajjo.com/product/q11k-guillotine-shearing-machine-max-shear-width-1000-2000-mm-in-ahmedabad-adk-engineering-solutions",
+    "licenseUrl": null
+  },
+  {
+    "title": "Rolling machines — catalogue reference photograph",
+    "author": "www.yeshunmachinery.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.yeshunmachinery.com/fr/w11-3-roller-mechanical-symmetric-plate-rolling-machine-w11-25x3100",
+    "licenseUrl": null
+  },
+  {
+    "title": "Bending machines — catalogue reference photograph",
+    "author": "pt.harsle.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://pt.harsle.com/how-a-cnc-press-brake-machine-work",
     "licenseUrl": null
   },
   {
@@ -555,10 +639,38 @@ const credits = [
     "licenseUrl": null
   },
   {
+    "title": "Laser cutting machines — catalogue reference photograph",
+    "author": "www.ifrontiers.lk",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.ifrontiers.lk/machineries/g-weike-lf3015e/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Laser marking machines — catalogue reference photograph",
+    "author": "es.speedy-laser.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://es.speedy-laser.com/Grabador-l%C3%A1ser-de-fibra-Raycus-de-50-W-para-trabajos-en-metal-pd41326915.html",
+    "licenseUrl": null
+  },
+  {
+    "title": "Laser engraving machines — catalogue reference photograph",
+    "author": "de.omtech.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://de.omtech.com/products/omtech-60w-700x500mm-co2-laser-graviermaschine-gravurmaschine-schneider-engraver-cutter-engraving",
+    "licenseUrl": null
+  },
+  {
     "title": "Laser welding machines — catalogue reference photograph",
     "author": "HGTECH",
     "license": "Third-party reference; publication permission not verified",
     "source": "https://hgtech-factory.en.made-in-china.com/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Laser cleaning machines — catalogue reference photograph",
+    "author": "www.sfxindustrial.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.sfxindustrial.com/collections/continuous-laser-cleaner",
     "licenseUrl": null
   },
   {
@@ -569,6 +681,69 @@ const credits = [
     "licenseUrl": null
   },
   {
+    "title": "Portable measuring arms — catalogue reference photograph",
+    "author": "www.directindustry.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.directindustry.com/prod/kreon-technologies/product-8896-1570087.html",
+    "licenseUrl": null
+  },
+  {
+    "title": "3D laser scanners — catalogue reference photograph",
+    "author": "dynamic-3d.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://dynamic-3d.com/handyscan-black-elite-limited/",
+    "licenseUrl": null
+  },
+  {
+    "title": "HyperScan & probe systems — catalogue reference photograph",
+    "author": "www.mena3d.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.mena3d.com/products/1",
+    "licenseUrl": null
+  },
+  {
+    "title": "Structured-light scanners — catalogue reference photograph",
+    "author": "primalecco.it",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://primalecco.it/economia/record-di-ordini-per-costamp-group/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Layout CMM machines — catalogue reference photograph",
+    "author": "www.directindustry-china.cn",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.directindustry-china.cn/prod/hexagon-manufacturing-intelligence/product-5623-1131253.html",
+    "licenseUrl": null
+  },
+  {
+    "title": "Multisensor & optical CMMs — catalogue reference photograph",
+    "author": "www.zeiss.ch",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.zeiss.ch/messtechnik/systeme/koordinatenmessgeraete/optische-messgeraete/o-inspect.html",
+    "licenseUrl": null
+  },
+  {
+    "title": "Laser tracker systems — catalogue reference photograph",
+    "author": "harpersurveying.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://harpersurveying.com/shop/leica-at402/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Universal testing machines (UTM) — catalogue reference photograph",
+    "author": "www.cometech.com.tw",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.cometech.com.tw/tensile-testing-machine/QC-505M1F.html",
+    "licenseUrl": null
+  },
+  {
+    "title": "Wireless handheld 3D scanners — catalogue reference photograph",
+    "author": "www.ebay.com.au",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.ebay.com.au/itm/235782753574",
+    "licenseUrl": null
+  },
+  {
     "title": "Indexable inserts — catalogue reference photograph",
     "author": "DTS",
     "license": "Third-party reference; publication permission not verified",
@@ -576,10 +751,31 @@ const credits = [
     "licenseUrl": null
   },
   {
+    "title": "Insert holders — catalogue reference photograph",
+    "author": "www.ebuy7.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.ebuy7.com/de/cnc-tool-lathe-turning-tool-bar-95-degrees-outer-circle-turning-tool-mclnr2020k12-diamond-end-face-machine-clip-bar.html",
+    "licenseUrl": null
+  },
+  {
     "title": "Drills — catalogue reference photograph",
     "author": "DTS",
     "license": "Third-party reference; publication permission not verified",
     "source": "https://dts.com.pk/cutting-tools/",
+    "licenseUrl": null
+  },
+  {
+    "title": "End mills — catalogue reference photograph",
+    "author": "ultra-shear.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://ultra-shear.com/products/uf35074u-4x",
+    "licenseUrl": null
+  },
+  {
+    "title": "Taps — catalogue reference photograph",
+    "author": "m.made-in-china.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://m.made-in-china.com/product/Machine-Taps-DIN-376-Form-C-Spiral-Flute-Hsse-Tin-M14-X-2-0-1934798582.html",
     "licenseUrl": null
   },
   {
@@ -618,10 +814,24 @@ const credits = [
     "licenseUrl": null
   },
   {
+    "title": "Arbors — catalogue reference photograph",
+    "author": "cnctechnology.ru",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://cnctechnology.ru/catalog/komplektuyushchie_k_chpu/shpindeli_elektricheskie/aksessuary_dlya_shpindelej_s_avtosmenoy_instrumenta/9468/",
+    "licenseUrl": null
+  },
+  {
     "title": "Gun drills — catalogue reference photograph",
     "author": "DTS",
     "license": "Third-party reference; publication permission not verified",
     "source": "https://dts.com.pk/cutting-tools/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Gun reamers — catalogue reference photograph",
+    "author": "www.optcuttingtools.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.optcuttingtools.com/hard-alloy-gun-reamer-machining-depth-product/",
     "licenseUrl": null
   },
   {
@@ -646,10 +856,24 @@ const credits = [
     "licenseUrl": null
   },
   {
+    "title": "PCD inserts — catalogue reference photograph",
+    "author": "www.directindustry.es",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.directindustry.es/prod/tungaloy-europe/product-8425-2639920.html",
+    "licenseUrl": null
+  },
+  {
     "title": "Thread rolling dies — catalogue reference photograph",
     "author": "DTS",
     "license": "Third-party reference; publication permission not verified",
     "source": "https://dts.com.pk/cutting-tools/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Rack dies — catalogue reference photograph",
+    "author": "tools.metiz.com.tw",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://tools.metiz.com.tw/rolling-dies-flat-high-performance.html",
     "licenseUrl": null
   },
   {
@@ -660,6 +884,34 @@ const credits = [
     "licenseUrl": null
   },
   {
+    "title": "FDM / FFF 3D printers — catalogue reference photograph",
+    "author": "www.polyfab3d.nl",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.polyfab3d.nl/3d-printer/3033-creality-ender-3-v3-se.html",
+    "licenseUrl": null
+  },
+  {
+    "title": "Resin 3D printers — catalogue reference photograph",
+    "author": "stomamart.ru",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://stomamart.ru/rubric/product/3d-printer-anycubic-photon-mono/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Dual-nozzle 3D printers — catalogue reference photograph",
+    "author": "3dpros.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://3dpros.com/printers/bambu-lab-h2d",
+    "licenseUrl": null
+  },
+  {
+    "title": "Enclosed 3D printers — catalogue reference photograph",
+    "author": "filamentdepom.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://filamentdepom.com/bambu-lab-p2s-3d-yazici-959",
+    "licenseUrl": null
+  },
+  {
     "title": "Large-format resin printers — catalogue reference photograph",
     "author": "ELEGOO",
     "license": "Third-party reference; publication permission not verified",
@@ -667,10 +919,66 @@ const credits = [
     "licenseUrl": null
   },
   {
+    "title": "Wash & cure stations — catalogue reference photograph",
+    "author": "jxnsr2022.en.made-in-china.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://jxnsr2022.en.made-in-china.com/product/LZlGeBKyLIaV/China-Anycubic-Wash-Cure-Plus-3-0-Powerful-Curing-Light-Large-Size-for-Anycubic-Mono-M5s-LCD-Msla-SLA-3D-Printer-.html",
+    "licenseUrl": null
+  },
+  {
+    "title": "Filaments (1.75 mm) — catalogue reference photograph",
+    "author": "www.cdiscount.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.cdiscount.com/informatique/cartouche-encre-toner/3d-printer-filament-pla-1-75mm-1kg-bobine-materiau/f-1070618-1971713180600896.html",
+    "licenseUrl": null
+  },
+  {
+    "title": "Photopolymer resins (405 nm) — catalogue reference photograph",
+    "author": "www.vnici.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.vnici.com/pt/405-nm-engineering-like-photosensitive-resin-for-3d-printing.html",
+    "licenseUrl": null
+  },
+  {
+    "title": "3D printer maintenance supplies — catalogue reference photograph",
+    "author": "www.3djake.nl",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.3djake.nl/bambu-lab/lubricant-grease-and-lubricant-oil",
+    "licenseUrl": null
+  },
+  {
+    "title": "CNC milling simulators — catalogue reference photograph",
+    "author": "www.fanucamerica.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.fanucamerica.com/products/simulator",
+    "licenseUrl": null
+  },
+  {
+    "title": "CNC turning simulators — catalogue reference photograph",
+    "author": "abplanalp.ua",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://abplanalp.ua/ru/simulyator-haas-next-generation-control-ngc",
+    "licenseUrl": null
+  },
+  {
+    "title": "CNC controller training systems — catalogue reference photograph",
+    "author": "www.fanucamerica.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.fanucamerica.com/solutions/applications/cnc-turning",
+    "licenseUrl": null
+  },
+  {
     "title": "Coolant tanks & pumps — catalogue reference photograph",
     "author": "Haas Automation",
     "license": "Third-party reference; publication permission not verified",
     "source": "https://www.haascnc.com/productivity/chip-and-coolant-management/100gal.html",
+    "licenseUrl": null
+  },
+  {
+    "title": "Machine cleaning guns — catalogue reference photograph",
+    "author": "yhbeco.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://yhbeco.com/board/bbs/board.php?bo_table=kor_product1&wr_id=65",
     "licenseUrl": null
   },
   {
@@ -685,6 +993,90 @@ const credits = [
     "author": "Jorgensen",
     "license": "Third-party reference; publication permission not verified",
     "source": "https://www.jorgensenconveyors.com/product/integrated-conveyor-filtration-solutions/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Machine enclosures — catalogue reference photograph",
+    "author": "www.leinuojx.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.leinuojx.com/sbwk.html",
+    "licenseUrl": null
+  },
+  {
+    "title": "Machine guards — catalogue reference photograph",
+    "author": "www.hellopro.fr",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.hellopro.fr/protection-machines-version-grillagee-x-guard-1001943-6014777-produit.html",
+    "licenseUrl": null
+  },
+  {
+    "title": "Mist collectors — catalogue reference photograph",
+    "author": "cncmarket.ca",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://cncmarket.ca/catalog/metalworking-fluids/mist-collectors/p_easycut-eomc-75c",
+    "licenseUrl": null
+  },
+  {
+    "title": "Dust extractors — catalogue reference photograph",
+    "author": "primeindustrialusa.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://primeindustrialusa.com/products/dust-extractors-480v-3ph-bartell-global-r2d2",
+    "licenseUrl": null
+  },
+  {
+    "title": "Lubrication systems — catalogue reference photograph",
+    "author": "www.emosmarketing.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.emosmarketing.com/urun/cnc-kizak-yaglama-pompasi",
+    "licenseUrl": null
+  },
+  {
+    "title": "Heat exchangers — catalogue reference photograph",
+    "author": "bermo.com.br",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://bermo.com.br/produtos/detalhes/bl100-trocador-de-calor-a-placas-gaxetado/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Spindle coolers — catalogue reference photograph",
+    "author": "www.teyuchiller.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.teyuchiller.com/cnc-spindle-refrigeration-air-cooled-water-chillers_p39.html",
+    "licenseUrl": null
+  },
+  {
+    "title": "CNC transformers — catalogue reference photograph",
+    "author": "simoncnc.en.made-in-china.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://simoncnc.en.made-in-china.com/product/OErpUYhMvHkQ/China-Customized-6kVA-8kVA-Distribution-Three-Phase-Down-Step-up-Dry-Type-Transformer.html",
+    "licenseUrl": null
+  },
+  {
+    "title": "Leveling kits — catalogue reference photograph",
+    "author": "uk.misumi-ec.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://uk.misumi-ec.com/vona2/detail/110300476370/?HissuCode=HAJPS5050-20",
+    "licenseUrl": null
+  },
+  {
+    "title": "Probing systems — catalogue reference photograph",
+    "author": "www.renishaw.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.renishaw.com/en/renishaw-and-hartford-combine-to-deliver-intelligent-smart-factory-solutions--43702",
+    "licenseUrl": null
+  },
+  {
+    "title": "Tooling — catalogue reference photograph",
+    "author": "www.ebay.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.ebay.com/itm/177828118081",
+    "licenseUrl": null
+  },
+  {
+    "title": "Operating & maintenance manuals — catalogue reference photograph",
+    "author": "www.okuma.com",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.okuma.com/handbook",
     "licenseUrl": null
   }
 ];

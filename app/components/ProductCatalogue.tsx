@@ -486,8 +486,8 @@ export default function ProductCatalogue() {
                 </div>
                 <p className="mt-2 text-sm sm:text-base text-stone-400">{category.description}</p>
               </header>
-              <ul className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-px bg-stone-800">
-                {category.items.map(([name, detail]) => <li key={name} className="group flex flex-col bg-black/80 min-w-0">
+              <ul className="grid grid-cols-2 xl:grid-cols-6 gap-px bg-stone-800">
+                {category.items.map(([name, detail], index) => { const count = category.items.length; const remaining = count % 3; const lastRow = remaining > 0 && index >= count - remaining; const desktopSpan = lastRow ? (remaining === 1 ? "xl:col-span-6" : "xl:col-span-3") : "xl:col-span-2"; const tabletSpan = count % 2 === 1 && index === count - 1 ? "md:col-span-2" : "md:col-span-1"; return <li key={name} className={`group flex flex-col bg-black/80 min-w-0 col-span-2 ${tabletSpan} ${desktopSpan}`}>
                   <CatalogueProductImage name={name} />
                   <div className="p-5 sm:p-6 flex items-start gap-3 flex-1">
                     <CheckCircle2 className="w-5 h-5 text-red-400 mt-0.5 shrink-0" aria-hidden="true" />
@@ -497,7 +497,7 @@ export default function ProductCatalogue() {
                       <Link href="/contact" className="inline-flex mt-4 items-center gap-2 text-xs font-semibold text-red-400 hover:text-white">Request quote <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" /></Link>
                     </div>
                   </div>
-                </li>)}
+                </li>; })}
               </ul>
               <div className="px-5 sm:px-7 py-4 flex justify-end border-t border-stone-800">
                 <Link href="/contact" className="inline-flex items-center gap-2 text-sm font-semibold text-red-400 hover:text-white transition-colors">Request a quotation <ArrowUpRight className="w-4 h-4" aria-hidden="true" /></Link>
