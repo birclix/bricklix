@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import React from "react";
 import HeroSection from "../components/serviceshero";
+import IndustrialAccessories from "../components/IndustrialAccessories";
 import AgendaSection from "../components/circles";
 import ServicesBentoGrid from "../components/bento";
 import PricingSection from "../components/servpricing";
@@ -24,6 +25,7 @@ export default function servicesPage() {
   return (
     <div className="overflow-x-clip">
       <HeroSection />
+      <IndustrialAccessories context="equipment" />
       <AgendaSection />
       <ServicesBentoGrid />
       <ServicesQuotation />
