@@ -1,5 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
+import CatalogueProductImage from './CatalogueProductImage';
 import Link from 'next/link';
 import { ArrowUpRight, Search, CheckCircle2 } from 'lucide-react';
 
@@ -486,11 +487,15 @@ export default function ProductCatalogue() {
                 <p className="mt-2 text-sm sm:text-base text-stone-400">{category.description}</p>
               </header>
               <ul className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-px bg-stone-800">
-                {category.items.map(([name, detail]) => <li key={name} className="bg-black/80 p-5 sm:p-6 flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-red-400 mt-0.5 shrink-0" aria-hidden="true" />
-                  <div className="min-w-0">
-                    <h4 className="font-semibold text-white text-base">{name}</h4>
-                    <p className="mt-1 text-sm text-stone-300 leading-relaxed">{detail}</p>
+                {category.items.map(([name, detail]) => <li key={name} className="group flex flex-col bg-black/80 min-w-0">
+                  <CatalogueProductImage name={name} />
+                  <div className="p-5 sm:p-6 flex items-start gap-3 flex-1">
+                    <CheckCircle2 className="w-5 h-5 text-red-400 mt-0.5 shrink-0" aria-hidden="true" />
+                    <div className="min-w-0 flex-1">
+                      <h4 className="font-semibold text-white text-base">{name}</h4>
+                      <p className="mt-1 text-sm text-stone-300 leading-relaxed">{detail}</p>
+                      <Link href="/contact" className="inline-flex mt-4 items-center gap-2 text-xs font-semibold text-red-400 hover:text-white">Request quote <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" /></Link>
+                    </div>
                   </div>
                 </li>)}
               </ul>
@@ -500,7 +505,7 @@ export default function ProductCatalogue() {
             </article>
           ))}
         </div>
-        <p className="mt-8 text-sm text-stone-400 leading-relaxed">Products are supplied or sourced on request. Availability, manufacturer, model, technical compliance, configuration, accessories, delivery and warranty are confirmed in each quotation. No claim of exclusive distributorship or immediate stock is made.</p>
+        <p className="mt-8 text-sm text-stone-400 leading-relaxed">Products are supplied or sourced on request. Availability, manufacturer, model, technical compliance, configuration, accessories, delivery and warranty are confirmed in each quotation. Product images and schematics are illustrative references, not confirmations of the supplied model or available stock. No claim of exclusive distributorship is made.</p>
       </div>
     </section>
   );

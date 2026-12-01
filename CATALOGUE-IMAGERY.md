@@ -1,0 +1,97 @@
+# Catalogue imagery
+
+93 local illustrative schematics; 37 distinct externally hosted reference photograph candidates. DTS files were linked from public category pages but individual remote loading and publication permissions were not verified. Confirm permissions and validate loading before public release. Cards revert to local illustrations when a reference photo fails. Diagrams are illustrative, not dimensional or model-specific; similar product classes share schematic forms.
+
+- CNC turning centres: /catalogue-illustrations/cnc-turning-centres.svg | https://dts.com.pk/wp-content/uploads/2022/01/Untitled-1.jpg | https://dts.com.pk/cnc-machines/
+- CNC machining centres (VMC / HMC): /catalogue-illustrations/cnc-machining-centres-vmc-hmc.svg | https://dts.com.pk/wp-content/uploads/2022/01/Untitled-1-1.jpg | https://dts.com.pk/cnc-machines/
+- Automatic Swiss-type lathes: /catalogue-illustrations/automatic-swiss-type-lathes.svg | https://dts.com.pk/wp-content/uploads/2022/01/JSL-32AB.jpg | https://dts.com.pk/cnc-machines/
+- CNC vertical lathes: /catalogue-illustrations/cnc-vertical-lathes.svg | https://dts.com.pk/wp-content/uploads/2022/02/asdasdas.jpg | https://dts.com.pk/cnc-machines/
+- Special-purpose machines (SPM): /catalogue-illustrations/special-purpose-machines-spm.svg | https://dts.com.pk/wp-content/uploads/2022/02/spm.jpeg | https://dts.com.pk/cnc-machines/
+- CNC grinding machines: /catalogue-illustrations/cnc-grinding-machines.svg | https://dts.com.pk/wp-content/uploads/2022/02/Untitled-2.jpg | https://dts.com.pk/cnc-machines/
+- EDM machines: /catalogue-illustrations/edm-machines.svg | https://dts.com.pk/wp-content/uploads/2022/01/CNC-EDM-EB1000R.jpg | https://dts.com.pk/cnc-machines/
+- Wire-cut EDM machines: /catalogue-illustrations/wire-cut-edm-machines.svg | https://dts.com.pk/wp-content/uploads/2022/01/Wi-L400S-.jpg | https://dts.com.pk/cnc-machines/
+- Broaching machines: /catalogue-illustrations/broaching-machines.svg | https://dts.com.pk/wp-content/uploads/2022/02/broaching-machine-1.png | https://dts.com.pk/cnc-machines/
+- Gun drilling machines: /catalogue-illustrations/gun-drilling-machines.svg | https://dts.com.pk/wp-content/uploads/2022/02/gun-drill.jpg | https://dts.com.pk/cnc-machines/
+- Gear hobbing machines: /catalogue-illustrations/gear-hobbing-machines.svg | https://dts.com.pk/wp-content/uploads/2022/02/gear-cutting-1.jpg | https://dts.com.pk/cnc-machines/
+- Gear shaping machines: /catalogue-illustrations/gear-shaping-machines.svg | https://i.machineryhost.com/eb1e78328c46506b46a4ac4a1e378b91/a5b0338d77b28bfa12eab700ebe25098/large-used-tos-oha-12-a-auto-cycle-high-speed-gear-shaper-machine.jpg | https://www.libertymachines.in/
+- Gear shaving machines: /catalogue-illustrations/gear-shaving-machines.svg
+- Gear skiving machines: /catalogue-illustrations/gear-skiving-machines.svg
+- Conventional lathes: /catalogue-illustrations/conventional-lathes.svg
+- Conventional milling machines: /catalogue-illustrations/conventional-milling-machines.svg | https://cdn0.grizzly.com/pics/jpeg2000/g/g9901-bf07f1ace89116935406d26723f3e925.jpg | https://www.grizzly.com/products/grizzly-9-x-42-vertical-mill-w-power-feed/g9901
+- Conventional grinding machines: /catalogue-illustrations/conventional-grinding-machines.svg
+- Band saw machines: /catalogue-illustrations/band-saw-machines.svg
+- Circular saw machines: /catalogue-illustrations/circular-saw-machines.svg
+- Hacksaw machines: /catalogue-illustrations/hacksaw-machines.svg
+- Drilling machines: /catalogue-illustrations/drilling-machines.svg | https://i.ebayimg.com/images/g/s1AAAOSw0tBlapt~/s-l1200.jpg | https://www.ebay.com/itm/334890941945
+- Tapping machines: /catalogue-illustrations/tapping-machines.svg
+- Thread rolling machines: /catalogue-illustrations/thread-rolling-machines.svg
+- Shearing machines: /catalogue-illustrations/shearing-machines.svg
+- Rolling machines: /catalogue-illustrations/rolling-machines.svg
+- Bending machines: /catalogue-illustrations/bending-machines.svg
+- Die spotting presses: /catalogue-illustrations/die-spotting-presses.svg | https://dts.com.pk/wp-content/uploads/2022/02/die.jpg | https://dts.com.pk/metal-forming-machines/
+- Hydraulic presses: /catalogue-illustrations/hydraulic-presses.svg | https://image.made-in-china.com/2f0j00QpuoNmtcEwry/Hydraulic-Deep-Drawing-Machine-Sheet-Metal-Forging-Stamping-and-Stretching-Hydraulic-Press-Machine.jpg | https://hycules.en.made-in-china.com/
+- Mechanical presses: /catalogue-illustrations/mechanical-presses.svg | https://image.made-in-china.com/2f0j00NoHUgZrKAicb/25ton-Small-Straight-Side-Single-Mechanical-Power-Press-for-Machine-Part-Metal-Stamping.webp | https://aoxuancnc.en.made-in-china.com/
+- Tube bending machines: /catalogue-illustrations/tube-bending-machines.svg | https://dts.com.pk/wp-content/uploads/2022/02/8.png | https://dts.com.pk/metal-forming-machines/
+- Laser cutting machines: /catalogue-illustrations/laser-cutting-machines.svg
+- Laser marking machines: /catalogue-illustrations/laser-marking-machines.svg
+- Laser engraving machines: /catalogue-illustrations/laser-engraving-machines.svg
+- Laser welding machines: /catalogue-illustrations/laser-welding-machines.svg | https://image.made-in-china.com/2f0j00WoVcwQStLsqj/Hgtech-High-Quality-Portable-Handheld-Laser-Welding-Machine-1000W-1500W-2000W-3-in-1-Fiber-Laser-Cleaning-Welding-Cutting-Machine-Price.webp | https://hgtech-factory.en.made-in-china.com/
+- Laser cleaning machines: /catalogue-illustrations/laser-cleaning-machines.svg
+- Coordinate measuring machines (CMM): /catalogue-illustrations/coordinate-measuring-machines-cmm.svg | https://cn.pmt3d.com/wp-content/uploads/2025/07/%E6%B4%BE%E5%A7%86%E7%89%B9%E4%B8%89%E5%9D%90%E6%A0%87%E5%85%A8%E7%B3%BB%E5%88%97%E4%BA%A7%E5%93%81-1752803193.webp | https://cn.pmt3d.com/utilizing-coordinate-measuring-machines-in-reverse-engineering/
+- Portable measuring arms: /catalogue-illustrations/portable-measuring-arms.svg
+- 3D laser scanners: /catalogue-illustrations/3d-laser-scanners.svg
+- HyperScan & probe systems: /catalogue-illustrations/hyperscan-probe-systems.svg
+- Structured-light scanners: /catalogue-illustrations/structured-light-scanners.svg
+- Layout CMM machines: /catalogue-illustrations/layout-cmm-machines.svg
+- Multisensor & optical CMMs: /catalogue-illustrations/multisensor-optical-cmms.svg
+- Laser tracker systems: /catalogue-illustrations/laser-tracker-systems.svg
+- Universal testing machines (UTM): /catalogue-illustrations/universal-testing-machines-utm.svg
+- Wireless handheld 3D scanners: /catalogue-illustrations/wireless-handheld-3d-scanners.svg
+- Indexable inserts: /catalogue-illustrations/indexable-inserts.svg | https://dts.com.pk/wp-content/uploads/2022/01/Untitled-1-16.jpg | https://dts.com.pk/cutting-tools/
+- Insert holders: /catalogue-illustrations/insert-holders.svg
+- Drills: /catalogue-illustrations/drills.svg | https://dts.com.pk/wp-content/uploads/2022/01/Untitled-1-13.jpg | https://dts.com.pk/cutting-tools/
+- End mills: /catalogue-illustrations/end-mills.svg
+- Taps: /catalogue-illustrations/taps.svg
+- Gear cutting tools: /catalogue-illustrations/gear-cutting-tools.svg | https://dts.com.pk/wp-content/uploads/2022/02/gear-2.jpg | https://dts.com.pk/cutting-tools/
+- Special-purpose cutting tools: /catalogue-illustrations/special-purpose-cutting-tools.svg | https://dts.com.pk/wp-content/uploads/2022/01/Untitled-1-18.jpg | https://dts.com.pk/cutting-tools/
+- Grinding wheels: /catalogue-illustrations/grinding-wheels.svg | https://dts.com.pk/wp-content/uploads/2022/02/gf.jpg | https://dts.com.pk/cutting-tools/
+- Machine tool accessories: /catalogue-illustrations/machine-tool-accessories.svg | https://dts.com.pk/wp-content/uploads/2022/01/Untitled-1-17.jpg | https://dts.com.pk/cutting-tools/
+- Chucks: /catalogue-illustrations/chucks.svg | https://dts.com.pk/wp-content/uploads/2022/02/chucks-Arb.jpg | https://dts.com.pk/cutting-tools/
+- Arbors: /catalogue-illustrations/arbors.svg
+- Gun drills: /catalogue-illustrations/gun-drills.svg | https://dts.com.pk/wp-content/uploads/2022/02/gundrill-gunreamer-2.jpg | https://dts.com.pk/cutting-tools/
+- Gun reamers: /catalogue-illustrations/gun-reamers.svg
+- Bandsaw blades: /catalogue-illustrations/bandsaw-blades.svg | https://dts.com.pk/wp-content/uploads/2022/01/Untitled-1-11.jpg | https://dts.com.pk/cutting-tools/
+- Carbide rods: /catalogue-illustrations/carbide-rods.svg | https://dts.com.pk/wp-content/uploads/2022/02/Carbide-Rods.jpg | https://dts.com.pk/cutting-tools/
+- CBN inserts: /catalogue-illustrations/cbn-inserts.svg | https://dts.com.pk/wp-content/uploads/2022/02/CBN-PCD-inserts.jpg | https://dts.com.pk/cutting-tools/
+- PCD inserts: /catalogue-illustrations/pcd-inserts.svg
+- Thread rolling dies: /catalogue-illustrations/thread-rolling-dies.svg | https://dts.com.pk/wp-content/uploads/2022/02/thread.jpg | https://dts.com.pk/cutting-tools/
+- Rack dies: /catalogue-illustrations/rack-dies.svg
+- Rotary burrs: /catalogue-illustrations/rotary-burrs.svg | https://dts.com.pk/wp-content/uploads/2022/02/rotary.jpg | https://dts.com.pk/cutting-tools/
+- FDM / FFF 3D printers: /catalogue-illustrations/fdm-fff-3d-printers.svg
+- Resin 3D printers: /catalogue-illustrations/resin-3d-printers.svg
+- Dual-nozzle 3D printers: /catalogue-illustrations/dual-nozzle-3d-printers.svg
+- Enclosed 3D printers: /catalogue-illustrations/enclosed-3d-printers.svg
+- Large-format resin printers: /catalogue-illustrations/large-format-resin-printers.svg | https://jp.elegoo.com/cdn/shop/files/JPT2_MPV3_2kg.jpg?v=1780024543 | https://jp.elegoo.com/products/jupiter-2-complete-bundle-mercury-plus-v3-0-resin
+- Wash & cure stations: /catalogue-illustrations/wash-cure-stations.svg
+- Filaments (1.75 mm): /catalogue-illustrations/filaments-1-75-mm.svg
+- Photopolymer resins (405 nm): /catalogue-illustrations/photopolymer-resins-405-nm.svg
+- 3D printer maintenance supplies: /catalogue-illustrations/3d-printer-maintenance-supplies.svg
+- CNC milling simulators: /catalogue-illustrations/cnc-milling-simulators.svg
+- CNC turning simulators: /catalogue-illustrations/cnc-turning-simulators.svg
+- CNC controller training systems: /catalogue-illustrations/cnc-controller-training-systems.svg
+- Coolant tanks & pumps: /catalogue-illustrations/coolant-tanks-pumps.svg | https://www.haascnc.com/content/dam/haascnc/pdp_feed/options/100GAL.jpg | https://www.haascnc.com/productivity/chip-and-coolant-management/100gal.html
+- Machine cleaning guns: /catalogue-illustrations/machine-cleaning-guns.svg
+- Internal chip flushing: /catalogue-illustrations/internal-chip-flushing.svg | https://generalplatform.blob.core.windows.net/wwwmidaco-corpcom/subcategory-images/aea0a732-3f11-4305-b75e-8e082fa31f07.jpg | https://www.midaco-corp.com/sc.76/cnc-chip-washdown-system/
+- Chip conveyors: /catalogue-illustrations/chip-conveyors.svg | https://www.jorgensenconveyors.com/wp-content/uploads/2021/04/Fully-Integrated-Conveyor-Filtration.jpg | https://www.jorgensenconveyors.com/product/integrated-conveyor-filtration-solutions/
+- Machine enclosures: /catalogue-illustrations/machine-enclosures.svg
+- Machine guards: /catalogue-illustrations/machine-guards.svg
+- Mist collectors: /catalogue-illustrations/mist-collectors.svg
+- Dust extractors: /catalogue-illustrations/dust-extractors.svg
+- Lubrication systems: /catalogue-illustrations/lubrication-systems.svg
+- Heat exchangers: /catalogue-illustrations/heat-exchangers.svg
+- Spindle coolers: /catalogue-illustrations/spindle-coolers.svg
+- CNC transformers: /catalogue-illustrations/cnc-transformers.svg
+- Leveling kits: /catalogue-illustrations/leveling-kits.svg
+- Probing systems: /catalogue-illustrations/probing-systems.svg
+- Tooling: /catalogue-illustrations/tooling.svg
+- Operating & maintenance manuals: /catalogue-illustrations/operating-maintenance-manuals.svg
