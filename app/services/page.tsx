@@ -12,10 +12,10 @@ import CTASection from "../components/servicesCTA";
 
 export const metadata: Metadata = {
   title: "Equipment",
-  description: "CNC milling, CNC turning, CMMs, additive manufacturing, engineering equipment and industrial supplies.",
+  description: "CNC milling, CNC turning, CMMs, additive manufacturing, CNC accessories, coolant systems, chip conveyors, dust extraction, probing and tooling.",
   openGraph: {
     title: "Equipment | Bricklix",
-    description: "CNC milling, CNC turning, CMMs, additive manufacturing, engineering equipment and industrial supplies.",
+    description: "CNC milling, CNC turning, CMMs, additive manufacturing, CNC accessories, coolant systems, chip conveyors, dust extraction, probing and tooling.",
     url: "https://www.bricklix.com/services",
   },
 };

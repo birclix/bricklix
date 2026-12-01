@@ -106,7 +106,7 @@ const ConditionalFields: React.FC<{
                     <AnimatedInput
                         label="Equipment Category"
                         id="platform"
-                        placeholder="CNC, CMM, 3D printing"
+                        placeholder="CNC, CMM, 3D printing, machine accessories"
                         required
                         value={formData.platform}
                         onChange={handleChange}
@@ -137,7 +137,7 @@ const ConditionalFields: React.FC<{
                     <AnimatedInput
                         label="Equipment Specifications"
                         id="techStack"
-                        placeholder="Model, configuration, quantity"
+                        placeholder="Model, configuration, accessories, quantity"
                         value={formData.techStack}
                         onChange={handleChange}
                     />

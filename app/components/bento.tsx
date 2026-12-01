@@ -30,7 +30,7 @@ const servicesData = [
         imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600, // PERFORMANCE: Explicit dimensions to prevent CLS
         height: 350,
-        fullDescription: 'Assess spindle, axis travels, controller, tooling, cutting performance and installation scope against your technical specifications.',
+        fullDescription: 'Assess spindle, axis travels, controller, tooling, probing, cutting performance, coolant and chip management, and installation scope against your technical specifications.',
         contactLink: '/contact'
     },
     {
@@ -66,7 +66,7 @@ const servicesData = [
         imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,
-        fullDescription: 'Review turning capacity, bed design, tool stations, tailstock and controller options for production requirements.',
+        fullDescription: 'Review turning capacity, bed design, tool stations, tailstock, controller options, coolant systems, chip handling and compatible tooling for production requirements.',
         contactLink: '/contact'
     },
     {
@@ -167,14 +167,14 @@ const servicesData = [
         type: 'text',
         label: 'Accessories',
         title: 'Industrial Accessories',
-        description: 'Tooling, extraction and chip handling equipment',
+        description: 'CNC coolant, chip management, safety, cooling, probing and tooling systems',
         icon: Shield,
         span: 'col-span-1 row-span-1',
         image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Precision_equipment_streams_aluminum_on_a_conveyor_line_within_a_busy_industrial_workshop.jpg/960px-Precision_equipment_streams_aluminum_on_a_conveyor_line_within_a_busy_industrial_workshop.jpg',
         imageAlt: 'Illustrative industrial equipment photograph', // SEO/A11y
         width: 600,
         height: 350,
-        fullDescription: 'Evaluate appropriate machine accessories, chip conveyors, extraction systems and consumables.',
+        fullDescription: 'Bricklix supplies CNC machine accessories and supporting systems for milling and turning applications. Equipment selection and inclusions are confirmed against machine compatibility and the agreed quotation.',
         contactLink: '/contact'
     },
     {
@@ -259,6 +259,45 @@ interface ServiceDetails extends Omit<typeof servicesData[0], 'icon'> {
     height: number; // Added height
 }
 
+const accessoryGroups = [
+    {
+        "title": "Coolant & chip management",
+        "items": [
+            "Coolant tanks and pumps",
+            "Machine cleaning guns",
+            "Internal chip flushing",
+            "Chip conveyors"
+        ]
+    },
+    {
+        "title": "Machine safety & environmental control",
+        "items": [
+            "Machine enclosures",
+            "Machine guards",
+            "Mist collectors",
+            "Dust extractors"
+        ]
+    },
+    {
+        "title": "Lubrication & temperature control",
+        "items": [
+            "Lubrication systems",
+            "Heat exchangers",
+            "Spindle coolers"
+        ]
+    },
+    {
+        "title": "Electrical, installation & precision accessories",
+        "items": [
+            "CNC transformers",
+            "Leveling kits",
+            "Probing systems",
+            "Tooling",
+            "Operating and maintenance manuals"
+        ]
+    }
+];
+
 // 4. MODIFIED ServiceDetailsModal Component (A11y & Image Performance)
 const ServiceDetailsModal: React.FC<{ 
     service: ServiceDetails | null; 
@@ -325,7 +364,21 @@ const ServiceDetailsModal: React.FC<{
                         <p className="text-stone-400 text-base leading-relaxed mb-8 flex-grow">
                             {service.fullDescription}
                         </p>
-                         
+                        {service.title === 'Industrial Accessories' && (
+                            <div className="space-y-5 mb-4">
+                                {accessoryGroups.map(group => (
+                                    <div key={group.title}>
+                                        <h4 className="text-sm font-semibold text-red-400 mb-2">{group.title}</h4>
+                                        <ul className="space-y-1 text-sm leading-relaxed text-stone-300">
+                                            {group.items.map(item => (
+                                                <li key={item} className="flex items-start gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-red-500" aria-hidden="true" />{item}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+
                         <button
                             onClick={onClose}
                             className="w-full py-3 border border-stone-700 rounded-xl text-stone-300 hover:text-white hover:bg-stone-800 transition-all duration-200 mt-4 flex items-center justify-center"

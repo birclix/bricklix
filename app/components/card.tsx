@@ -42,7 +42,7 @@ const cardData: CardData[] = [
   {
     id: 4,
     title: "Engineering Equipment",
-    description: "CNC simulation, workshop accessories, tooling and project-specific industrial supplies.",
+    description: "CNC simulation, machine accessories, coolant and lubrication systems, chip conveyors, extraction, probing and tooling.",
     image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg/960px-Industrial_manufacturing_machine_operating_in_a_well_organized_factory_workshop.jpg",
     imageAlt: "Illustrative industrial equipment photograph",
     tag: "Industrial Supply"

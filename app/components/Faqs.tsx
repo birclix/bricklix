@@ -36,6 +36,11 @@ const faqsData: FAQData[] = [
     id: 5,
     question: "Do you offer installation, training and warranty?",
     answer: "Installation, commissioning, operator training and warranty support can be arranged according to the agreed scope and manufacturer terms."
+  },
+  {
+    id: 6,
+    question: "Do you supply CNC accessories and auxiliary equipment?",
+    answer: "Yes. We supply coolant tanks and pumps, machine cleaning guns, enclosures, guards, lubrication systems, heat exchangers, leveling kits, manuals, tooling, internal chip flushing, CNC transformers, mist collectors, spindle coolers, probing systems, chip conveyors and dust extractors. Exact configurations and compatibility are confirmed in the quotation."
   }
 ];
 

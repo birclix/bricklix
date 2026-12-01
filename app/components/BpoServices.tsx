@@ -79,8 +79,8 @@ export default function BpoServices() {
       id: 'tax-filing',
       title: 'Accessories & materials',
       icon: <FileText className="w-6 h-6 text-violet-400" />,
-      description: 'Source complementary accessories and consumables.',
-    features: ["Tooling","Chip handling","Filaments","Resins"]
+      description: 'Supply compatible CNC auxiliary systems, tooling, machine accessories and consumables.',
+    features: ["Coolant, lubrication & chip flushing","Chip conveyors, mist collectors & dust extractors","Enclosures, guards & cooling systems","Transformers, leveling kits, probing, tooling & manuals"]
     },
     {
       id: 'it-bpo',
