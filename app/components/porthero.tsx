@@ -1,9 +1,38 @@
+'use client';
+
 import Link from 'next/link';
+import { useEffect, useRef } from 'react';
 
 export default function IndustriesHero() {
+    const videoRef = useRef<HTMLVideoElement>(null);
+    useEffect(() => {
+        const video = videoRef.current;
+        if (!video) return;
+        video.controls = false;
+        video.loop = true;
+        video.muted = true;
+        const play = () => { if (!document.hidden) void video.play().catch(() => {}); };
+        const restart = () => { video.currentTime = 0; play(); };
+        const resume = () => { if (!document.hidden && video.paused) play(); };
+        video.addEventListener('ended', restart);
+        video.addEventListener('canplay', play);
+        document.addEventListener('visibilitychange', resume);
+        play();
+        return () => {
+            video.removeEventListener('ended', restart);
+            video.removeEventListener('canplay', play);
+            document.removeEventListener('visibilitychange', resume);
+        };
+    }, []);
     return (
         <section className="relative isolate min-h-screen flex items-end overflow-hidden bg-black text-white" aria-label="Industries overview">
             <video
+                ref={videoRef}
+                controls={false}
+                disablePictureInPicture
+                disableRemotePlayback
+                tabIndex={-1}
+                onContextMenu={(event) => event.preventDefault()}
                 preload="auto"
                 autoPlay
                 loop
