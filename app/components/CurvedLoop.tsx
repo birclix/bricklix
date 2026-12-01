@@ -29,7 +29,7 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
   const [offset, setOffset] = useState(0);
   const uid = useId();
   const pathId = `curve-${uid}`;
-  const pathD = `M-100,40 Q500,${40 + curveAmount} 1540,40`;
+  const pathD = `M-100,116 Q500,${116 + curveAmount} 1540,116`;
 
   const dragRef = useRef(false);
   const lastXRef = useRef(0);
@@ -109,7 +109,7 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
 
   return (
     <div
-      className="h-40 flex items-center justify-center w-full overflow-x-clip" // CHANGED: Reduced height from min-h-screen
+      className="min-h-24 md:min-h-40 flex items-center justify-center w-full overflow-hidden" // CHANGED: Reduced height from min-h-screen
       style={{ visibility: ready ? 'visible' : 'hidden', cursor: cursorStyle }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
@@ -117,8 +117,8 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
       onPointerLeave={endDrag}
     >
       <svg
-        className="select-none w-full overflow-visible block aspect-[100/6] text-[4rem] font-bold uppercase leading-none" // CHANGED: Flatter aspect ratio (100/6) and smaller text size (4rem)
-        viewBox="0 0 1440 60" // CHANGED: Updated viewBox height to match aspect ratio
+        className="select-none w-full overflow-visible block aspect-[1440/150] text-[4rem] font-bold uppercase leading-none" // CHANGED: Flatter aspect ratio (100/6) and smaller text size (4rem)
+        viewBox="0 0 1440 150" // CHANGED: Updated viewBox height to match aspect ratio
       >
         <text ref={measureRef} xmlSpace="preserve" style={{ visibility: 'hidden', opacity: 0, pointerEvents: 'none' }}>
           {text}
