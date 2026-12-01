@@ -21,8 +21,8 @@ export default function PortfolioPage() {
     return (
         <>
             <PortHero />
-            <IndustrialAccessories context="industries" />
             <Projects />
+            <IndustrialAccessories context="industries" />
 
         </>
     );

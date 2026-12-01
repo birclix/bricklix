@@ -25,13 +25,13 @@ export default function servicesPage() {
   return (
     <div className="overflow-x-clip">
       <HeroSection />
-      <IndustrialAccessories context="equipment" />
       <AgendaSection />
       <ServicesBentoGrid />
       <ServicesQuotation />
       <PricingSection />
 
       <CTASection />
+      <IndustrialAccessories context="equipment" />
     </div>
   );
 }
