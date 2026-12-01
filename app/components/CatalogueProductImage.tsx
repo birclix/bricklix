@@ -401,7 +401,7 @@ export default function CatalogueProductImage({ name }: { name: string }) {
     <figure className="relative aspect-[16/10] w-full overflow-hidden bg-stone-100 border-b border-stone-800">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={showPhoto ? item.image : item.illustration} alt={showPhoto ? name + ' — illustrative equipment photograph' : name + ' — illustrative schematic'} loading="lazy" decoding="async" width={640} height={400} className={`w-full h-full transition-transform duration-500 group-hover:scale-[1.035] ${showPhoto ? 'object-contain p-3' : 'object-cover'}`} onError={() => setFailed(true)} />
-      {showPhoto && item.source ? <a href={item.source} target="_blank" rel="noopener noreferrer" className="absolute bottom-2 right-2 rounded-md bg-black/80 px-2 py-1 text-[10px] text-white hover:underline">Reference: {item.credit}</a> : <span className="absolute bottom-2 right-2 rounded-md bg-black/70 px-2 py-1 text-[10px] text-white">Illustration</span>}
+      {!showPhoto && <span className="absolute bottom-2 right-2 rounded-md bg-black/70 px-2 py-1 text-[10px] text-white">Illustration</span>}
     </figure>
   );
 }

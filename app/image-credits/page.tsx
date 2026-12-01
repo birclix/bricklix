@@ -427,6 +427,265 @@ const credits = [
     "license": "CC BY 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Staubli_TP80_pick_and_place.ogv",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  {
+    "title": "CNC turning centres — catalogue reference photograph",
+    "author": "DTS",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://dts.com.pk/cnc-machines/",
+    "licenseUrl": null
+  },
+  {
+    "title": "CNC machining centres (VMC / HMC) — catalogue reference photograph",
+    "author": "DTS",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://dts.com.pk/cnc-machines/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Automatic Swiss-type lathes — catalogue reference photograph",
+    "author": "DTS",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://dts.com.pk/cnc-machines/",
+    "licenseUrl": null
+  },
+  {
+    "title": "CNC vertical lathes — catalogue reference photograph",
+    "author": "DTS",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://dts.com.pk/cnc-machines/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Special-purpose machines (SPM) — catalogue reference photograph",
+    "author": "DTS",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://dts.com.pk/cnc-machines/",
+    "licenseUrl": null
+  },
+  {
+    "title": "CNC grinding machines — catalogue reference photograph",
+    "author": "DTS",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://dts.com.pk/cnc-machines/",
+    "licenseUrl": null
+  },
+  {
+    "title": "EDM machines — catalogue reference photograph",
+    "author": "DTS",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://dts.com.pk/cnc-machines/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Wire-cut EDM machines — catalogue reference photograph",
+    "author": "DTS",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://dts.com.pk/cnc-machines/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Broaching machines — catalogue reference photograph",
+    "author": "DTS",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://dts.com.pk/cnc-machines/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Gun drilling machines — catalogue reference photograph",
+    "author": "DTS",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://dts.com.pk/cnc-machines/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Gear hobbing machines — catalogue reference photograph",
+    "author": "DTS",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://dts.com.pk/cnc-machines/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Gear shaping machines — catalogue reference photograph",
+    "author": "Liberty Metal & Machines",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.libertymachines.in/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Conventional milling machines — catalogue reference photograph",
+    "author": "Grizzly Industrial",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.grizzly.com/products/grizzly-9-x-42-vertical-mill-w-power-feed/g9901",
+    "licenseUrl": null
+  },
+  {
+    "title": "Drilling machines — catalogue reference photograph",
+    "author": "KAKA listing",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.ebay.com/itm/334890941945",
+    "licenseUrl": null
+  },
+  {
+    "title": "Die spotting presses — catalogue reference photograph",
+    "author": "DTS",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://dts.com.pk/metal-forming-machines/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Hydraulic presses — catalogue reference photograph",
+    "author": "Hycules",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://hycules.en.made-in-china.com/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Mechanical presses — catalogue reference photograph",
+    "author": "Aoxuan CNC",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://aoxuancnc.en.made-in-china.com/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Tube bending machines — catalogue reference photograph",
+    "author": "DTS",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://dts.com.pk/metal-forming-machines/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Laser welding machines — catalogue reference photograph",
+    "author": "HGTECH",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://hgtech-factory.en.made-in-china.com/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Coordinate measuring machines (CMM) — catalogue reference photograph",
+    "author": "PMT",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://cn.pmt3d.com/utilizing-coordinate-measuring-machines-in-reverse-engineering/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Indexable inserts — catalogue reference photograph",
+    "author": "DTS",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://dts.com.pk/cutting-tools/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Drills — catalogue reference photograph",
+    "author": "DTS",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://dts.com.pk/cutting-tools/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Gear cutting tools — catalogue reference photograph",
+    "author": "DTS",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://dts.com.pk/cutting-tools/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Special-purpose cutting tools — catalogue reference photograph",
+    "author": "DTS",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://dts.com.pk/cutting-tools/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Grinding wheels — catalogue reference photograph",
+    "author": "DTS",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://dts.com.pk/cutting-tools/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Machine tool accessories — catalogue reference photograph",
+    "author": "DTS",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://dts.com.pk/cutting-tools/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Chucks — catalogue reference photograph",
+    "author": "DTS",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://dts.com.pk/cutting-tools/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Gun drills — catalogue reference photograph",
+    "author": "DTS",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://dts.com.pk/cutting-tools/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Bandsaw blades — catalogue reference photograph",
+    "author": "DTS",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://dts.com.pk/cutting-tools/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Carbide rods — catalogue reference photograph",
+    "author": "DTS",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://dts.com.pk/cutting-tools/",
+    "licenseUrl": null
+  },
+  {
+    "title": "CBN inserts — catalogue reference photograph",
+    "author": "DTS",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://dts.com.pk/cutting-tools/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Thread rolling dies — catalogue reference photograph",
+    "author": "DTS",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://dts.com.pk/cutting-tools/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Rotary burrs — catalogue reference photograph",
+    "author": "DTS",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://dts.com.pk/cutting-tools/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Large-format resin printers — catalogue reference photograph",
+    "author": "ELEGOO",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://jp.elegoo.com/products/jupiter-2-complete-bundle-mercury-plus-v3-0-resin",
+    "licenseUrl": null
+  },
+  {
+    "title": "Coolant tanks & pumps — catalogue reference photograph",
+    "author": "Haas Automation",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.haascnc.com/productivity/chip-and-coolant-management/100gal.html",
+    "licenseUrl": null
+  },
+  {
+    "title": "Internal chip flushing — catalogue reference photograph",
+    "author": "MIDACO",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.midaco-corp.com/sc.76/cnc-chip-washdown-system/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Chip conveyors — catalogue reference photograph",
+    "author": "Jorgensen",
+    "license": "Third-party reference; publication permission not verified",
+    "source": "https://www.jorgensenconveyors.com/product/integrated-conveyor-filtration-solutions/",
+    "licenseUrl": null
   }
 ];
 export default function ImageCredits(){return <section className="bg-black text-white min-h-screen px-6 py-28"><div className="max-w-4xl mx-auto"><h1 className="text-4xl md:text-6xl font-light mb-6">Image <span className="text-red-500">credits</span></h1><p className="text-gray-300 mb-10">Illustrative industrial photography and footage, not Bricklix-owned facilities or delivered installations. Media is scaled or cropped responsively, and hero footage is muted and looped. The original file pages provide full creator and licensing information.</p><ul className="space-y-6">{credits.map(item=><li key={item.title} className="border-b border-white/10 pb-5"><a href={item.source} className="text-white underline underline-offset-4" target="_blank" rel="noreferrer">{item.title}</a><p className="text-gray-400">{item.author} · {item.licenseUrl ? <a href={item.licenseUrl} target="_blank" rel="noreferrer" className="underline">{item.license}</a> : item.license}</p></li>)}</ul></div></section>}
