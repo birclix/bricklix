@@ -209,7 +209,7 @@ export default function TiltedCardsSection() {
 
 
                 {/* Cards Grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-8">
+                <div className="grid grid-cols-1 lg:grid-cols-3 items-stretch gap-12 lg:gap-8">
                     {cardData.map((card, index) => (
                         <motion.div
                             key={card.id}
@@ -221,10 +221,10 @@ export default function TiltedCardsSection() {
                                 ease: "easeOut"
                             }}
                             viewport={{ once: true }}
-                            className="flex flex-col items-center"
+                            className="flex h-full min-w-0 flex-col items-center"
                         >
                             {/* Card Title */}
-                            <div className="text-center mb-6">
+                            <div className="w-full text-center mb-6 lg:flex-1">
                                 <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
                                     {card.title}
                                 </h3>
@@ -234,7 +234,7 @@ export default function TiltedCardsSection() {
                             </div>
 
                             {/* Tilted Card */}
-                            <div className="w-full max-w-sm">
+                            <div className="w-full max-w-sm mt-auto shrink-0">
                                 <TiltedCard
                                     imageSrc={card.image}
                                     altText={card.altText}
