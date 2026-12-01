@@ -535,9 +535,9 @@ const credits = [
   },
   {
     "title": "Conventional milling machines — catalogue reference photograph",
-    "author": "www.grizzly.com",
+    "author": "www.colchester.co.uk",
     "license": "Third-party reference; publication permission not verified",
-    "source": "https://www.grizzly.com/products/grizzly-9-x-42-vertical-mill-w-power-feed/g9901",
+    "source": "https://www.colchester.co.uk/products/bridgeport/bridgeport-series-1-knee-mill/",
     "licenseUrl": null
   },
   {

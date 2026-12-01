@@ -93,9 +93,9 @@ const media: Record<string, { illustration: string; image?: string; source?: str
   },
   "Conventional milling machines": {
     "illustration": "/catalogue-illustrations/conventional-milling-machines.svg",
-    "image": "https://cdn0.grizzly.com/pics/jpeg2000/g/g9901-bf07f1ace89116935406d26723f3e925.jpg",
-    "source": "https://www.grizzly.com/products/grizzly-9-x-42-vertical-mill-w-power-feed/g9901",
-    "credit": "www.grizzly.com"
+    "image": "https://www.colchester.co.uk/media/oi1ltpfy/cmtsproductwebassetsbridgeportseries1kneemill800_800px.png",
+    "source": "https://www.colchester.co.uk/products/bridgeport/bridgeport-series-1-knee-mill/",
+    "credit": "www.colchester.co.uk"
   },
   "Conventional grinding machines": {
     "illustration": "/catalogue-illustrations/conventional-grinding-machines.svg",

@@ -17,7 +17,7 @@ All 93 product entries have distinct reference image URLs. New photos were locat
 - Gear shaving machines: https://cdn.emag.com/fileadmin/_processed_/c/d/csm_J045_RASO400_ff53377771.jpg | https://www.emag.com/products-services/machines/gear-cutting-machines/shaving-machines/raso-400/
 - Gear skiving machines: https://i.machineryhost.com/335f5352088d7d9bf74191e006d8e24c/a5f7246a6729bab727afb0ebb210efde/original-yunil-neops-200.png | https://www.rikienterprises.com/en/listings/6039800-yunil-neops-200
 - Conventional lathes: https://www.cormak.pl/31484-medium_default/conventional-universal-lathe-cormak-460x1500.jpg | https://www.cormak.pl/gb/511-conventional-lathes
-- Conventional milling machines: https://cdn0.grizzly.com/pics/jpeg2000/g/g9901-bf07f1ace89116935406d26723f3e925.jpg | https://www.grizzly.com/products/grizzly-9-x-42-vertical-mill-w-power-feed/g9901
+- Conventional milling machines: https://www.colchester.co.uk/media/oi1ltpfy/cmtsproductwebassetsbridgeportseries1kneemill800_800px.png | https://www.colchester.co.uk/products/bridgeport/bridgeport-series-1-knee-mill/
 - Conventional grinding machines: https://www.fortunepacific.net/u_file/2202/products/20/9cd415de2b.webp | https://www.fortunepacific.net/sg2550f-ah-ahr-ahd-saddle-moving-surface-grinder-p00220p1.html
 - Band saw machines: https://www.bandsaw.com.tw/images/184755/0/800 | https://www.bandsaw.com.tw/h-400
 - Circular saw machines: https://cdn11.bigcommerce.com/s-4s9liwcv/images/stencil/original/products/100227/831143/BA9-1002535-baileigh-CS-350EU-manual-circular-cold-saw-pic1__36205.1685984430.jpg?c=2&imbypass=on | https://www.penntoolco.com/baileigh-cs-350eu-manual-circular-cold-saw-14-blade-ba9-1002535/
