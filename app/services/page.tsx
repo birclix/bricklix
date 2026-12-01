@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import React from "react";
 import HeroSection from "../components/serviceshero";
+import ProductCatalogue from "../components/ProductCatalogue";
 import IndustrialAccessories from "../components/IndustrialAccessories";
 import AgendaSection from "../components/circles";
 import ServicesBentoGrid from "../components/bento";
@@ -13,10 +14,10 @@ import CTASection from "../components/servicesCTA";
 
 export const metadata: Metadata = {
   title: "Equipment",
-  description: "CNC milling, CNC turning, CMMs, additive manufacturing, CNC accessories, coolant systems, chip conveyors, dust extraction, probing and tooling.",
+  description: "Explore Bricklix machinery: CNC and conventional machine tools, metal forming, lasers, CMMs, cutting tools, 3D printers, CNC simulation and industrial accessories.",
   openGraph: {
     title: "Equipment | Bricklix",
-    description: "CNC milling, CNC turning, CMMs, additive manufacturing, CNC accessories, coolant systems, chip conveyors, dust extraction, probing and tooling.",
+    description: "Explore Bricklix machinery: CNC and conventional machine tools, metal forming, lasers, CMMs, cutting tools, 3D printers, CNC simulation and industrial accessories.",
     url: "https://www.bricklix.com/services",
   },
 };
@@ -25,6 +26,7 @@ export default function servicesPage() {
   return (
     <div className="overflow-x-clip">
       <HeroSection />
+      <ProductCatalogue />
       <AgendaSection />
       <ServicesBentoGrid />
       <ServicesQuotation />

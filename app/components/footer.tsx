@@ -54,6 +54,7 @@ const footerData: FooterSection[] = [
         title: "Equipment",
         links: [
             // Links now point to a specific section ID on the services page
+            { label: "Full Product Catalogue", href: "/services#product-catalogue" },
             { label: "CNC Milling", href: `/services#${createSlug("CNC Milling")}` },
             { label: "CNC Turning", href: `/services#${createSlug("CNC Turning")}` },
             { label: "Precision Metrology", href: `/services#${createSlug("Precision Metrology")}` },
