@@ -150,7 +150,7 @@ export default function RootLayout({
       >
         <ClientLayoutWrapper />
         <Navbar />
-        <main id="main-content">
+        <main id="main-content" className="flow-root bg-black">
           {children}
         </main>
         <Footer />

@@ -111,6 +111,7 @@ const OptimizedHero: React.FC = () => {
         
         {/* Overlay gradient for better text contrast */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" aria-hidden="true" role="presentation"></div>
+        <div className="absolute inset-x-0 bottom-0 h-32 sm:h-44 pointer-events-none" style={{background:"linear-gradient(to bottom, transparent, rgba(0,0,0,0.48) 48%, #000 100%)"}} aria-hidden="true" />
       </div>
 
       {/* 2. Main Content Wrapper */}
