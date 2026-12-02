@@ -62,7 +62,7 @@ const OptimizedHero: React.FC = () => {
     { id: 6, name: "Sam", imageUrl: "/19.jpg", alt: "Sam's profile photo" }, // Changed name for uniqueness
   ];
 
-  const videoSrc = "https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261202_093518_5b17aafd-6c26-48d1-8555-3e93ed495b7f.mp4";
+  const videoSrc = "https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261202_112805_cab18cbf-7486-4716-a54e-deea804a3dff.mp4";
   const imageFallbackSrc = "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Close_up_view_of_industrial_machine_part_with_cooling_system.jpg/960px-Close_up_view_of_industrial_machine_part_with_cooling_system.jpg"; // Use existing optimized image
 
 
@@ -94,6 +94,7 @@ const OptimizedHero: React.FC = () => {
             }}
           >
             <source src={videoSrc} type="video/mp4" />
+            <source src="https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261202_093518_5b17aafd-6c26-48d1-8555-3e93ed495b7f.mp4" type="video/mp4" />
             <source src="https://upload.wikimedia.org/wikipedia/commons/8/86/CNC_lathe.webm" type="video/webm" />
           </video>
         ) : (
