@@ -86,17 +86,22 @@ export default function HeroPortfolioSection() {
                 loop
                 muted
                 playsInline
-                className="absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto object-cover transform -translate-x-1/2 -translate-y-1/2 z-0 opacity-100"
+                controls={false}
+                disablePictureInPicture
+                disableRemotePlayback
+                preload="metadata"
+                tabIndex={-1}
+                className="absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto object-cover transform -translate-x-1/2 -translate-y-1/2 z-0 opacity-100 pointer-events-none"
                 aria-hidden="true"
-                style={{ filter: "brightness(1.6) saturate(1.05)" }}
+                style={{ filter: "brightness(1.15) saturate(1.05)" }}
             >
-                <source src="https://upload.wikimedia.org/wikipedia/commons/c/c0/20201119-TFAA-LSC-0052-CLIP.webm" type="video/webm" />
+                <source src="https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261202_092039_314e8ad7-b6f5-4516-b833-c913eeb4349e.mp4" type="video/mp4" />
                 Your browser does not support the video tag.
             </video>
 
             {/* Compressed Premium Chroma Ambient Radial Aura */}
             <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-red-900/10 blur-[140px] rounded-full pointer-events-none mix-blend-screen z-10" />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/25 z-10" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/10 to-black/30 z-10" />
 
             {/* Content Container */}
             <div className="w-full max-w-7xl mx-auto text-center relative z-20">
