@@ -62,7 +62,7 @@ const OptimizedHero: React.FC = () => {
     { id: 6, name: "Sam", imageUrl: "/19.jpg", alt: "Sam's profile photo" }, // Changed name for uniqueness
   ];
 
-  const videoSrc = "https://upload.wikimedia.org/wikipedia/commons/8/86/CNC_lathe.webm";
+  const videoSrc = "https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261202_093518_5b17aafd-6c26-48d1-8555-3e93ed495b7f.mp4";
   const imageFallbackSrc = "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Close_up_view_of_industrial_machine_part_with_cooling_system.jpg/960px-Close_up_view_of_industrial_machine_part_with_cooling_system.jpg"; // Use existing optimized image
 
 
@@ -75,11 +75,15 @@ const OptimizedHero: React.FC = () => {
         {!mediaFailed ? (
           // Use <video> for background
           <video poster="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Close_up_view_of_industrial_machine_part_with_cooling_system.jpg/960px-Close_up_view_of_industrial_machine_part_with_cooling_system.jpg"
-            className="w-full h-full object-cover opacity-85"
+            className="w-full h-full object-cover opacity-100 pointer-events-none"
             autoPlay
             loop
             muted
             playsInline
+            controls={false}
+            disablePictureInPicture
+            disableRemotePlayback
+            tabIndex={-1}
             preload="metadata"
             // Performance: Use metadata preload to reduce initial load
             // Controls are not needed for a background video
@@ -89,7 +93,8 @@ const OptimizedHero: React.FC = () => {
               setMediaFailed(true);
             }}
           >
-            <source src={videoSrc} type="video/webm" />
+            <source src={videoSrc} type="video/mp4" />
+            <source src="https://upload.wikimedia.org/wikipedia/commons/8/86/CNC_lathe.webm" type="video/webm" />
           </video>
         ) : (
           /* Fallback to a static, optimized image */
@@ -105,7 +110,7 @@ const OptimizedHero: React.FC = () => {
         )}
         
         {/* Overlay gradient for better text contrast */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" aria-hidden="true" role="presentation"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" aria-hidden="true" role="presentation"></div>
       </div>
 
       {/* 2. Main Content Wrapper */}

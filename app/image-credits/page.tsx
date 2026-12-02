@@ -1267,6 +1267,13 @@ const credits = [
     "license": "Illustrative generated footage; not a record of Bricklix manufacturing a vehicle",
     "source": "https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261202_092039_314e8ad7-b6f5-4516-b833-c913eeb4349e.mp4",
     "licenseUrl": null
+  },
+  {
+    "title": "Homepage hero — CNC machining to civilian drone assembly",
+    "author": "AI-generated for Bricklix using Higgsfield",
+    "license": "Illustrative generated footage; not a record of a Bricklix production facility",
+    "source": "https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261202_093518_5b17aafd-6c26-48d1-8555-3e93ed495b7f.mp4",
+    "licenseUrl": null
   }
 ];
 export default function ImageCredits(){return <section className="bg-black text-white min-h-screen px-6 py-28"><div className="max-w-4xl mx-auto"><h1 className="text-4xl md:text-6xl font-light mb-6">Image <span className="text-red-500">credits</span></h1><p className="text-gray-300 mb-10">Illustrative industrial photography and footage, not Bricklix-owned facilities or delivered installations. Media is scaled or cropped responsively, and hero footage is muted and looped. The original file pages provide full creator and licensing information.</p><ul className="space-y-6">{credits.map(item=><li key={item.title} className="border-b border-white/10 pb-5"><a href={item.source} className="text-white underline underline-offset-4" target="_blank" rel="noreferrer">{item.title}</a><p className="text-gray-400">{item.author} · {item.licenseUrl ? <a href={item.licenseUrl} target="_blank" rel="noreferrer" className="underline">{item.license}</a> : item.license}</p></li>)}</ul></div></section>}
