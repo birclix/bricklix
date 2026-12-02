@@ -1,33 +1,34 @@
 import Link from 'next/link';
+import IndustryVideo from './IndustryVideo';
 import { ArrowDown, ArrowRight, ArrowUpRight, CheckCircle2, Factory, Building2, GraduationCap, FlaskConical, Settings, ScanLine, Layers3, ClipboardList, Truck, Wrench } from 'lucide-react';
 
 const sectors = [
   {
-    id: 'manufacturing', number: '01', title: 'Industrial manufacturing', eyebrow: 'PRODUCTION & QUALITY CONTROL', icon: Factory, diagram: 'machining',
+    id: 'manufacturing', number: '01', title: 'Industrial manufacturing', eyebrow: 'PRODUCTION & QUALITY CONTROL', icon: Factory,
     description: 'Equip production floors with machinery that meets the required machining capacity, dimensional accuracy and operational workflow. We assess equipment configurations against the parts, materials and processes involved.',
     applications: ['Component machining and fabrication', 'Repeatable production and tooling', 'Dimensional inspection of manufactured parts'],
     equipment: ['Vertical machining centres', 'CNC turning centres', 'Coordinate measuring machines', 'Tooling and chip-handling accessories'],
   },
   {
-    id: 'institutions', number: '02', title: 'Public sector & institutions', eyebrow: 'SPECIFICATION-LED PROCUREMENT', icon: Building2, diagram: 'specification',
+    id: 'institutions', number: '02', title: 'Public sector & institutions', eyebrow: 'SPECIFICATION-LED PROCUREMENT', icon: Building2,
     description: 'Support institutional equipment procurement through a structured review of technical specifications and commercial requirements, from initial RFQ to the agreed supply and implementation scope.',
     applications: ['Tender-based equipment acquisition', 'Technical compliance and configuration review', 'Workshop and laboratory equipment supply'],
     equipment: ['Project-specific industrial machinery', 'Precision inspection equipment', 'CNC simulation systems', 'Engineering and commercial supplies'],
   },
   {
-    id: 'education', number: '03', title: 'Technical education & training', eyebrow: 'ENGINEERING WORKSHOPS & LABS', icon: GraduationCap, diagram: 'training',
+    id: 'education', number: '03', title: 'Technical education & training', eyebrow: 'ENGINEERING WORKSHOPS & LABS', icon: GraduationCap,
     description: 'Help technical institutes and engineering departments establish practical learning environments, with equipment selected for the curriculum, available workshop space and required operator capabilities.',
     applications: ['Hands-on CNC machining instruction', 'Controller programming and simulation', 'Additive manufacturing and design exercises'],
     equipment: ['CNC training and simulation systems', 'FDM and resin 3D printers', 'Scanning and measurement equipment', 'Workshop tools and consumables'],
   },
   {
-    id: 'research', number: '04', title: 'Research & product development', eyebrow: 'PROTOTYPING & VALIDATION', icon: FlaskConical, diagram: 'prototype',
+    id: 'research', number: '04', title: 'Research & product development', eyebrow: 'PROTOTYPING & VALIDATION', icon: FlaskConical,
     description: 'Support engineering teams and research environments through equipment for developing, producing and evaluating prototypes. Selection is based on the intended geometry, material, accuracy and workflow.',
     applications: ['Rapid prototyping and iterative design', 'Reverse engineering and digitisation', 'Dimensional verification and material trials'],
     equipment: ['Professional 3D printers', '3D scanners', 'CMM and inspection systems', 'Resins, filaments and post-processing equipment'],
   },
   {
-    id: 'commercial', number: '05', title: 'Commercial & engineering enterprises', eyebrow: 'PROJECT-SPECIFIC EQUIPMENT', icon: Settings, diagram: 'engineering',
+    id: 'commercial', number: '05', title: 'Commercial & engineering enterprises', eyebrow: 'PROJECT-SPECIFIC EQUIPMENT', icon: Settings,
     description: 'Source equipment and supporting accessories for engineering businesses, fabrication workshops and commercial projects with specific technical or operational requirements.',
     applications: ['Workshop setup and equipment replacement', 'Specialised fabrication and engineering tasks', 'Equipment, accessories and consumables sourcing'],
     equipment: ['Machining and workshop equipment', 'Industrial accessories and tooling', 'Extraction and chip conveyors', 'Project-specific engineering supplies'],
@@ -47,75 +48,6 @@ const delivery = [
   { icon: Wrench, title: 'Support implementation', text: 'Coordinate installation, commissioning, training and warranty support when included in the agreed scope.' },
 ];
 
-// Purpose-built schematic illustrations, not photographs of supplied machines.
-function TechnicalDrawing({ kind, label }: { kind: string; label: string }) {
-  const common = { fill: 'none', stroke: '#a8a29e', strokeWidth: 1.6, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
-  return (
-    <svg viewBox="0 0 440 260" role="img" aria-label={label} className="w-full h-full max-h-[270px]">
-      <defs>
-        <pattern id={'grid-' + kind} width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#ffffff" strokeOpacity=".055" /></pattern>
-        <linearGradient id={'metal-' + kind} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#3e3d3b"/><stop offset="1" stopColor="#171717"/></linearGradient>
-      </defs>
-      <rect x="12" y="12" width="416" height="236" rx="8" fill={'url(#grid-' + kind + ')'} />
-      <g {...common}>
-        {kind === 'machining' && <>
-          <path d="M88 196V46H310V196M88 196H310L346 219H122Z" fill={'url(#metal-' + kind + ')'} />
-          <rect x="104" y="62" width="190" height="118" rx="3" fill="#0b0b0b"/>
-          <path d="M119 158H279V176H119ZM133 164H265M133 170H265"/>
-          <path d="M179 63H220V116H179ZM192 116H207V140H192Z" fill="#55524f"/>
-          <path d="M198 140V153" stroke="#ef4444" strokeWidth="3"/>
-          <path d="M161 149H237V157H161Z" fill="#68635f"/>
-          <rect x="318" y="70" width="33" height="65" rx="3" fill="#292524"/>
-          <rect x="323" y="76" width="23" height="19" fill="#4b5563"/>
-          <path d="M324 105H344M324 113H344M324 121H344"/>
-          <path d="M65 196V46M59 46H71M59 196H71" stroke="#ef4444" strokeDasharray="4 4"/>
-        </>}
-        {kind === 'specification' && <>
-          <rect x="89" y="42" width="124" height="178" rx="5" fill={'url(#metal-' + kind + ')'} />
-          <path d="M108 67H192M108 80H166M108 106H190M108 132H190M108 158H190M108 184H190" strokeOpacity=".8"/>
-          <rect x="236" y="64" width="112" height="154" rx="5" fill="#1c1917"/>
-          <path d="M251 86H330M251 114H330M251 142H330M251 170H330M251 198H330"/>
-          {[98,126,154,182].map(y=><path key={y} d={'M258 '+y+'l5 5 9 -10'} stroke="#ef4444" strokeWidth="2.5"/>)}
-          <path d="M287 100H331M287 128H331M287 156H331M287 184H331" strokeOpacity=".65"/>
-          <path d="M219 130H230" stroke="#ef4444" strokeWidth="2"/>
-        </>}
-        {kind === 'training' && <>
-          <rect x="70" y="45" width="240" height="150" rx="6" fill={'url(#metal-' + kind + ')'} />
-          <rect x="84" y="59" width="212" height="117" rx="2" fill="#0a0a0a"/>
-          <path d="M100 149L143 105H188L222 79H278" stroke="#ef4444" strokeWidth="2.6"/>
-          <path d="M102 75V157H279M123 75V157M145 75V157M167 75V157M189 75V157M211 75V157M233 75V157M255 75V157" strokeOpacity=".2"/>
-          <path d="M110 215H270M168 195V215M212 195V215"/>
-          <rect x="322" y="84" width="50" height="100" rx="4" fill="#292524"/>
-          <rect x="330" y="92" width="34" height="22" fill="#57534e"/>
-          {[124,136,148,160].map(y=><path key={y} d={'M330 '+y+'H364'} />)}
-          <circle cx="347" cy="174" r="4" fill="#ef4444" stroke="none"/>
-        </>}
-        {kind === 'prototype' && <>
-          <path d="M84 210V48H354V210Z" fill={'url(#metal-' + kind + ')'} />
-          <path d="M102 196V64H336V196Z" fill="#0a0a0a"/>
-          <path d="M114 78H324M150 78V100M292 78V100M150 100H292" />
-          <rect x="206" y="93" width="34" height="38" rx="2" fill="#57534e"/>
-          <path d="M218 131L223 144L228 131" fill="#ef4444" stroke="#ef4444"/>
-          <path d="M123 187H314V195H123Z" fill="#57534e"/>
-          <path d="M168 187V164L188 144H257L274 164V187ZM168 174H274M178 154H265M168 181H274" stroke="#ef4444"/>
-          <circle cx="320" cy="55" r="3" fill="#ef4444" stroke="none"/>
-        </>}
-        {kind === 'engineering' && <>
-          <path d="M78 187H362V207H78Z" fill={'url(#metal-' + kind + ')'} />
-          <path d="M92 207V229M348 207V229M105 184V92H147V184M133 92V62H299V92H274V184" />
-          <path d="M175 92H270V119H175ZM201 119H245V156H201Z" fill="#34312e"/>
-          <path d="M212 156V173M234 156V173" stroke="#ef4444" strokeWidth="2"/>
-          <rect x="155" y="174" width="134" height="12" fill="#55524f"/>
-          <path d="M299 92L332 77V160L299 175ZM308 102L324 94V118L308 125Z" fill="#292524"/>
-          <path d="M98 65H132M98 58V72M132 58V72" stroke="#ef4444"/>
-        </>}
-      </g>
-      <g fill="#ef4444" opacity=".8"><circle cx="29" cy="29" r="3"/><circle cx="411" cy="231" r="3"/></g>
-      <path d="M25 237H92M348 23H415" stroke="#ef4444" strokeOpacity=".6"/>
-    </svg>
-  );
-}
-
 export default function IndustriesContent() {
   return (
     <div className="bg-black text-white">
@@ -132,10 +64,11 @@ export default function IndustriesContent() {
 
       <section aria-label="Industry applications" className="max-w-7xl mx-auto px-5 sm:px-8 pb-24">
         {sectors.map((sector)=><article key={sector.id} id={sector.id} className="scroll-mt-28 grid lg:grid-cols-[1fr_1.2fr] gap-8 lg:gap-16 border-t border-white/15 py-12 md:py-16">
-          <div className="relative min-h-[270px] rounded-2xl border border-white/10 bg-gradient-to-br from-stone-900 via-neutral-950 to-black overflow-hidden flex flex-col justify-between p-5 sm:p-7">
-            <div className="flex justify-between items-center gap-3"><span className="text-xs tracking-[0.16em] text-stone-400">APPLICATION / {sector.number}</span><sector.icon aria-hidden="true" className="w-6 h-6 text-red-400"/></div>
-            <TechnicalDrawing kind={sector.diagram} label={sector.title + ' — illustrative technical schematic'}/>
-            <div className="flex items-center justify-between text-[10px] sm:text-xs text-stone-500 tracking-widest uppercase"><span>Illustrative schematic</span><span className="text-red-400">BRICKLIX / {sector.number}</span></div>
+          <div className="relative isolate min-h-[270px] aspect-[4/3] lg:aspect-auto rounded-2xl border border-white/10 bg-stone-900 overflow-hidden flex flex-col justify-between p-5 sm:p-7">
+            <IndustryVideo sector={sector.id} />
+            <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-black/60 via-transparent to-black/60" aria-hidden="true"/>
+            <div className="relative z-10 flex justify-between items-center gap-3"><span className="text-xs tracking-[0.16em] font-medium text-white/90">APPLICATION / {sector.number}</span><sector.icon aria-hidden="true" className="w-6 h-6 text-red-400 drop-shadow-md"/></div>
+            <div className="relative z-10 flex items-center justify-between gap-3 text-[10px] sm:text-xs text-white/90 tracking-widest uppercase"><span>Illustrative footage</span><span className="text-red-300">BRICKLIX / {sector.number}</span></div>
           </div>
           <div className="flex flex-col justify-center">
             <div className="text-xs font-semibold tracking-[0.16em] text-red-400 mb-3">{sector.eyebrow}</div>

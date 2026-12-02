@@ -1078,6 +1078,41 @@ const credits = [
     "license": "Third-party reference; publication permission not verified",
     "source": "https://www.okuma.com/handbook",
     "licenseUrl": null
+  },
+  {
+    "title": "Industries application — CNC component machining",
+    "author": "AI-generated for Bricklix using Higgsfield",
+    "license": "Illustrative generated footage; not a record of a Bricklix installation",
+    "source": "https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261202_054807_e59b2768-ebca-48f3-a385-4fe2bec53630.mp4",
+    "licenseUrl": null
+  },
+  {
+    "title": "Industries application — Technical equipment evaluation",
+    "author": "AI-generated for Bricklix using Higgsfield",
+    "license": "Illustrative generated footage; not a record of a Bricklix installation",
+    "source": "https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261202_054807_85a9a8c8-8bd9-49ab-a07c-64ffd42f8134.mp4",
+    "licenseUrl": null
+  },
+  {
+    "title": "Industries application — Denford Novaturn CNC Lathe",
+    "author": "Nottingham Hackspace",
+    "license": "CC BY-SA 2.0; muted, cropped and looped in browser",
+    "source": "https://commons.wikimedia.org/wiki/File:Denford_Novaturn_CNC_Lathe_(video)_-_Nottingham_Hackspace.webm",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  {
+    "title": "Industries application — 3D printing on replicator 2",
+    "author": "Steve Nguyen, Alexandre Le Falher, Matthieu Lapeyre",
+    "license": "CC BY 3.0; muted, cropped and looped in browser",
+    "source": "https://commons.wikimedia.org/wiki/File:3D_printing_on_replicator_2.webm",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  {
+    "title": "Industries application — Sheet-metal fabrication",
+    "author": "AI-generated for Bricklix using Higgsfield",
+    "license": "Illustrative generated footage; not a record of a Bricklix installation",
+    "source": "https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261202_054807_d4542f35-208a-4164-81d9-84d37a94fad0.mp4",
+    "licenseUrl": null
   }
 ];
 export default function ImageCredits(){return <section className="bg-black text-white min-h-screen px-6 py-28"><div className="max-w-4xl mx-auto"><h1 className="text-4xl md:text-6xl font-light mb-6">Image <span className="text-red-500">credits</span></h1><p className="text-gray-300 mb-10">Illustrative industrial photography and footage, not Bricklix-owned facilities or delivered installations. Media is scaled or cropped responsively, and hero footage is muted and looped. The original file pages provide full creator and licensing information.</p><ul className="space-y-6">{credits.map(item=><li key={item.title} className="border-b border-white/10 pb-5"><a href={item.source} className="text-white underline underline-offset-4" target="_blank" rel="noreferrer">{item.title}</a><p className="text-gray-400">{item.author} · {item.licenseUrl ? <a href={item.licenseUrl} target="_blank" rel="noreferrer" className="underline">{item.license}</a> : item.license}</p></li>)}</ul></div></section>}
