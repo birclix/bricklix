@@ -1214,16 +1214,16 @@ const credits = [
   },
   {
     "title": "Flagship additive manufacturing — Original Prusa CORE One",
-    "author": "www.pbtech.co.nz",
+    "author": "blog.prusa3d.com",
     "license": "Third-party product imagery; publication permission requires verification",
-    "source": "https://www.pbtech.co.nz/product/PTRPRU0001/Prusa-Research-Original-CORE-One-FDM-3D-Printer-As",
+    "source": "https://blog.prusa3d.com/introducing-prusa-core-one-fully-enclosed-corexy-3d-printer-with-active-temperature-control_105477/",
     "licenseUrl": null
   },
   {
     "title": "Flagship additive manufacturing — ELEGOO Saturn 4 Ultra 16K",
-    "author": "3drayan.com",
+    "author": "www.3djake.com",
     "license": "Third-party product imagery; publication permission requires verification",
-    "source": "https://3drayan.com/en/3-3d-printer",
+    "source": "https://www.3djake.com/elegoo/saturn-4-ultra-16k",
     "licenseUrl": null
   },
   {

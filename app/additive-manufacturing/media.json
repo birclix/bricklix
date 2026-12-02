@@ -176,9 +176,11 @@
       "detail": "Enclosed engineering platform; sourcing subject to model revision",
       "group": "featured",
       "images": [
+        "https://storage.googleapis.com/prusa3d-content-prod-14e8-wordpress-blog-prod/2025/07/edc94fae-coreone-product-1.png",
+        "https://www.printedsolid.com/cdn/shop/files/Core_Kit_6.jpg?v=1764179398&width=1946",
         "https://www.pbtech.co.nz/imgprod/P/T/PTRPRU0001__1.jpg"
       ],
-      "source": "https://www.pbtech.co.nz/product/PTRPRU0001/Prusa-Research-Original-CORE-One-FDM-3D-Printer-As",
+      "source": "https://blog.prusa3d.com/introducing-prusa-core-one-fully-enclosed-corexy-3d-printer-with-active-temperature-control_105477/",
       "specSource": "https://www.prusa3d.com/p/prusa-3d-printers/"
     },
     {
@@ -189,10 +191,12 @@
       "detail": "Tilt-release printing; temperature-controlled resin vat",
       "group": "featured",
       "images": [
+        "https://3d.nice-cdn.com/upload/image/product/large/default/67402_17369374826787900a09cd5.1024x1024.jpg",
+        "https://skhonpo.com/cdn/shop/files/saturn-4-ultra-16k-left-side_1220x1220_crop_center_a842b815-d03c-46a7-833e-81c14b0495e7.png?v=1737608413&width=1445",
         "https://3drayan.com/2156-large_default/elegoo-saturn-4-ultra-16k.jpg",
         "https://www.3eksen.com/idea/gp/78/myassets/products/803/s4u-16k1.png?revision=1770383340"
       ],
-      "source": "https://3drayan.com/en/3-3d-printer",
+      "source": "https://www.3djake.com/elegoo/saturn-4-ultra-16k",
       "specSource": "https://www.elegoo.com/products/saturn-4-ultra-16k-10inch-monochrome-lcd-resin-3d-printer"
     },
     {
