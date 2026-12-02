@@ -58,7 +58,7 @@ const footerData: FooterSection[] = [
             { label: "CNC Milling", href: `/services#${createSlug("CNC Milling")}` },
             { label: "CNC Turning", href: `/services#${createSlug("CNC Turning")}` },
             { label: "Precision Metrology", href: `/services#${createSlug("Precision Metrology")}` },
-            { label: "Additive Manufacturing", href: `/services#${createSlug("Additive Manufacturing")}` },
+            { label: "Additive Manufacturing & 3D Printing", href: "/additive-manufacturing" },
             { label: "Industrial Accessories", href: "/services#cnc-accessories" }
         ]
     }

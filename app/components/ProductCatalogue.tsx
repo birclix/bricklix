@@ -6,6 +6,49 @@ import { ArrowUpRight, Search, CheckCircle2 } from 'lucide-react';
 
 const categories = [
   {
+    "id": "additive",
+    "title": "Additive manufacturing & 3D printing",
+    "description": "Professional filament and resin systems, scanning and post-processing.",
+    "items": [
+      [
+        "FDM / FFF 3D printers",
+        "Filament-based prototyping and component fabrication."
+      ],
+      [
+        "Resin 3D printers",
+        "Photopolymer printing for detailed components."
+      ],
+      [
+        "Dual-nozzle 3D printers",
+        "Multi-material and support-material workflows."
+      ],
+      [
+        "Enclosed 3D printers",
+        "Controlled build environments for compatible materials."
+      ],
+      [
+        "Large-format resin printers",
+        "Large-volume photopolymer fabrication."
+      ],
+      [
+        "Wash & cure stations",
+        "Post-processing for compatible resin prints."
+      ],
+      [
+        "Filaments (1.75 mm)",
+        "PLA, ABS and other compatible material options."
+      ],
+      [
+        "Photopolymer resins (405 nm)",
+        "Compatible resin printing materials."
+      ],
+      [
+        "3D printer maintenance supplies",
+        "Lubricants, thermal grease and build-plate adhesives."
+      ]
+    ]
+  },
+  {
     "id": "cnc",
     "title": "CNC machine tools",
     "description": "Precision machining, turning and specialised metalworking systems.",
@@ -308,49 +351,6 @@ const categories = [
     ]
   },
   {
-    "id": "additive",
-    "title": "Additive manufacturing & 3D printing",
-    "description": "Professional filament and resin systems, scanning and post-processing.",
-    "items": [
-      [
-        "FDM / FFF 3D printers",
-        "Filament-based prototyping and component fabrication."
-      ],
-      [
-        "Resin 3D printers",
-        "Photopolymer printing for detailed components."
-      ],
-      [
-        "Dual-nozzle 3D printers",
-        "Multi-material and support-material workflows."
-      ],
-      [
-        "Enclosed 3D printers",
-        "Controlled build environments for compatible materials."
-      ],
-      [
-        "Large-format resin printers",
-        "Large-volume photopolymer fabrication."
-      ],
-      [
-        "Wash & cure stations",
-        "Post-processing for compatible resin prints."
-      ],
-      [
-        "Filaments (1.75 mm)",
-        "PLA, ABS and other compatible material options."
-      ],
-      [
-        "Photopolymer resins (405 nm)",
-        "Compatible resin printing materials."
-      ],
-      [
-        "3D printer maintenance supplies",
-        "Lubricants, thermal grease and build-plate adhesives."
-      ]
-    ]
-  },
-  {
     "id": "training",
     "title": "CNC simulation & technical training",
     "description": "Equipment for engineering laboratories and operator development.",
@@ -485,6 +485,7 @@ export default function ProductCatalogue() {
                   <span className="shrink-0 text-xs sm:text-sm text-red-400">{category.items.length} types</span>
                 </div>
                 <p className="mt-2 text-sm sm:text-base text-stone-400">{category.description}</p>
+                {category.id === "additive" && <Link href="/additive-manufacturing" className="inline-flex items-center gap-2 text-sm text-red-400 font-semibold mt-4">Explore flagship printers and services <ArrowUpRight className="w-4 h-4"/></Link>}
               </header>
               <ul className="grid grid-cols-2 xl:grid-cols-6 gap-px bg-stone-800">
                 {category.items.map(([name, detail], index) => { const count = category.items.length; const remaining = count % 3; const lastRow = remaining > 0 && index >= count - remaining; const desktopSpan = lastRow ? (remaining === 1 ? "xl:col-span-6" : "xl:col-span-3") : "xl:col-span-2"; const tabletSpan = count % 2 === 1 && index === count - 1 ? "md:col-span-2" : "md:col-span-1"; return <li key={name} className={`group flex flex-col bg-black/80 min-w-0 col-span-2 ${tabletSpan} ${desktopSpan}`}>

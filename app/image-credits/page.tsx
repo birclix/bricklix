@@ -1113,6 +1113,83 @@ const credits = [
     "license": "Illustrative generated footage; not a record of a Bricklix installation",
     "source": "https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261202_055316_5ce92ea0-638a-49a6-b13b-0e1c432df5a5.mp4",
     "licenseUrl": null
+  },
+  {
+    "title": "Flagship additive manufacturing — Bambu Lab X2D Combo",
+    "author": "artline.ua",
+    "license": "Third-party product imagery; publication permission and loading require verification",
+    "source": "https://artline.ua/uk/product/3d-printer-bambu-lab-x2d-combo-pf004-psa007-eu",
+    "licenseUrl": null
+  },
+  {
+    "title": "Flagship additive manufacturing — Bambu Lab H2S AMS Combo",
+    "author": "prom.ua",
+    "license": "Third-party product imagery; publication permission and loading require verification",
+    "source": "https://prom.ua/m-837091055000274583-printer-bambu-lab.html",
+    "licenseUrl": null
+  },
+  {
+    "title": "Flagship additive manufacturing — Bambu Lab P2S Combo",
+    "author": "www.al.to",
+    "license": "Third-party product imagery; publication permission and loading require verification",
+    "source": "https://www.al.to/p/1455579-drukarka-3d-bambu-lab-p2s-combo.html",
+    "licenseUrl": null
+  },
+  {
+    "title": "Flagship additive manufacturing — Creality K2 Pro Combo",
+    "author": "www.crealityofficial.co.uk",
+    "license": "Third-party product imagery; publication permission and loading require verification",
+    "source": "https://www.crealityofficial.co.uk/products/creality-k2-pro-combo-3d-printer",
+    "licenseUrl": null
+  },
+  {
+    "title": "Flagship additive manufacturing — Creality K1C",
+    "author": "3dprintersuperstore.com.au",
+    "license": "Third-party product imagery; publication permission and loading require verification",
+    "source": "https://3dprintersuperstore.com.au/products/k1c",
+    "licenseUrl": null
+  },
+  {
+    "title": "Flagship additive manufacturing — Phrozen Sonic Mega 8K S",
+    "author": "eu.phrozen3d.com",
+    "license": "Third-party product imagery; publication permission and loading require verification",
+    "source": "https://eu.phrozen3d.com/products/sonic-mega-8k-s",
+    "licenseUrl": null
+  },
+  {
+    "title": "Flagship additive manufacturing — Bambu Lab H3C",
+    "author": "blog.bambulab.com",
+    "license": "Third-party product imagery; publication permission and loading require verification",
+    "source": "https://blog.bambulab.com/tool-changer-game-changer-bambu-lab-presents-h3c-the-defining-new-generation-of-3d-printers/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Flagship additive manufacturing — Bambu Lab P3C Combo",
+    "author": "blog.bambulab.com",
+    "license": "Third-party product imagery; publication permission and loading require verification",
+    "source": "https://blog.bambulab.com/bambu-lab-p3c-brings-home-its-h3c-technology-at-half-the-price/",
+    "licenseUrl": null
+  },
+  {
+    "title": "Flagship additive manufacturing — Creality CR-Scan RaptorX",
+    "author": "www.crealityofficial.co.uk",
+    "license": "Third-party product imagery; publication permission and loading require verification",
+    "source": "https://www.crealityofficial.co.uk/products/3d-printer-cr-scan-3d-scanner-combo-offer-sale",
+    "licenseUrl": null
+  },
+  {
+    "title": "Flagship additive manufacturing — Anycubic Wash & Cure 3 Plus",
+    "author": "store.anycubic.com",
+    "license": "Third-party product imagery; publication permission and loading require verification",
+    "source": "https://store.anycubic.com/products/wash-cure-3-plus",
+    "licenseUrl": null
+  },
+  {
+    "title": "Flagship additive manufacturing hero",
+    "author": "Kartmaster / product imagery",
+    "license": "Third-party product imagery; publication permission requires verification",
+    "source": "https://kartmaster.ru/catalog/3d_oborudovanie/3d_printery/3d_printer_bambu_lab_x2d_combo_ams_2_pro_eu/",
+    "licenseUrl": null
   }
 ];
 export default function ImageCredits(){return <section className="bg-black text-white min-h-screen px-6 py-28"><div className="max-w-4xl mx-auto"><h1 className="text-4xl md:text-6xl font-light mb-6">Image <span className="text-red-500">credits</span></h1><p className="text-gray-300 mb-10">Illustrative industrial photography and footage, not Bricklix-owned facilities or delivered installations. Media is scaled or cropped responsively, and hero footage is muted and looped. The original file pages provide full creator and licensing information.</p><ul className="space-y-6">{credits.map(item=><li key={item.title} className="border-b border-white/10 pb-5"><a href={item.source} className="text-white underline underline-offset-4" target="_blank" rel="noreferrer">{item.title}</a><p className="text-gray-400">{item.author} · {item.licenseUrl ? <a href={item.licenseUrl} target="_blank" rel="noreferrer" className="underline">{item.license}</a> : item.license}</p></li>)}</ul></div></section>}

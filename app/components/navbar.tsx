@@ -13,6 +13,7 @@ interface NavLink {
 // Define the links requested by the user, excluding "Contact us" which is the CTA button
 const navLinks: NavLink[] = [
   { name: 'Home', href: '/' },
+  { name: '3D Printing', href: '/additive-manufacturing' },
   { name: 'Equipment', href: '/services' },
   { name: 'Procurement', href: '/bpo' },
 

@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import React from 'react';
 import PortHero from "../components/porthero";
+import AdditiveFlagship from "../components/AdditiveFlagship";
 import IndustrialAccessories from "../components/IndustrialAccessories";
 import Projects from "../components/projects";
 
@@ -21,6 +22,7 @@ export default function PortfolioPage() {
     return (
         <>
             <PortHero />
+            <AdditiveFlagship />
             <Projects />
             <IndustrialAccessories context="industries" />
 
