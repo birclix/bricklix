@@ -1101,17 +1101,17 @@ const credits = [
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
   },
   {
-    "title": "Industries application — 3D printing on replicator 2",
-    "author": "Steve Nguyen, Alexandre Le Falher, Matthieu Lapeyre",
-    "license": "CC BY 3.0; muted, cropped and looped in browser",
-    "source": "https://commons.wikimedia.org/wiki/File:3D_printing_on_replicator_2.webm",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
-  },
-  {
     "title": "Industries application — Sheet-metal fabrication",
     "author": "AI-generated for Bricklix using Higgsfield",
     "license": "Illustrative generated footage; not a record of a Bricklix installation",
     "source": "https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261202_054807_d4542f35-208a-4164-81d9-84d37a94fad0.mp4",
+    "licenseUrl": null
+  },
+  {
+    "title": "Industries application — Additive manufacturing prototype",
+    "author": "AI-generated for Bricklix using Higgsfield",
+    "license": "Illustrative generated footage; not a record of a Bricklix installation",
+    "source": "https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261202_054807_14b6d369-235a-47e7-966d-87868d05db2c.mp4",
     "licenseUrl": null
   }
 ];

@@ -20,10 +20,9 @@ export const industryMedia = {
     "generated": false
   },
   "research": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/41/3D_printing_on_replicator_2.webm/3D_printing_on_replicator_2.webm.480p.vp9.webm",
-    "poster": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/3D_printing_on_replicator_2.webm/640px--3D_printing_on_replicator_2.webm.jpg",
+    "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261202_054807_14b6d369-235a-47e7-966d-87868d05db2c.mp4",
     "caption": "Additive manufacturing prototype",
-    "generated": false
+    "generated": true
   },
   "commercial": {
     "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261202_054807_d4542f35-208a-4164-81d9-84d37a94fad0.mp4",
