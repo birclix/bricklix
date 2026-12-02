@@ -1,0 +1,244 @@
+{
+  "products": [
+    {
+      "id": "bambu-lab-x2d-combo",
+      "name": "Bambu Lab X2D Combo",
+      "type": "Dual-nozzle FDM",
+      "primary": "256 × 256 × 260 mm (main nozzle)",
+      "detail": "Dual-nozzle extrusion; 65°C active chamber; AMS 2 Pro",
+      "group": "featured",
+      "images": [
+        "https://cdsoft.com.au/cdn/shop/files/BambuLabX2DCombo.jpg?v=1776328623&width=720",
+        "https://img-artline.ams3.cdn.digitaloceanspaces.com/images/products/55267/gallery/535257/1400_gallery_1776793157889227_0.webp"
+      ],
+      "source": "https://cdsoft.com.au/products/bambu-lab-x2d-3d-printer"
+    },
+    {
+      "id": "bambu-lab-h2s-ams-combo",
+      "name": "Bambu Lab H2S AMS Combo",
+      "type": "Large-format FDM",
+      "primary": "340 × 320 × 340 mm",
+      "detail": "Enclosed single-nozzle platform; AMS 2 Pro",
+      "group": "featured",
+      "images": [
+        "https://2btrading.tn/14976-large_default/imprimante-3d-bambu-lab-h2s-ams-combo.jpg",
+        "https://images.prom.ua/6828232464_w640_h640_3d-printer-bambu-lab.jpg"
+      ],
+      "source": "https://2btrading.tn/machines-/11447-imprimante-3d-bambu-lab-h2s-ams-combo.html"
+    },
+    {
+      "id": "bambu-lab-p2s-combo",
+      "name": "Bambu Lab P2S Combo",
+      "type": "Professional FDM",
+      "primary": "Enclosed FDM platform",
+      "detail": "Automatic material system; 5-inch touchscreen; quick-change nozzle",
+      "group": "featured",
+      "images": [
+        "https://www.3dmensionals.de/web/image/product.template/7374/image_1920?unique=bd11320",
+        "https://cdn.x-kom.pl/i/setup/images/prod/big/product-large%2C%2C2025/11/pr_2025_11_26_14_17_0_14_00.jpg"
+      ],
+      "source": "https://www.3dmensionals.de/bambu-lab-p2s-3d-drucker-combo-3d-drucker-inkl-ams-7374"
+    },
+    {
+      "id": "creality-k2-pro-combo",
+      "name": "Creality K2 Pro Combo",
+      "type": "Multi-colour FDM",
+      "primary": "Active chamber heating up to 60°C",
+      "detail": "CFS material feeding; enclosed construction; multi-colour printing",
+      "group": "featured",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0727/2218/6477/files/K2_Pro_Combo-_2.png?v=1766648522",
+        "https://www.crealityofficial.co.uk/files/webmenu/20250820/Creality-official-3d-printer-online-store-K2_Pro_Combo_3D_Printer-on-sale1.jpg"
+      ],
+      "source": "https://store.creality.com/fr/products/creality-k2-pro-combo-imprimante-3d"
+    },
+    {
+      "id": "creality-k1c",
+      "name": "Creality K1C",
+      "type": "Carbon-fibre-capable FDM",
+      "primary": "220 × 220 × 250 mm",
+      "detail": "Enclosed CoreXY; compatible reinforced filaments",
+      "group": "featured",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0593/2587/4251/files/K1C_4_1.png?v=1736931681",
+        "https://3dprintersuperstore.com.au/cdn/shop/files/k1c-right_760x.png?v=1714812698"
+      ],
+      "source": "https://store.creality.com/eu/products/k1c-3d-printer"
+    },
+    {
+      "id": "phrozen-sonic-mega-8k-s",
+      "name": "Phrozen Sonic Mega 8K S",
+      "type": "Large-format LCD resin",
+      "primary": "330 × 185 × 300 mm",
+      "detail": "15-inch 8K LCD; 43 μm XY resolution; 405 nm",
+      "group": "featured",
+      "images": [
+        "https://feroca.com/3853-thickbox_default/3d-printer-phrozen-sonic-mega-8k-s.jpg",
+        "https://eu.phrozen3d.com/cdn/shop/products/SonicMega8KS_1400x1600_1_03859aca-2744-4efd-9d81-41c6d7ccca36.png?v=1698289697&width=1400"
+      ],
+      "source": "https://feroca.com/en/resin-printers/1107-3d-printer-phrozen-sonic-mega-8k-s.html"
+    },
+    {
+      "id": "bambu-lab-h3c",
+      "name": "Bambu Lab H3C",
+      "type": "New-generation FFF — sourcing inquiry",
+      "primary": "330 × 320 × 325 mm",
+      "detail": "Swaptek tool changer; 350°C nozzle; 65°C chamber",
+      "group": "advanced",
+      "images": [
+        "https://storage.ghost.io/c/8d/d9/8dd9f85b-21c3-4782-bba8-8778cd8f2f93/content/images/size/w1200/2026/10/BBL-H3C-001-2.jpg",
+        "https://storage.ghost.io/c/8d/d9/8dd9f85b-21c3-4782-bba8-8778cd8f2f93/content/images/2026/11/BBL-H3C-01.jpg"
+      ],
+      "source": "https://blog.bambulab.com/tool-changer-game-changer-bambu-lab-presents-h3c-the-defining-new-generation-of-3d-printers/"
+    },
+    {
+      "id": "bambu-lab-p3c-combo",
+      "name": "Bambu Lab P3C Combo",
+      "type": "New-generation FFF — sourcing inquiry",
+      "primary": "256 × 256 × 260 mm",
+      "detail": "Seven-slot tool changer; AMS 3P; five standard PrintTools",
+      "group": "advanced",
+      "images": [
+        "https://storage.ghost.io/c/8d/d9/8dd9f85b-21c3-4782-bba8-8778cd8f2f93/content/images/size/w1200/2026/11/P3C-001.jpg"
+      ],
+      "source": "https://blog.bambulab.com/bambu-lab-p3c-brings-home-its-h3c-technology-at-half-the-price/"
+    },
+    {
+      "id": "creality-cr-scan-raptorx",
+      "name": "Creality CR-Scan RaptorX",
+      "type": "Wireless hybrid 3D scanner",
+      "primary": "Blue laser & near-infrared scanning",
+      "detail": "Wireless data transfer; handheld geometry capture",
+      "group": "workflow",
+      "images": [
+        "https://www.crealityofficial.co.uk/files/goods/20241016/Creality-official-3d-printer-store-cr-scan-raptorx-3d-scanner-on-sale930.jpg"
+      ],
+      "source": "https://www.crealityofficial.co.uk/products/3d-printer-cr-scan-3d-scanner-combo-offer-sale"
+    },
+    {
+      "id": "anycubic-wash-cure-3-plus",
+      "name": "Anycubic Wash & Cure 3 Plus",
+      "type": "Resin post-processing",
+      "primary": "7.6 L washing-basket capacity",
+      "detail": "12 L washing bucket; integrated UV curing",
+      "group": "workflow",
+      "images": [
+        "https://store.anycubic.com/cdn/shop/files/Wash_Cure3Plus_7.jpg?v=1740043788&width=1000",
+        "https://store.anycubic.com/cdn/shop/files/Wash_Cure3Plus_4.jpg?v=1740043788&width=1000"
+      ],
+      "source": "https://store.anycubic.com/products/wash-cure-3-plus"
+    },
+    {
+      "id": "bambu-lab-h2d-combo",
+      "name": "Bambu Lab H2D Combo",
+      "type": "Dual-nozzle engineering FDM",
+      "primary": "Enclosed dual-nozzle architecture",
+      "detail": "AMS 2 Pro material management; active chamber heating",
+      "group": "featured",
+      "images": [
+        "https://www.patrickprints.com/cdn/shop/files/Bambu-Lab-H2D-AMS-Combo-32416_3.jpg?v=1750334958"
+      ],
+      "source": "https://www.patrickprints.com/products/bambulab-h2d-combo",
+      "specSource": "https://blog.bambulab.com/bambu-lab-launches-h2d-to-rethink-personal-manufacturing/"
+    },
+    {
+      "id": "bambu-lab-a1-combo",
+      "name": "Bambu Lab A1 Combo",
+      "type": "Desktop multi-colour FDM",
+      "primary": "Open-frame platform with AMS lite",
+      "detail": "Automatic calibration; suited to PLA and PETG workflows",
+      "group": "featured",
+      "images": [
+        "https://naylampmechatronics.com/5377-medium_default/bambu-lab-a1-combo.jpg",
+        "https://www.fashion3d.com.au/cdn/shop/files/Group_161268795.png?v=1745678305&width=1946"
+      ],
+      "source": "https://naylampmechatronics.com/impresoras-3d-fdm-fff/1445-bambu-lab-a1-combo.html",
+      "specSource": "https://bambulab.com/en/a1"
+    },
+    {
+      "id": "creality-k2-plus-combo",
+      "name": "Creality K2 Plus Combo",
+      "type": "Large-format multi-colour FDM",
+      "primary": "350 × 350 × 350 mm",
+      "detail": "CFS; enclosed actively heated chamber",
+      "group": "featured",
+      "images": [
+        "https://images-na.ssl-images-amazon.com/images/I/71wdOUJ8VAL.jpg"
+      ],
+      "source": "https://www.nellisauction.com/p/Creality-K2-Plus-Combo-3D-Printer-Multi-Color-Printing-with-CFS/68987817",
+      "specSource": "https://www.creality.com/products/creality-k2-plus-cfs-combo"
+    },
+    {
+      "id": "original-prusa-core-one",
+      "name": "Original Prusa CORE One",
+      "type": "Enclosed CoreXY FDM",
+      "primary": "250 × 220 × 270 mm",
+      "detail": "Enclosed engineering platform; sourcing subject to model revision",
+      "group": "featured",
+      "images": [
+        "https://www.pbtech.co.nz/imgprod/P/T/PTRPRU0001__1.jpg"
+      ],
+      "source": "https://www.pbtech.co.nz/product/PTRPRU0001/Prusa-Research-Original-CORE-One-FDM-3D-Printer-As",
+      "specSource": "https://www.prusa3d.com/p/prusa-3d-printers/"
+    },
+    {
+      "id": "elegoo-saturn-4-ultra-16k",
+      "name": "ELEGOO Saturn 4 Ultra 16K",
+      "type": "High-resolution MSLA resin",
+      "primary": "10-inch 16K monochrome LCD",
+      "detail": "Tilt-release printing; temperature-controlled resin vat",
+      "group": "featured",
+      "images": [
+        "https://3drayan.com/2156-large_default/elegoo-saturn-4-ultra-16k.jpg",
+        "https://www.3eksen.com/idea/gp/78/myassets/products/803/s4u-16k1.png?revision=1770383340"
+      ],
+      "source": "https://3drayan.com/en/3-3d-printer",
+      "specSource": "https://www.elegoo.com/products/saturn-4-ultra-16k-10inch-monochrome-lcd-resin-3d-printer"
+    },
+    {
+      "id": "anycubic-photon-mono-m7-pro",
+      "name": "Anycubic Photon Mono M7 Pro",
+      "type": "High-speed MSLA resin",
+      "primary": "223 × 126 × 230 mm",
+      "detail": "14K monochrome LCD; resin refill and temperature management",
+      "group": "featured",
+      "images": [
+        "https://www.anycubic.au/cdn/shop/files/Photon_Mono_M7_Pro_4.jpg?v=1776754917"
+      ],
+      "source": "https://www.anycubic.au/products/photon-mono-m7-pro",
+      "specSource": "https://store.anycubic.com/products/photon-mono-m7-pro"
+    }
+  ],
+  "materialImages": [
+    {
+      "id": "fdm-materials",
+      "name": "FDM filament assortment",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0644/5527/8798/articles/lineup-of-different-filament-spools-with-printed-strength-test-parts-pla-petg-asa-abs-arranged-by-durability-clean-technical-lighting-neutral-background_acbaf60e-8e69-4323-881d-c04cc0097e69.png?v=1770830914"
+      ],
+      "source": "https://www.forgely3d.com/blogs/news/what-s-the-strongest-filament-forgely-sells"
+    },
+    {
+      "id": "resin-materials",
+      "name": "405 nm resin assortment",
+      "images": [
+        "https://m.media-amazon.com/images/I/71LeRVa-36L.jpg",
+        "https://i.ebayimg.com/images/g/N7QAAOSwFxdmdjJC/s-l400.jpg"
+      ],
+      "source": "https://www.cart2india.com/3d-printing-liquid/anycubic-3d-printer-resin-bundle-405nm-sla-uvcuring-resin-with-high-precision-and-quick-curing-excellent-fluidity-for-lcd-3d-printing-greyclearwhiteblack1kg-per-bottle-4kg-in-total/00000000004393550001"
+    }
+  ],
+  "hero": {
+    "sources": [
+      {
+        "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261202_071326_e410bf07-8c18-4cf6-aef6-d7e1f59688bc.mp4",
+        "type": "video/mp4"
+      },
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/9/91/3D_printing_time-lapse_2026.webm",
+        "type": "video/webm"
+      }
+    ],
+    "poster": "https://kartmaster.ru/upload/iblock/f7f/y6824oqd18qkpqdlbx0sunkcbn8uvp2r.jpg"
+  }
+}

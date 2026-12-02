@@ -14,3 +14,15 @@ Core models reflect the previously specified supply portfolio. H3C and P3C are n
 - Anycubic Wash & Cure 3 Plus — https://store.anycubic.com/products/wash-cure-3-plus
 
 Third-party photo permissions and remote loading are not verified. RaptorX is listed under its manufacturer-confirmed name; no assumption is made that it is the earlier CR Scan V2 X tender model.
+
+
+## Expanded range
+Six additional printers are listed as sourcing options; manufacturer references:
+- Bambu Lab H2D Combo — https://blog.bambulab.com/bambu-lab-launches-h2d-to-rethink-personal-manufacturing/
+- Bambu Lab A1 Combo — https://bambulab.com/en/a1
+- Creality K2 Plus Combo — https://www.creality.com/products/creality-k2-plus-cfs-combo
+- Original Prusa CORE One — https://www.prusa3d.com/p/prusa-3d-printers/
+- ELEGOO Saturn 4 Ultra 16K — https://www.elegoo.com/products/saturn-4-ultra-16k-10inch-monochrome-lcd-resin-3d-printer
+- Anycubic Photon Mono M7 Pro — https://store.anycubic.com/products/photon-mono-m7-pro
+
+The flagship page caches accessible product photos during `npm run build`; the image component retries source alternatives on error and avoids broken-image icons. Actual cache success counts appear in build logs. All third-party image permissions still require verification. Material families are sourcing options and require printer-specific compatibility checks. Hero footage: custom generated clip with CC0 fallback.

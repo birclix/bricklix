@@ -1115,80 +1115,150 @@ const credits = [
     "licenseUrl": null
   },
   {
+    "title": "Flagship additive manufacturing hero",
+    "author": "Kartmaster / product imagery",
+    "license": "Third-party product imagery; publication permission requires verification",
+    "source": "https://kartmaster.ru/catalog/3d_oborudovanie/3d_printery/3d_printer_bambu_lab_x2d_combo_ams_2_pro_eu/",
+    "licenseUrl": null
+  },
+  {
     "title": "Flagship additive manufacturing — Bambu Lab X2D Combo",
-    "author": "artline.ua",
-    "license": "Third-party product imagery; publication permission and loading require verification",
-    "source": "https://artline.ua/uk/product/3d-printer-bambu-lab-x2d-combo-pf004-psa007-eu",
+    "author": "cdsoft.com.au",
+    "license": "Third-party product imagery; publication permission requires verification",
+    "source": "https://cdsoft.com.au/products/bambu-lab-x2d-3d-printer",
     "licenseUrl": null
   },
   {
     "title": "Flagship additive manufacturing — Bambu Lab H2S AMS Combo",
-    "author": "prom.ua",
-    "license": "Third-party product imagery; publication permission and loading require verification",
-    "source": "https://prom.ua/m-837091055000274583-printer-bambu-lab.html",
+    "author": "2btrading.tn",
+    "license": "Third-party product imagery; publication permission requires verification",
+    "source": "https://2btrading.tn/machines-/11447-imprimante-3d-bambu-lab-h2s-ams-combo.html",
     "licenseUrl": null
   },
   {
     "title": "Flagship additive manufacturing — Bambu Lab P2S Combo",
-    "author": "www.al.to",
-    "license": "Third-party product imagery; publication permission and loading require verification",
-    "source": "https://www.al.to/p/1455579-drukarka-3d-bambu-lab-p2s-combo.html",
+    "author": "www.3dmensionals.de",
+    "license": "Third-party product imagery; publication permission requires verification",
+    "source": "https://www.3dmensionals.de/bambu-lab-p2s-3d-drucker-combo-3d-drucker-inkl-ams-7374",
     "licenseUrl": null
   },
   {
     "title": "Flagship additive manufacturing — Creality K2 Pro Combo",
-    "author": "www.crealityofficial.co.uk",
-    "license": "Third-party product imagery; publication permission and loading require verification",
-    "source": "https://www.crealityofficial.co.uk/products/creality-k2-pro-combo-3d-printer",
+    "author": "store.creality.com",
+    "license": "Third-party product imagery; publication permission requires verification",
+    "source": "https://store.creality.com/fr/products/creality-k2-pro-combo-imprimante-3d",
     "licenseUrl": null
   },
   {
     "title": "Flagship additive manufacturing — Creality K1C",
-    "author": "3dprintersuperstore.com.au",
-    "license": "Third-party product imagery; publication permission and loading require verification",
-    "source": "https://3dprintersuperstore.com.au/products/k1c",
+    "author": "store.creality.com",
+    "license": "Third-party product imagery; publication permission requires verification",
+    "source": "https://store.creality.com/eu/products/k1c-3d-printer",
     "licenseUrl": null
   },
   {
     "title": "Flagship additive manufacturing — Phrozen Sonic Mega 8K S",
-    "author": "eu.phrozen3d.com",
-    "license": "Third-party product imagery; publication permission and loading require verification",
-    "source": "https://eu.phrozen3d.com/products/sonic-mega-8k-s",
+    "author": "feroca.com",
+    "license": "Third-party product imagery; publication permission requires verification",
+    "source": "https://feroca.com/en/resin-printers/1107-3d-printer-phrozen-sonic-mega-8k-s.html",
     "licenseUrl": null
   },
   {
     "title": "Flagship additive manufacturing — Bambu Lab H3C",
     "author": "blog.bambulab.com",
-    "license": "Third-party product imagery; publication permission and loading require verification",
+    "license": "Third-party product imagery; publication permission requires verification",
     "source": "https://blog.bambulab.com/tool-changer-game-changer-bambu-lab-presents-h3c-the-defining-new-generation-of-3d-printers/",
     "licenseUrl": null
   },
   {
     "title": "Flagship additive manufacturing — Bambu Lab P3C Combo",
     "author": "blog.bambulab.com",
-    "license": "Third-party product imagery; publication permission and loading require verification",
+    "license": "Third-party product imagery; publication permission requires verification",
     "source": "https://blog.bambulab.com/bambu-lab-p3c-brings-home-its-h3c-technology-at-half-the-price/",
     "licenseUrl": null
   },
   {
     "title": "Flagship additive manufacturing — Creality CR-Scan RaptorX",
     "author": "www.crealityofficial.co.uk",
-    "license": "Third-party product imagery; publication permission and loading require verification",
+    "license": "Third-party product imagery; publication permission requires verification",
     "source": "https://www.crealityofficial.co.uk/products/3d-printer-cr-scan-3d-scanner-combo-offer-sale",
     "licenseUrl": null
   },
   {
     "title": "Flagship additive manufacturing — Anycubic Wash & Cure 3 Plus",
     "author": "store.anycubic.com",
-    "license": "Third-party product imagery; publication permission and loading require verification",
+    "license": "Third-party product imagery; publication permission requires verification",
     "source": "https://store.anycubic.com/products/wash-cure-3-plus",
     "licenseUrl": null
   },
   {
-    "title": "Flagship additive manufacturing hero",
-    "author": "Kartmaster / product imagery",
+    "title": "Flagship additive manufacturing — Bambu Lab H2D Combo",
+    "author": "www.patrickprints.com",
     "license": "Third-party product imagery; publication permission requires verification",
-    "source": "https://kartmaster.ru/catalog/3d_oborudovanie/3d_printery/3d_printer_bambu_lab_x2d_combo_ams_2_pro_eu/",
+    "source": "https://www.patrickprints.com/products/bambulab-h2d-combo",
+    "licenseUrl": null
+  },
+  {
+    "title": "Flagship additive manufacturing — Bambu Lab A1 Combo",
+    "author": "naylampmechatronics.com",
+    "license": "Third-party product imagery; publication permission requires verification",
+    "source": "https://naylampmechatronics.com/impresoras-3d-fdm-fff/1445-bambu-lab-a1-combo.html",
+    "licenseUrl": null
+  },
+  {
+    "title": "Flagship additive manufacturing — Creality K2 Plus Combo",
+    "author": "www.nellisauction.com",
+    "license": "Third-party product imagery; publication permission requires verification",
+    "source": "https://www.nellisauction.com/p/Creality-K2-Plus-Combo-3D-Printer-Multi-Color-Printing-with-CFS/68987817",
+    "licenseUrl": null
+  },
+  {
+    "title": "Flagship additive manufacturing — Original Prusa CORE One",
+    "author": "www.pbtech.co.nz",
+    "license": "Third-party product imagery; publication permission requires verification",
+    "source": "https://www.pbtech.co.nz/product/PTRPRU0001/Prusa-Research-Original-CORE-One-FDM-3D-Printer-As",
+    "licenseUrl": null
+  },
+  {
+    "title": "Flagship additive manufacturing — ELEGOO Saturn 4 Ultra 16K",
+    "author": "3drayan.com",
+    "license": "Third-party product imagery; publication permission requires verification",
+    "source": "https://3drayan.com/en/3-3d-printer",
+    "licenseUrl": null
+  },
+  {
+    "title": "Flagship additive manufacturing — Anycubic Photon Mono M7 Pro",
+    "author": "www.anycubic.au",
+    "license": "Third-party product imagery; publication permission requires verification",
+    "source": "https://www.anycubic.au/products/photon-mono-m7-pro",
+    "licenseUrl": null
+  },
+  {
+    "title": "Flagship additive manufacturing — FDM filament assortment",
+    "author": "www.forgely3d.com",
+    "license": "Third-party product imagery; publication permission requires verification",
+    "source": "https://www.forgely3d.com/blogs/news/what-s-the-strongest-filament-forgely-sells",
+    "licenseUrl": null
+  },
+  {
+    "title": "Flagship additive manufacturing — 405 nm resin assortment",
+    "author": "www.cart2india.com",
+    "license": "Third-party product imagery; publication permission requires verification",
+    "source": "https://www.cart2india.com/3d-printing-liquid/anycubic-3d-printer-resin-bundle-405nm-sla-uvcuring-resin-with-high-precision-and-quick-curing-excellent-fluidity-for-lcd-3d-printing-greyclearwhiteblack1kg-per-bottle-4kg-in-total/00000000004393550001",
+    "licenseUrl": null
+  },
+  {
+    "title": "Flagship additive manufacturing — backup 3D printing time-lapse",
+    "author": "Wikimedia Commons contributor",
+    "license": "CC0; displayed muted and looped",
+    "source": "https://commons.wikimedia.org/wiki/File:3D_printing_time-lapse_2026.webm",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "title": "Flagship additive manufacturing — custom hero",
+    "author": "AI-generated for Bricklix using Higgsfield",
+    "license": "Illustrative generated footage",
+    "source": "https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261202_071326_e410bf07-8c18-4cf6-aef6-d7e1f59688bc.mp4",
     "licenseUrl": null
   }
 ];
