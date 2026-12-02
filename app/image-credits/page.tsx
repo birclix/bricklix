@@ -1094,13 +1094,6 @@ const credits = [
     "licenseUrl": null
   },
   {
-    "title": "Industries application — Denford Novaturn CNC Lathe",
-    "author": "Nottingham Hackspace",
-    "license": "CC BY-SA 2.0; muted, cropped and looped in browser",
-    "source": "https://commons.wikimedia.org/wiki/File:Denford_Novaturn_CNC_Lathe_(video)_-_Nottingham_Hackspace.webm",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
-  },
-  {
     "title": "Industries application — Sheet-metal fabrication",
     "author": "AI-generated for Bricklix using Higgsfield",
     "license": "Illustrative generated footage; not a record of a Bricklix installation",
@@ -1112,6 +1105,13 @@ const credits = [
     "author": "AI-generated for Bricklix using Higgsfield",
     "license": "Illustrative generated footage; not a record of a Bricklix installation",
     "source": "https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261202_054807_14b6d369-235a-47e7-966d-87868d05db2c.mp4",
+    "licenseUrl": null
+  },
+  {
+    "title": "Industries application — CNC simulator training",
+    "author": "AI-generated for Bricklix using Higgsfield",
+    "license": "Illustrative generated footage; not a record of a Bricklix installation",
+    "source": "https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261202_055316_5ce92ea0-638a-49a6-b13b-0e1c432df5a5.mp4",
     "licenseUrl": null
   }
 ];
