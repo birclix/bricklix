@@ -37,14 +37,15 @@ export default function ProcurementSequence() {
     const section = sectionRef.current;
     const stage = stageRef.current;
     const canvas = canvasRef.current;
-    const chapterElements = chaptersRef.current?.children;
+    const chapterContainer = chaptersRef.current;
     const progressBar = progressRef.current;
     const context = canvas?.getContext("2d", { alpha: false });
-    if (!section || !stage || !canvas || !chapterElements || !progressBar || !context ||
+    if (!section || !stage || !canvas || !chapterContainer || !progressBar || !context ||
         !window.IntersectionObserver || !window.ResizeObserver || !window.createImageBitmap) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const mobile = window.matchMedia(mobileQuery);
+    const chapterElements = Array.from(chapterContainer.querySelectorAll("article"));
     const cache = new Map<number, ImageBitmap>();
     const failed = new Set<number>();
     const requests = new Map<number, AbortController>();
@@ -54,6 +55,7 @@ export default function ProcurementSequence() {
     let target = 0;
     let direction = 1;
     let painted: ImageBitmap | undefined;
+    let previousProgress = -1;
 
     function schedule() {
       if (nearby && !reducedMotion.matches && !animation) {
@@ -66,13 +68,18 @@ export default function ProcurementSequence() {
       requests.set(index, controller);
       const timeout = window.setTimeout(() => controller.abort(), 10000);
       try {
-        const variant = mobile.matches ? "mobile" : "desktop";
+        const isMobile = mobile.matches;
+        const variant = isMobile ? "mobile" : "desktop";
         const file = String(index).padStart(3, "0");
         const response = await fetch(`/procurement-sequence/${variant}/${file}.webp`, {
           signal: controller.signal,
+          cache: "force-cache",
         });
         if (!response.ok) throw new Error("Frame unavailable");
-        const bitmap = await createImageBitmap(await response.blob());
+        const bitmap = await createImageBitmap(await response.blob(), {
+          resizeWidth: isMobile ? 480 : 1120,
+          resizeQuality: "medium",
+        });
         if (requests.get(index) !== controller || controller.signal.aborted) {
           bitmap.close();
           if (requests.get(index) === controller) failed.add(index);
@@ -94,13 +101,17 @@ export default function ProcurementSequence() {
       }
     }
 
-    function draw() {
-      const closest = [...cache].sort(([a], [b]) => Math.abs(a - target) - Math.abs(b - target))[0]?.[1];
+    function draw(width: number, height: number) {
+      let closest: ImageBitmap | undefined;
+      let smallestDistance = Infinity;
+      for (const [index, bitmap] of cache) {
+        const distance = Math.abs(index - target);
+        if (distance < smallestDistance) {
+          smallestDistance = distance;
+          closest = bitmap;
+        }
+      }
       if (!closest) return;
-      const density = Math.min(window.devicePixelRatio || 1, 1.5);
-      const width = Math.round(stage!.clientWidth * density);
-      const height = Math.round(stage!.clientHeight * density);
-      if (!width || !height) return;
       if (closest === painted && canvas!.width === width && canvas!.height === height) return;
       if (canvas!.width !== width) canvas!.width = width;
       if (canvas!.height !== height) canvas!.height = height;
@@ -110,7 +121,20 @@ export default function ProcurementSequence() {
       context!.drawImage(closest, (closest.width - cropWidth) / 2, (closest.height - cropHeight) / 2,
         cropWidth, cropHeight, 0, 0, width, height);
       painted = closest;
-      canvas!.dataset.painted = "";
+      if (!canvas!.hasAttribute("data-painted")) canvas!.dataset.painted = "";
+    }
+
+    function updateText(progress: number) {
+      if (progress === previousProgress) return;
+      previousProgress = progress;
+      const position = progress * chapters.length;
+      for (const [index, chapter] of chapterElements.entries()) {
+        const fadeIn = index === 0 ? 1 : clamp((position - index + 0.22) / 0.44);
+        const fadeOut = index === chapters.length - 1 ? 1 : clamp((index + 1.22 - position) / 0.44);
+        const opacity = String(Math.min(fadeIn, fadeOut));
+        if (chapter.style.opacity !== opacity) chapter.style.opacity = opacity;
+      }
+      progressBar!.style.transform = `scaleX(${progress})`;
     }
 
     function update() {
@@ -121,31 +145,37 @@ export default function ProcurementSequence() {
       }
 
       const bounds = section!.getBoundingClientRect();
-      const distance = Math.max(1, bounds.height - stage!.offsetHeight);
+      const stageWidth = stage!.clientWidth;
+      const stageHeight = stage!.clientHeight;
+      if (!stageWidth || !stageHeight) return;
+      const density = Math.min(window.devicePixelRatio || 1, 1120 / stageWidth, 900 / stageHeight);
+      const distance = Math.max(1, bounds.height - stageHeight);
       const progress = clamp(-bounds.top / distance);
       const index = Math.round(progress * (frameCount - 1));
       if (index !== target) direction = Math.sign(index - target);
       target = index;
 
-      const position = progress * chapters.length;
-      for (const [index, chapter] of Array.from(chapterElements!).entries()) {
-        const fadeIn = index === 0 ? 1 : clamp((position - index + 0.22) / 0.44);
-        const fadeOut = index === chapters.length - 1 ? 1 : clamp((index + 1.22 - position) / 0.44);
-        (chapter as HTMLElement).style.opacity = String(Math.min(fadeIn, fadeOut));
-      }
-      progressBar!.style.transform = `scaleX(${progress})`;
-      draw();
+      draw(Math.round(stageWidth * density), Math.round(stageHeight * density));
+      updateText(progress);
 
       for (const [index, bitmap] of cache) {
-        if (Math.abs(index - target) > 8) {
+        if (Math.abs(index - target) > 12 && bitmap !== painted) {
           cache.delete(index);
           bitmap.close();
         }
       }
 
+      for (const [index, controller] of requests) {
+        if (Math.abs(index - target) > 14) {
+          requests.delete(index);
+          controller.abort();
+        }
+      }
+
       const candidates = [target];
-      for (let offset = 1; offset <= 6; offset++) {
-        candidates.push(target + offset * direction, target - offset * direction);
+      for (let offset = 1; offset <= 10; offset++) {
+        candidates.push(target + offset * direction);
+        if (offset <= 4) candidates.push(target - offset * direction);
       }
       for (const candidate of candidates) {
         if (requests.size >= 3) break;
@@ -170,10 +200,11 @@ export default function ProcurementSequence() {
       active = false;
       target = 0;
       direction = 1;
+      previousProgress = -1;
       delete section!.dataset.sequenceActive;
       delete canvas!.dataset.painted;
-      for (const chapter of Array.from(chapterElements!)) {
-        (chapter as HTMLElement).style.removeProperty("opacity");
+      for (const chapter of chapterElements) {
+        chapter.style.removeProperty("opacity");
       }
       schedule();
     }
