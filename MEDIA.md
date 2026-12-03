@@ -64,3 +64,15 @@ Each distinct section uses its own source file. A hero poster may be reused sole
 
 - About Us: Stäubli TP80 industrial pick-and-place robot — https://upload.wikimedia.org/wikipedia/commons/transcoded/6/64/Staubli_TP80_pick_and_place.ogv/Staubli_TP80_pick_and_place.ogv.720p.vp9.webm (CC BY 3.0, no_kids_for_dads; cropped, muted and looped).
 - Industries: existing custom CMM video retained; automatic looping and native controls disabled.
+
+## Homepage industrial procurement sequence
+
+The homepage uses 99 desktop frames and 99 center-cropped mobile frames from the supplied 7-second machining and vehicle assembly clip. The first frame in each set doubles as the static poster. The MP4 is only needed to generate the WebP files.
+
+From the repository root, run the following with FFmpeg (including the libwebp encoder) on your PATH.
+
+```sh
+node scripts/generate-procurement-frames.mjs "/path/to/source.mp4"
+```
+
+You can pass the FFmpeg executable as a second argument. The script samples at 14 fps and writes both sizes and the frame-count manifest to `public/procurement-sequence`. If you replace the footage, move the current frame directories aside before regenerating. Publish the replacement under a new public directory and update the component paths so browsers receive the new frames despite the site's immutable image cache.
