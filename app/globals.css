@@ -540,3 +540,6 @@
 .carousel-dot.active {
     background: #0070f3;
 }
+/* Startup cover is in server-rendered HTML, above the nav and all hero content. */
+html:has(#bricklix-startup-loader:not([style*='opacity: 0'])) { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { #bricklix-startup-loader { transition: none !important; } }

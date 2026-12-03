@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import HeroBackgroundVideo from './HeroBackgroundVideo';
 import Image from "next/image";
 import { ArrowRight, Instagram, Linkedin, Plus } from "lucide-react";
 
@@ -45,8 +46,6 @@ const ProfileAvatar: React.FC<{
 const OptimizedHero: React.FC = () => {
   const [feedback, setFeedback] = useState<string>("");
 
-  // Simplified and consolidated media state
-  const [mediaFailed, setMediaFailed] = useState<boolean>(false);
 
   const handleAction = (action: string) => {
     setFeedback(`Action triggered: ${action}`);
@@ -63,7 +62,6 @@ const OptimizedHero: React.FC = () => {
   ];
 
   const videoSrc = "https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261202_112805_cab18cbf-7486-4716-a54e-deea804a3dff.mp4";
-  const imageFallbackSrc = "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Close_up_view_of_industrial_machine_part_with_cooling_system.jpg/960px-Close_up_view_of_industrial_machine_part_with_cooling_system.jpg"; // Use existing optimized image
 
 
   return (
@@ -72,44 +70,8 @@ const OptimizedHero: React.FC = () => {
       
       {/* 1. Video/Image Background Layer (Performance & SEO: Critical) */}
       <div className="absolute inset-0 z-0">
-        {!mediaFailed ? (
-          // Use <video> for background
-          <video poster="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Close_up_view_of_industrial_machine_part_with_cooling_system.jpg/960px-Close_up_view_of_industrial_machine_part_with_cooling_system.jpg"
-            className="w-full h-full object-cover opacity-100 pointer-events-none"
-            autoPlay
-            loop
-            muted
-            playsInline
-            controls={false}
-            disablePictureInPicture
-            disableRemotePlayback
-            tabIndex={-1}
-            preload="metadata"
-            // Performance: Use metadata preload to reduce initial load
-            // Controls are not needed for a background video
-            aria-hidden="true" 
-            onError={() => {
-              // Failback to Image
-              setMediaFailed(true);
-            }}
-          >
-            <source src={videoSrc} type="video/mp4" />
-            <source src="https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261202_093518_5b17aafd-6c26-48d1-8555-3e93ed495b7f.mp4" type="video/mp4" />
-            <source src="https://upload.wikimedia.org/wikipedia/commons/8/86/CNC_lathe.webm" type="video/webm" />
-          </video>
-        ) : (
-          /* Fallback to a static, optimized image */
-          <Image
-            src={imageFallbackSrc}
-            alt=""
-            fill
-            className="object-cover opacity-85"
-            priority={true}
-            sizes="100vw"
-            aria-hidden="true"
-          />
-        )}
-        
+        <HeroBackgroundVideo src={videoSrc} className="w-full h-full object-cover" />
+
         {/* Overlay gradient for better text contrast */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" aria-hidden="true" role="presentation"></div>
         <div className="absolute inset-x-0 bottom-0 h-32 sm:h-44 pointer-events-none" style={{background:"linear-gradient(to bottom, transparent, rgba(0,0,0,0.48) 48%, #000 100%)"}} aria-hidden="true" />

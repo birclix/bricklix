@@ -2,39 +2,25 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image'; // 💡 FIX 2: Imported Next.js Image component
 
-export default function LoadingScreen() {
+export default function LoadingScreen({leaving=false}:{leaving?:boolean}) {
     const [currentService, setCurrentService] = useState(0);
-    const [isLoaded, setIsLoaded] = useState(false);
-    const [isMounted, setIsMounted] = useState(false);
 
     const services = ['cnc.', 'metrology.', '3d printing.', 'procurement.', 'engineering.', 'precision.'];
 
     useEffect(() => {
-        setIsMounted(true);
-        
         // Cycle through services
         const serviceInterval = setInterval(() => {
             setCurrentService((prev) => (prev + 1) % services.length);
         }, 300);
 
-        // Fade out loading screen after 3.5 seconds
-        const loadTimer = setTimeout(() => {
-            setIsLoaded(true);
-        }, 3500);
 
         return () => {
             clearInterval(serviceInterval);
-            clearTimeout(loadTimer);
         };
     }, [services.length]);
 
-    // Don't render until mounted to prevent hydration mismatch
-    if (!isMounted || isLoaded) {
-        return null;
-    }
-
     return (
-        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black">
+        <div id="bricklix-startup-loader" role="status" aria-label="Loading Bricklix" className="fixed inset-0 flex flex-col items-center justify-center bg-black" style={{position:"fixed",inset:0,zIndex:2147483646,background:"#000",opacity:leaving?0:1,transition:"opacity 260ms ease",pointerEvents:leaving?"none":"auto"}}>
             {/* Animated Background Gradient */}
             <div className="absolute inset-0 overflow-hidden">
                 <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-red-600/20 rounded-full blur-[120px] animate-pulse" />

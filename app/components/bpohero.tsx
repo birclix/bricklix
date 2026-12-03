@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
+import HeroBackgroundVideo from './HeroBackgroundVideo';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react'; // Make sure to install lucide-react or swap with your own SVG
 
@@ -81,23 +82,7 @@ export default function HeroPortfolioSection() {
     return (
         <section className="relative min-h-screen flex flex-col justify-center px-6 sm:px-10 lg:px-12 pt-32 pb-24 overflow-hidden  bg-black">
             {/* Background Video Element */}
-            <video poster="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Warehouse_interior_showcasing_organized_shelving_and_packages.jpg/960px-Warehouse_interior_showcasing_organized_shelving_and_packages.jpg"
-                autoPlay
-                loop
-                muted
-                playsInline
-                controls={false}
-                disablePictureInPicture
-                disableRemotePlayback
-                preload="metadata"
-                tabIndex={-1}
-                className="absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto object-cover transform -translate-x-1/2 -translate-y-1/2 z-0 opacity-100 pointer-events-none"
-                aria-hidden="true"
-                style={{ filter: "brightness(1.15) saturate(1.05)" }}
-            >
-                <source src="https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261202_092039_314e8ad7-b6f5-4516-b833-c913eeb4349e.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-            </video>
+            <HeroBackgroundVideo src="https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261202_092039_314e8ad7-b6f5-4516-b833-c913eeb4349e.mp4" className="absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto object-cover transform -translate-x-1/2 -translate-y-1/2 z-0 opacity-100 pointer-events-none" style={{filter:"brightness(1.15) saturate(1.05)"}} />
 
             {/* Compressed Premium Chroma Ambient Radial Aura */}
             <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-red-900/10 blur-[140px] rounded-full pointer-events-none mix-blend-screen z-10" />

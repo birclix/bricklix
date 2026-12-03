@@ -1,28 +1,24 @@
 "use client";
+import { useEffect, useState } from 'react';
+import LoadingScreen from './components/loader';
 
-import { useState, useEffect } from 'react';
-import dynamic from 'next/dynamic';
-
-// Dynamically import LoadingScreen to reduce initial bundle size
-const LoadingScreen = dynamic(() => import('./components/loader'), {
-    ssr: false,
-});
-
-export default function ClientLayoutWrapper() {
-    const [isLoading, setIsLoading] = useState(true);
-    const [isMounted, setIsMounted] = useState(false);
-
-    useEffect(() => {
-        setIsMounted(true);
-        // Reduce loading time for better performance
-        const timer = setTimeout(() => setIsLoading(false), 2000);
-        return () => clearTimeout(timer);
-    }, []);
-
-    // Don't render LoadingScreen during SSR
-    if (!isMounted || !isLoading) {
-        return null;
-    }
-
-    return <LoadingScreen />;
+export default function ClientLayoutWrapper(){
+ const [loading,setLoading]=useState(true);
+ const [leaving,setLeaving]=useState(false);
+ useEffect(()=>{
+  const started=performance.now();
+  let closed=false;
+  let fadeTimer:ReturnType<typeof setTimeout>|undefined;
+  const release=()=>{if(closed)return;closed=true;setLeaving(true);fadeTimer=setTimeout(()=>setLoading(false),260);};
+  const check=()=>{
+   const videos=Array.from(document.querySelectorAll<HTMLVideoElement>('video[data-hero-video]'));
+   const settled=videos.every(video=>video.readyState>=2||video.error!==null);
+   if(performance.now()-started>=900&&document.readyState!=='loading'&&settled)release();
+  };
+  const poll=setInterval(check,80);
+  const timeout=setTimeout(release,6500);
+  check();
+  return()=>{clearInterval(poll);clearTimeout(timeout);if(fadeTimer)clearTimeout(fadeTimer);};
+ },[]);
+ return loading?<LoadingScreen leaving={leaving}/>:null;
 }

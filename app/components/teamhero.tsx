@@ -1,4 +1,5 @@
 'use client';
+import HeroBackgroundVideo from './HeroBackgroundVideo';
 
 // 1. Import the Next.js Image component
 import Image from 'next/image';
@@ -71,26 +72,7 @@ export default function TeamFamilySection() {
     return (
         <section className="relative bg-black py-20 px-4 overflow-hidden">
             {/* 🎥 BACKGROUND VIDEO CONTAINER 🎥 */}
-            <video poster="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Staubli_TP80_pick_and_place.ogv/1280px--Staubli_TP80_pick_and_place.ogv.jpg"
-                preload="metadata"
-                controls={false}
-                disablePictureInPicture
-                disableRemotePlayback
-                tabIndex={-1}
-                aria-hidden="true"
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="absolute inset-0 w-full h-full object-cover opacity-100 pointer-events-none"
-                style={{ filter: "brightness(0.95) saturate(0.9)" }}
-            // ! IMPORTANT: Replace this with the actual path to your video file
-            // I suggest using a subtle, abstract, or tech-themed video.
-            >
-                <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/6/64/Staubli_TP80_pick_and_place.ogv/Staubli_TP80_pick_and_place.ogv.720p.vp9.webm" type="video/webm" />
-                {/* Fallback for browsers that don't support the video tag */}
-                Your browser does not support the video tag.
-            </video>
+            <HeroBackgroundVideo src="https://upload.wikimedia.org/wikipedia/commons/transcoded/6/64/Staubli_TP80_pick_and_place.ogv/Staubli_TP80_pick_and_place.ogv.720p.vp9.webm" className="absolute inset-0 w-full h-full object-cover opacity-100 pointer-events-none" style={{filter:"brightness(0.95) saturate(0.9)"}} />
             <div className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-b from-black/40 via-black/30 to-black/60" aria-hidden="true" />
 
 

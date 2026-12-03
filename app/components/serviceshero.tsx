@@ -1,7 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import HeroBackgroundVideo from './HeroBackgroundVideo';
 import { ChevronDown, BarChart3, TrendingUp, Users, LucideIcon, ArrowRight } from 'lucide-react';
 
 // --- Interface & Component for Stat Cards (UI Matched & Accessible) ---
@@ -34,12 +34,9 @@ const StatCard = ({ icon: Icon, value, label, isPrimary = false }: StatCardProps
 // --- Main Hero Component ---
 
 const ServicesHero: React.FC = () => {
-    // State to handle video loading failure
-    const [mediaFailed, setMediaFailed] = useState<boolean>(false);
     
     // Define optimized sources
     const videoSrc = "https://upload.wikimedia.org/wikipedia/commons/9/9e/Timelapse_of_Bambu_Lab_X1_Carbon_printing_in_ABS_filament.webm";
-    const imageFallbackSrc = "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Machinery_setup_at_a_manufacturing_facility.jpg/960px-Machinery_setup_at_a_manufacturing_facility.jpg"; // Using an optimized WebP image fallback
 
     return (
         // SEO: Use <section> with a descriptive role
@@ -51,30 +48,8 @@ const ServicesHero: React.FC = () => {
             
             {/* 1. Background Media and Overlay (Performance & Accessibility) */}
             <div className="absolute inset-0 z-0 flex items-center justify-center">
-                {!mediaFailed ? (
-                    // Video element
-                    <video poster="https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Machinery_setup_at_a_manufacturing_facility.jpg/960px-Machinery_setup_at_a_manufacturing_facility.jpg"
-                        src={videoSrc}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        className="absolute inset-0 w-full h-full object-cover opacity-100 brightness-125"
-                        aria-hidden="true" // Hide decorative video from screen readers
-                        onError={() => setMediaFailed(true)} // Set flag on error
-                    />
-                ) : (
-                    // Image Fallback (Performance: Use priority for LCP candidate)
-                    <Image
-                        src={imageFallbackSrc}
-                        alt="Industrial manufacturing workshop"
-                        fill
-                        className="absolute inset-0 w-full h-full object-cover opacity-100 brightness-125"
-                        priority={true} // Performance: Essential for LCP
-                        sizes="100vw"
-                    />
-                )}
-                
+                <HeroBackgroundVideo src={videoSrc} className="absolute inset-0 w-full h-full object-cover brightness-125" />
+
                 {/* Optimized Gradient Overlay (Matches previous dark theme) */}
                 <div 
                     className="absolute inset-0 w-full h-full bg-gradient-to-b from-black/25 via-black/5 to-black/40"
