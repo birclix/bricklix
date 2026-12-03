@@ -95,7 +95,7 @@ export default function TeamFamilySection() {
                 {/* Header Section */}
                 <div className={`text-center mb-16 transition-all duration-1000 ${isHeaderVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
                     }`}>
-                    <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
+                    <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium text-white mb-6 leading-tight drop-shadow-lg">
                         One Team,
                         <br />
                         <span className="bg-gradient-to-r from-red-500 to-red-600 bg-clip-text text-transparent">

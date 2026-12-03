@@ -94,7 +94,7 @@ const OptimizedHero: React.FC = () => {
           {/* 3. Left Column: Main Headline and CTA */}
           <div className="xl:col-span-2 min-w-0 flex flex-col justify-end">
             {/* SEO: The most important element, H1, is correctly placed and structured */}
-            <h1 className="text-[clamp(2.5rem,10.8vw,3.75rem)] sm:text-7xl lg:text-8xl xl:text-[clamp(6rem,8.5vw,8rem)] font-extrabold leading-none tracking-tight">
+            <h1 className="text-[clamp(2.5rem,10.8vw,3.75rem)] sm:text-7xl lg:text-8xl xl:text-[clamp(6rem,8.5vw,8rem)] font-medium leading-none tracking-tight">
               Engineering <br /> what’s next
             </h1>
 
@@ -131,8 +131,8 @@ const OptimizedHero: React.FC = () => {
                 role="listitem"
               >
                 <Link href="/services" className="block focus:outline-none" onClick={() => handleAction("Explore equipment")} aria-label="Explore equipment">
-                  <p className="text-4xl font-bold mb-2" aria-label="CNC">CNC</p>
-                  <h2 className="text-sm font-semibold mb-3 opacity-90">
+                  <p className="text-4xl font-medium mb-2" aria-label="CNC">CNC</p>
+                  <h2 className="text-sm font-medium mb-3 opacity-90">
                     Machinery & Equipment
                   </h2>
                   <p className="text-xs font-light opacity-70">
@@ -144,8 +144,8 @@ const OptimizedHero: React.FC = () => {
               {/* 120+ projects */}
               <article className="w-full sm:w-64 p-6 rounded-2xl border-2 border-white/20 backdrop-blur-sm bg-black/30 cursor-pointer transition-all duration-300 hover:bg-black/50 focus-within:ring-2 focus-within:ring-white focus-within:outline-none" role="listitem">
                 <Link href="/portfolio" className="block focus:outline-none" onClick={() => handleAction("Explore industries")} aria-label="Explore industries">
-                  <p className="text-4xl font-bold mb-2" aria-label="RFQ">RFQ</p>
-                  <h2 className="text-sm font-semibold mb-3 opacity-90">
+                  <p className="text-4xl font-medium mb-2" aria-label="RFQ">RFQ</p>
+                  <h2 className="text-sm font-medium mb-3 opacity-90">
                     Strategic Procurement
                   </h2>
                   <p className="text-xs font-light opacity-70">
@@ -173,7 +173,7 @@ const OptimizedHero: React.FC = () => {
               </div>
 
               <div className="text-center">
-                <h4 className="text-3xl font-extrabold text-red-400">
+                <h4 className="text-3xl font-medium text-red-400">
                   Technical Support
                 </h4>
                 <Plus className="mx-auto my-3 w-5 h-5 text-red-400" aria-hidden="true" />

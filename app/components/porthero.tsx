@@ -15,7 +15,7 @@ export default function IndustriesHero() {
                     <span className="inline-block w-2 h-2 rounded-full bg-red-500" aria-hidden="true" />
                     INDUSTRIES WE SERVE
                 </div>
-                <h1 className="text-5xl sm:text-7xl lg:text-8xl xl:text-9xl font-extrabold leading-none tracking-tight drop-shadow-lg">
+                <h1 className="text-5xl sm:text-7xl lg:text-8xl xl:text-9xl font-medium leading-none tracking-tight drop-shadow-lg">
                     Advancing<br />
                     <span className="text-white">industry.</span>
                 </h1>

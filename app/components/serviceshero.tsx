@@ -27,7 +27,7 @@ const StatCard = ({ icon: Icon, value, label, isPrimary = false }: StatCardProps
         </header>
         
         {/* SEO/Accessibility: Use H3 for better outline and primary value highlight */}
-        <h3 className={`text-5xl font-extrabold ${isPrimary ? 'text-red-500' : 'text-white'} leading-tight`}>{value}</h3>
+        <h3 className={`text-5xl font-medium ${isPrimary ? 'text-red-500' : 'text-white'} leading-tight`}>{value}</h3>
     </article>
 );
 
@@ -76,7 +76,7 @@ const ServicesHero: React.FC = () => {
                     </p>
 
                     {/* H1 (SEO: Must be the main focus of the page) */}
-                    <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-[5.5rem] font-extrabold leading-tight tracking-tighter">
+                    <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-[5.5rem] font-medium leading-tight tracking-tighter">
                         Engineering <br className="hidden md:block"/> Industrial Progress
                     </h1>
                     

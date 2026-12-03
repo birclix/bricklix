@@ -326,7 +326,7 @@ export default function App() {
                                         <span className="text-red-400 text-sm font-medium">Inquire Now</span>
                                     </div>
 
-                                    <h1 className="text-3xl sm:text-4xl xl:text-5xl font-bold text-white mb-4 leading-tight">
+                                    <h1 className="text-3xl sm:text-4xl xl:text-5xl font-medium text-white mb-4 leading-tight">
                                         Forge a <br />
                                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-red-600">Connection</span>
                                     </h1>
