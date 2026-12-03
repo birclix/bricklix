@@ -57,6 +57,8 @@ export default function ProcurementSequence() {
     let active = false;
     let animation = 0;
     let targetFrame = 0;
+    let displayedProgress: number | undefined;
+    let previousTick = 0;
     let paintedFrame = -1;
     let paintedAtlas: ImageBitmap | undefined;
     let previousProgress = -1;
@@ -130,7 +132,8 @@ export default function ProcurementSequence() {
       for (const [index, chapter] of chapterElements.entries()) {
         const fadeIn = index === 0 ? 1 : clamp((position - index + 0.22) / 0.44);
         const fadeOut = index === chapters.length - 1 ? 1 : clamp((index + 1.22 - position) / 0.44);
-        const opacity = String(Math.min(fadeIn, fadeOut));
+        const fade = Math.min(fadeIn, fadeOut);
+        const opacity = String(fade * fade * (3 - 2 * fade));
         if (chapter.style.opacity !== opacity) chapter.style.opacity = opacity;
       }
       progressBar!.style.transform = `scaleX(${progress})`;
@@ -160,7 +163,7 @@ export default function ProcurementSequence() {
       }
     }
 
-    function update() {
+    function update(now: number) {
       animation = 0;
       if (!active) {
         if (atlases.has(overviewIndex) || (failed.has(overviewIndex) && atlases.has(0))) {
@@ -181,15 +184,26 @@ export default function ProcurementSequence() {
       const density = Math.min(window.devicePixelRatio || 1, 1040 / stageWidth, 800 / stageHeight);
       const distance = Math.max(1, bounds.height - stageHeight);
       const progress = clamp(-bounds.top / distance);
-      const frame = Math.round(progress * (frameCount - 1));
-      if (frame !== targetFrame) direction = Math.sign(frame - targetFrame);
-      targetFrame = frame;
+      const nextTarget = Math.round(progress * (frameCount - 1));
+      if (nextTarget !== targetFrame) direction = Math.sign(nextTarget - targetFrame);
+      targetFrame = nextTarget;
 
+      // Ease small wheel and touch steps without falling far behind a fast jump.
+      const elapsed = previousTick ? Math.min(24, now - previousTick) : 16;
+      const maximumGap = 3 / (frameCount - 1);
+      const start = Math.max(progress - maximumGap, Math.min(progress + maximumGap, displayedProgress ?? progress));
+      const remaining = (start - progress) * Math.exp(-elapsed / 32);
+      const settling = Math.abs(remaining) > 0.15 / (frameCount - 1);
+      displayedProgress = settling ? progress + remaining : progress;
+      previousTick = settling ? now : 0;
+
+      const frame = Math.round(displayedProgress * (frameCount - 1));
       const index = Math.floor(frame / framesPerAtlas);
       const visibleFrame = atlases.has(index) || atlases.has(overviewIndex) ? frame : paintedFrame < 0 ? 0 : paintedFrame;
       draw(visibleFrame, Math.round(stageWidth * density), Math.round(stageHeight * density));
-      updateText(progress);
-      preload(index);
+      updateText(displayedProgress);
+      preload(Math.floor(targetFrame / framesPerAtlas));
+      if (settling) schedule();
     }
 
     function cancelRequests() {
@@ -204,6 +218,8 @@ export default function ProcurementSequence() {
       failed.clear();
       active = false;
       targetFrame = 0;
+      displayedProgress = undefined;
+      previousTick = 0;
       paintedFrame = -1;
       paintedAtlas = undefined;
       direction = 1;
@@ -220,6 +236,8 @@ export default function ProcurementSequence() {
       else {
         window.cancelAnimationFrame(animation);
         animation = 0;
+        displayedProgress = undefined;
+        previousTick = 0;
         cancelRequests();
       }
     }, { rootMargin: "650px 0px" });
