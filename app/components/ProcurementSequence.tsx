@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { frameCount } from "../../public/procurement-sequence/manifest.json";
+import { columns, frameCount, rows } from "../../public/procurement-sequence-v2/manifest.json";
 import styles from "./ProcurementSequence.module.css";
 
 const chapters = [
@@ -24,6 +24,9 @@ const chapters = [
 ];
 
 const mobileQuery = "(max-width: 767px)";
+const assetDirectory = "/procurement-sequence-v2";
+const framesPerAtlas = columns * rows;
+const atlasCount = Math.ceil(frameCount / framesPerAtlas);
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
 export default function ProcurementSequence() {
@@ -46,16 +49,16 @@ export default function ProcurementSequence() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const mobile = window.matchMedia(mobileQuery);
     const chapterElements = Array.from(chapterContainer.querySelectorAll("article"));
-    const cache = new Map<number, ImageBitmap>();
+    const atlases = new Map<number, ImageBitmap>();
     const failed = new Set<number>();
     const requests = new Map<number, AbortController>();
     let nearby = false;
     let active = false;
     let animation = 0;
-    let target = 0;
-    let direction = 1;
-    let painted: ImageBitmap | undefined;
+    let targetFrame = 0;
+    let paintedFrame = -1;
     let previousProgress = -1;
+    let direction = 1;
 
     function schedule() {
       if (nearby && !reducedMotion.matches && !animation) {
@@ -63,33 +66,25 @@ export default function ProcurementSequence() {
       }
     }
 
-    async function load(index: number) {
+    async function loadAtlas(index: number) {
       const controller = new AbortController();
       requests.set(index, controller);
       const timeout = window.setTimeout(() => controller.abort(), 10000);
       try {
-        const isMobile = mobile.matches;
-        const variant = isMobile ? "mobile" : "desktop";
-        const file = String(index).padStart(3, "0");
-        const response = await fetch(`/procurement-sequence/${variant}/${file}.webp`, {
+        const variant = mobile.matches ? "mobile" : "desktop";
+        const file = String(index).padStart(2, "0");
+        const response = await fetch(`${assetDirectory}/${variant}/atlas-${file}.webp`, {
           signal: controller.signal,
           cache: "force-cache",
         });
-        if (!response.ok) throw new Error("Frame unavailable");
-        const bitmap = await createImageBitmap(await response.blob(), {
-          resizeWidth: isMobile ? 480 : 1120,
-          resizeQuality: "medium",
-        });
+        if (!response.ok) throw new Error("Frame atlas unavailable");
+        const bitmap = await createImageBitmap(await response.blob());
         if (requests.get(index) !== controller || controller.signal.aborted) {
           bitmap.close();
           if (requests.get(index) === controller) failed.add(index);
           return;
         }
-        cache.set(index, bitmap);
-        if (!active) {
-          active = true;
-          section!.dataset.sequenceActive = "";
-        }
+        atlases.set(index, bitmap);
       } catch {
         if (requests.get(index) === controller) failed.add(index);
       } finally {
@@ -101,26 +96,22 @@ export default function ProcurementSequence() {
       }
     }
 
-    function draw(width: number, height: number) {
-      let closest: ImageBitmap | undefined;
-      let smallestDistance = Infinity;
-      for (const [index, bitmap] of cache) {
-        const distance = Math.abs(index - target);
-        if (distance < smallestDistance) {
-          smallestDistance = distance;
-          closest = bitmap;
-        }
-      }
-      if (!closest) return;
-      if (closest === painted && canvas!.width === width && canvas!.height === height) return;
+    function draw(frame: number, width: number, height: number) {
+      const atlas = atlases.get(Math.floor(frame / framesPerAtlas));
+      if (!atlas) return;
+      if (frame === paintedFrame && canvas!.width === width && canvas!.height === height) return;
       if (canvas!.width !== width) canvas!.width = width;
       if (canvas!.height !== height) canvas!.height = height;
-      const scale = Math.max(width / closest.width, height / closest.height);
+      const cellWidth = atlas.width / columns;
+      const cellHeight = atlas.height / rows;
+      const cell = frame % framesPerAtlas;
+      const scale = Math.max(width / cellWidth, height / cellHeight);
       const cropWidth = width / scale;
       const cropHeight = height / scale;
-      context!.drawImage(closest, (closest.width - cropWidth) / 2, (closest.height - cropHeight) / 2,
-        cropWidth, cropHeight, 0, 0, width, height);
-      painted = closest;
+      const x = (cell % columns) * cellWidth + (cellWidth - cropWidth) / 2;
+      const y = Math.floor(cell / columns) * cellHeight + (cellHeight - cropHeight) / 2;
+      context!.drawImage(atlas, x, y, cropWidth, cropHeight, 0, 0, width, height);
+      paintedFrame = frame;
       if (!canvas!.hasAttribute("data-painted")) canvas!.dataset.painted = "";
     }
 
@@ -137,53 +128,59 @@ export default function ProcurementSequence() {
       progressBar!.style.transform = `scaleX(${progress})`;
     }
 
+    function preload(index: number) {
+      // Keep the current atlas, its neighbors, and one extra atlas in the scroll direction.
+      const candidates = [index, index + direction, index - direction, index + 2 * direction];
+      for (const [pending, controller] of requests) {
+        if (!candidates.includes(pending)) {
+          requests.delete(pending);
+          controller.abort();
+        }
+      }
+      for (const [loaded, bitmap] of atlases) {
+        if (!candidates.includes(loaded) && loaded !== Math.floor(paintedFrame / framesPerAtlas)) {
+          atlases.delete(loaded);
+          bitmap.close();
+        }
+      }
+      for (const candidate of candidates) {
+        if (requests.size >= 2) break;
+        if (candidate >= 0 && candidate < atlasCount &&
+            !atlases.has(candidate) && !failed.has(candidate) && !requests.has(candidate)) {
+          void loadAtlas(candidate);
+        }
+      }
+    }
+
     function update() {
       animation = 0;
       if (!active) {
-        if (!failed.has(0) && !requests.has(0)) void load(0);
-        return;
+        if (atlases.has(0)) {
+          active = true;
+          section!.dataset.sequenceActive = "";
+          schedule();
+        } else {
+          if (!requests.has(0) && !failed.has(0)) void loadAtlas(0);
+          return;
+        }
       }
 
       const bounds = section!.getBoundingClientRect();
       const stageWidth = stage!.clientWidth;
       const stageHeight = stage!.clientHeight;
       if (!stageWidth || !stageHeight) return;
-      const density = Math.min(window.devicePixelRatio || 1, 1120 / stageWidth, 900 / stageHeight);
+      const density = Math.min(window.devicePixelRatio || 1, 1040 / stageWidth, 800 / stageHeight);
       const distance = Math.max(1, bounds.height - stageHeight);
       const progress = clamp(-bounds.top / distance);
-      const index = Math.round(progress * (frameCount - 1));
-      if (index !== target) direction = Math.sign(index - target);
-      target = index;
+      const frame = Math.round(progress * (frameCount - 1));
+      if (frame !== targetFrame) direction = Math.sign(frame - targetFrame);
+      targetFrame = frame;
 
-      draw(Math.round(stageWidth * density), Math.round(stageHeight * density));
+      const index = Math.floor(frame / framesPerAtlas);
+      const visibleFrame = atlases.has(index) ? frame : paintedFrame < 0 ? 0 : paintedFrame;
+      draw(visibleFrame, Math.round(stageWidth * density), Math.round(stageHeight * density));
       updateText(progress);
-
-      for (const [index, bitmap] of cache) {
-        if (Math.abs(index - target) > 12 && bitmap !== painted) {
-          cache.delete(index);
-          bitmap.close();
-        }
-      }
-
-      for (const [index, controller] of requests) {
-        if (Math.abs(index - target) > 14) {
-          requests.delete(index);
-          controller.abort();
-        }
-      }
-
-      const candidates = [target];
-      for (let offset = 1; offset <= 10; offset++) {
-        candidates.push(target + offset * direction);
-        if (offset <= 4) candidates.push(target - offset * direction);
-      }
-      for (const candidate of candidates) {
-        if (requests.size >= 3) break;
-        if (candidate >= 0 && candidate < frameCount &&
-            !cache.has(candidate) && !failed.has(candidate) && !requests.has(candidate)) {
-          void load(candidate);
-        }
-      }
+      preload(index);
     }
 
     function cancelRequests() {
@@ -193,19 +190,17 @@ export default function ProcurementSequence() {
 
     function reset() {
       cancelRequests();
-      for (const bitmap of cache.values()) bitmap.close();
-      cache.clear();
+      for (const bitmap of atlases.values()) bitmap.close();
+      atlases.clear();
       failed.clear();
-      painted = undefined;
       active = false;
-      target = 0;
+      targetFrame = 0;
+      paintedFrame = -1;
       direction = 1;
       previousProgress = -1;
       delete section!.dataset.sequenceActive;
       delete canvas!.dataset.painted;
-      for (const chapter of chapterElements) {
-        chapter.style.removeProperty("opacity");
-      }
+      for (const chapter of chapterElements) chapter.style.removeProperty("opacity");
       schedule();
     }
 
@@ -217,7 +212,7 @@ export default function ProcurementSequence() {
         animation = 0;
         cancelRequests();
       }
-    }, { rootMargin: "300px 0px" });
+    }, { rootMargin: "650px 0px" });
     observer.observe(section);
     const resize = new ResizeObserver(schedule);
     resize.observe(stage);
@@ -242,8 +237,8 @@ export default function ProcurementSequence() {
       <div className={styles.stage} ref={stageRef}>
         <div className={styles.image} aria-hidden="true">
           <picture>
-            <source media={mobileQuery} srcSet="/procurement-sequence/mobile/000.webp" />
-            <img className={styles.poster} src="/procurement-sequence/desktop/000.webp" alt="" loading="lazy" decoding="async" />
+            <source media={mobileQuery} srcSet={`${assetDirectory}/mobile/poster.webp`} />
+            <img className={styles.poster} src={`${assetDirectory}/desktop/poster.webp`} alt="" loading="lazy" decoding="async" />
           </picture>
           <canvas className={styles.canvas} ref={canvasRef} />
         </div>

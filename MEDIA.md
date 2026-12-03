@@ -67,12 +67,12 @@ Each distinct section uses its own source file. A hero poster may be reused sole
 
 ## Homepage industrial procurement sequence
 
-The homepage uses 99 desktop frames and 99 center-cropped mobile frames from the supplied 7-second machining and vehicle assembly clip. The first frame in each set doubles as the static poster. The MP4 is only needed to generate the WebP files.
+The homepage uses 99 desktop frames and 99 center-cropped mobile frames from the supplied 7-second machining and vehicle assembly clip. Each version stores its frames in 13 WebP atlases with up to eight frames per atlas. A separate poster displays the first frame when motion is unavailable or reduced.
 
 From the repository root, run the following with FFmpeg (including the libwebp encoder) on your PATH.
 
 ```sh
-node scripts/generate-procurement-frames.mjs "/path/to/source.mp4"
+node scripts/generate-procurement-atlases.mjs "/path/to/source.mp4"
 ```
 
-You can pass the FFmpeg executable as a second argument. The script samples at 14 fps and writes both sizes and the frame-count manifest to `public/procurement-sequence`. If you replace the footage, move the current frame directories aside before regenerating. Publish the replacement under a new public directory and update the component paths so browsers receive the new frames despite the site's immutable image cache.
+You can pass the FFmpeg executable as a second argument. The script samples at 14 fps and writes both sizes and the frame-count manifest to `public/procurement-sequence-v2`. For replacement footage, pass a new folder name as the third argument, then update the component's manifest import and asset URL to match. This keeps the new version separate from images already cached by browsers.

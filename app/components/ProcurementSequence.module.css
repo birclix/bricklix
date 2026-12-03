@@ -38,7 +38,6 @@
 
 .canvas {
   opacity: 0;
-  transition: opacity 250ms ease;
 }
 
 .canvas[data-painted] {
@@ -100,7 +99,7 @@
   .section[data-sequence-active]::after {
     content: "";
     display: block;
-    height: 220svh;
+    height: 165svh;
   }
 
   .section[data-sequence-active] .stage {
