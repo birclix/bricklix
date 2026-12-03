@@ -27,8 +27,8 @@ export default function Home() {
     <>
       <Hero />
       <AdditiveFlagship />
-      <ProcurementSequence />
       <SpotlightCardsSection />
+      <ProcurementSequence />
       <BPOCTA />
       <LogoLoopSection />
       <TiltedCardsSection />
