@@ -30,6 +30,12 @@ if (log.status !== 0) throw new Error("Could not count the input frames");
 const frameCount = Number([...log.stderr.matchAll(/frame=\s*(\d+)/g)].at(-1)?.[1]);
 if (!(frameCount >= 80 && frameCount <= 120)) throw new Error("Expected 80–120 frames at 14 fps");
 
+const overviewColumns = 10;
+const overviewRows = Math.ceil(frameCount / overviewColumns);
+run(["-i", resolve(input), "-an", "-vf",
+  `fps=14,scale=192:108:force_original_aspect_ratio=increase,crop=192:108,setsar=1,format=yuv420p,tile=${overviewColumns}x${overviewRows}`,
+  "-frames:v", "1", "-c:v", "libwebp", "-quality", "50", "-compression_level", "4", resolve(output, "overview.webp")]);
+
 for (const [name, {size, crop}] of Object.entries(variants)) {
   const directory = resolve(output, name);
   mkdirSync(directory);
@@ -41,5 +47,5 @@ for (const [name, {size, crop}] of Object.entries(variants)) {
   run([...source, "-vf", filter, "-frames:v", "1", ...encoder, resolve(directory, "poster.webp")]);
 }
 
-writeFileSync(resolve(output, "manifest.json"), JSON.stringify({ frameCount, columns, rows }) + "\n");
+writeFileSync(resolve(output, "manifest.json"), JSON.stringify({ frameCount, columns, rows, overviewColumns, overviewRows }) + "\n");
 console.log(`Generated ${Math.ceil(frameCount / (columns * rows))} atlases per variant from ${frameCount} frames.`);
