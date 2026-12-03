@@ -94,7 +94,7 @@ const OptimizedHero: React.FC = () => {
           {/* 3. Left Column: Main Headline and CTA */}
           <div className="xl:col-span-2 min-w-0 flex flex-col justify-end">
             {/* SEO: The most important element, H1, is correctly placed and structured */}
-            <h1 className="text-[clamp(2.5rem,10.8vw,3.75rem)] sm:text-7xl lg:text-8xl xl:text-[clamp(6rem,8.5vw,8rem)] font-medium leading-none tracking-tight">
+            <h1 className="text-[clamp(2rem,9vw,3rem)] sm:text-6xl lg:text-7xl xl:text-[clamp(4.75rem,6.8vw,6.4rem)] font-medium leading-none tracking-tight">
               Engineering <br /> what’s next
             </h1>
 
