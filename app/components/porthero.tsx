@@ -4,12 +4,6 @@ import Link from 'next/link';
 import HeroBackgroundVideo from './HeroBackgroundVideo';
 
 export default function IndustriesHero() {
-    return () => {
-            video.removeEventListener('ended', restart);
-            video.removeEventListener('canplay', play);
-            document.removeEventListener('visibilitychange', resume);
-        };
-    }, []);
     return (
         <section className="relative isolate min-h-screen flex items-end overflow-hidden bg-black text-white" aria-label="Industries overview">
             <HeroBackgroundVideo src="https://d8j0ntlcm91z4.cloudfront.net/user_3J6KgGrUH6pDKxK9GXUcw0AS5j9/hf_20261130_204032_db1a8f7d-8a0a-46f7-a957-b04547eeac3a.mp4" className="absolute inset-0 w-full h-full object-cover z-0 opacity-100 pointer-events-none" style={{filter:"brightness(1.15) saturate(1.05)"}} />
