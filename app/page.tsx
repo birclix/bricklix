@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Hero from "./components/Hero";
 import AdditiveFlagship from "./components/AdditiveFlagship";
+import ProcurementSequence from "./components/ProcurementSequence";
 import SpotlightCardsSection from "./components/card";
 import TiltedCardsSection from "./components/herocards";
 import LogoLoopSection from "./components/logoloop";
@@ -26,6 +27,7 @@ export default function Home() {
     <>
       <Hero />
       <AdditiveFlagship />
+      <ProcurementSequence />
       <SpotlightCardsSection />
       <BPOCTA />
       <LogoLoopSection />
