@@ -148,7 +148,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-black`}
       >
-        <noscript><style>{`#bricklix-startup-loader { display: none !important; }`}</style></noscript>
+        <noscript><style>{`#bricklix-startup-loader { display: none !important; } html { overflow: auto !important; }`}</style></noscript>
         <ClientLayoutWrapper />
         <Navbar />
         <main id="main-content" className="flow-root bg-black">

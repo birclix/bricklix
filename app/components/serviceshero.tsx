@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import HeroBackgroundVideo from './HeroBackgroundVideo';
 import { ChevronDown, BarChart3, TrendingUp, Users, LucideIcon, ArrowRight } from 'lucide-react';

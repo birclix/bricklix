@@ -12,7 +12,7 @@ export default function ClientLayoutWrapper(){
   const release=()=>{if(closed)return;closed=true;setLeaving(true);fadeTimer=setTimeout(()=>setLoading(false),260);};
   const check=()=>{
    const videos=Array.from(document.querySelectorAll<HTMLVideoElement>('video[data-hero-video]'));
-   const settled=videos.every(video=>video.readyState>=2||video.error!==null);
+   const settled=videos.every(video=>video.dataset.heroReady==='true'||video.error!==null);
    if(performance.now()-started>=900&&document.readyState!=='loading'&&settled)release();
   };
   const poll=setInterval(check,80);

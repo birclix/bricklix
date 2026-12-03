@@ -20,7 +20,7 @@ export default function LoadingScreen({leaving=false}:{leaving?:boolean}) {
     }, [services.length]);
 
     return (
-        <div id="bricklix-startup-loader" role="status" aria-label="Loading Bricklix" className="fixed inset-0 flex flex-col items-center justify-center bg-black" style={{position:"fixed",inset:0,zIndex:2147483646,background:"#000",opacity:leaving?0:1,transition:"opacity 260ms ease",pointerEvents:leaving?"none":"auto"}}>
+        <div id="bricklix-startup-loader" data-leaving={leaving?"true":"false"} role="status" aria-label="Loading Bricklix" className="fixed inset-0 flex flex-col items-center justify-center bg-black" style={{position:"fixed",inset:0,zIndex:2147483646,background:"#000",opacity:leaving?0:1,transition:"opacity 260ms ease",pointerEvents:leaving?"none":"auto"}}>
             {/* Animated Background Gradient */}
             <div className="absolute inset-0 overflow-hidden">
                 <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-red-600/20 rounded-full blur-[120px] animate-pulse" />
