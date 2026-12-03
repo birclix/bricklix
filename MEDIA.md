@@ -67,7 +67,7 @@ Each distinct section uses its own source file. A hero poster may be reused sole
 
 ## Homepage industrial procurement sequence
 
-The homepage uses 99 desktop frames and 99 center-cropped mobile frames from the supplied 7-second machining and vehicle assembly clip. Each version stores its frames in 13 WebP atlases with up to eight frames per atlas. A separate poster displays the first frame when motion is unavailable or reduced.
+The homepage uses 99 desktop frames and 99 center-cropped mobile frames from the supplied 7-second machining and vehicle assembly clip. Each version stores its frames in 13 WebP atlases with up to eight frames per atlas. A shared low-resolution overview contains every frame for immediate scroll jumps while the detailed images load. A separate poster displays the first frame when motion is unavailable or reduced.
 
 From the repository root, run the following with FFmpeg (including the libwebp encoder) on your PATH.
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { columns, frameCount, rows } from "../../public/procurement-sequence-v2/manifest.json";
+import { columns, frameCount, overviewColumns, overviewRows, rows } from "../../public/procurement-sequence-v2/manifest.json";
 import styles from "./ProcurementSequence.module.css";
 
 const chapters = [
@@ -27,6 +27,7 @@ const mobileQuery = "(max-width: 767px)";
 const assetDirectory = "/procurement-sequence-v2";
 const framesPerAtlas = columns * rows;
 const atlasCount = Math.ceil(frameCount / framesPerAtlas);
+const overviewIndex = -1;
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
 export default function ProcurementSequence() {
@@ -57,6 +58,7 @@ export default function ProcurementSequence() {
     let animation = 0;
     let targetFrame = 0;
     let paintedFrame = -1;
+    let paintedAtlas: ImageBitmap | undefined;
     let previousProgress = -1;
     let direction = 1;
 
@@ -73,7 +75,8 @@ export default function ProcurementSequence() {
       try {
         const variant = mobile.matches ? "mobile" : "desktop";
         const file = String(index).padStart(2, "0");
-        const response = await fetch(`${assetDirectory}/${variant}/atlas-${file}.webp`, {
+        const path = index === overviewIndex ? "overview.webp" : `${variant}/atlas-${file}.webp`;
+        const response = await fetch(`${assetDirectory}/${path}`, {
           signal: controller.signal,
           cache: "force-cache",
         });
@@ -97,21 +100,26 @@ export default function ProcurementSequence() {
     }
 
     function draw(frame: number, width: number, height: number) {
-      const atlas = atlases.get(Math.floor(frame / framesPerAtlas));
+      const detail = atlases.get(Math.floor(frame / framesPerAtlas));
+      const atlas = detail ?? atlases.get(overviewIndex);
       if (!atlas) return;
-      if (frame === paintedFrame && canvas!.width === width && canvas!.height === height) return;
+      if (frame === paintedFrame && atlas === paintedAtlas &&
+          canvas!.width === width && canvas!.height === height) return;
       if (canvas!.width !== width) canvas!.width = width;
       if (canvas!.height !== height) canvas!.height = height;
-      const cellWidth = atlas.width / columns;
-      const cellHeight = atlas.height / rows;
-      const cell = frame % framesPerAtlas;
+      const gridColumns = detail ? columns : overviewColumns;
+      const gridRows = detail ? rows : overviewRows;
+      const cellWidth = atlas.width / gridColumns;
+      const cellHeight = atlas.height / gridRows;
+      const cell = detail ? frame % framesPerAtlas : frame;
       const scale = Math.max(width / cellWidth, height / cellHeight);
       const cropWidth = width / scale;
       const cropHeight = height / scale;
-      const x = (cell % columns) * cellWidth + (cellWidth - cropWidth) / 2;
-      const y = Math.floor(cell / columns) * cellHeight + (cellHeight - cropHeight) / 2;
+      const x = (cell % gridColumns) * cellWidth + (cellWidth - cropWidth) / 2;
+      const y = Math.floor(cell / gridColumns) * cellHeight + (cellHeight - cropHeight) / 2;
       context!.drawImage(atlas, x, y, cropWidth, cropHeight, 0, 0, width, height);
       paintedFrame = frame;
+      paintedAtlas = atlas;
       if (!canvas!.hasAttribute("data-painted")) canvas!.dataset.painted = "";
     }
 
@@ -130,7 +138,7 @@ export default function ProcurementSequence() {
 
     function preload(index: number) {
       // Keep the current atlas, its neighbors, and one extra atlas in the scroll direction.
-      const candidates = [index, index + direction, index - direction, index + 2 * direction];
+      const candidates = [overviewIndex, index, index + direction, index - direction, index + 2 * direction];
       for (const [pending, controller] of requests) {
         if (!candidates.includes(pending)) {
           requests.delete(pending);
@@ -138,14 +146,14 @@ export default function ProcurementSequence() {
         }
       }
       for (const [loaded, bitmap] of atlases) {
-        if (!candidates.includes(loaded) && loaded !== Math.floor(paintedFrame / framesPerAtlas)) {
+        if (!candidates.includes(loaded) && bitmap !== paintedAtlas) {
           atlases.delete(loaded);
           bitmap.close();
         }
       }
       for (const candidate of candidates) {
         if (requests.size >= 2) break;
-        if (candidate >= 0 && candidate < atlasCount &&
+        if ((candidate === overviewIndex || (candidate >= 0 && candidate < atlasCount)) &&
             !atlases.has(candidate) && !failed.has(candidate) && !requests.has(candidate)) {
           void loadAtlas(candidate);
         }
@@ -155,11 +163,12 @@ export default function ProcurementSequence() {
     function update() {
       animation = 0;
       if (!active) {
-        if (atlases.has(0)) {
+        if (atlases.has(overviewIndex) || (failed.has(overviewIndex) && atlases.has(0))) {
           active = true;
           section!.dataset.sequenceActive = "";
           schedule();
         } else {
+          if (!requests.has(overviewIndex) && !failed.has(overviewIndex)) void loadAtlas(overviewIndex);
           if (!requests.has(0) && !failed.has(0)) void loadAtlas(0);
           return;
         }
@@ -177,7 +186,7 @@ export default function ProcurementSequence() {
       targetFrame = frame;
 
       const index = Math.floor(frame / framesPerAtlas);
-      const visibleFrame = atlases.has(index) ? frame : paintedFrame < 0 ? 0 : paintedFrame;
+      const visibleFrame = atlases.has(index) || atlases.has(overviewIndex) ? frame : paintedFrame < 0 ? 0 : paintedFrame;
       draw(visibleFrame, Math.round(stageWidth * density), Math.round(stageHeight * density));
       updateText(progress);
       preload(index);
@@ -196,6 +205,7 @@ export default function ProcurementSequence() {
       active = false;
       targetFrame = 0;
       paintedFrame = -1;
+      paintedAtlas = undefined;
       direction = 1;
       previousProgress = -1;
       delete section!.dataset.sequenceActive;
