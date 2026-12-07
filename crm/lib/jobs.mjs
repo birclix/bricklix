@@ -27,7 +27,7 @@ async function syncCalendar(client,id,task) {
     id:eid,summary:(task.done?'✓ ':'')+task.title,
     description:task.deal+'\nAssigned to '+task.owner+'\nDeadline '+deadlineKey(task).replace('T',' ')+' PKT\nPriority '+task.priority,
     ...timing,transparency:'transparent',
-    extendedProperties:{private:{source:'bricklix-crm-standalone',task:task.id}},reminders:{useDefault:false}
+    extendedProperties:{private:{source:'bricklix-crm-standalone',task:task.id}},reminders:{useDefault:false,overrides:[{method:'popup',minutes:15}]}
   };
   try {await google(client,base+'/'+eid+'?sendUpdates=none','PUT',payload);}
   catch(e) {
@@ -36,10 +36,19 @@ async function syncCalendar(client,id,task) {
     catch(insertError){if(Number(insertError.response?.status)!==409)throw insertError;}
   }
 }
+function reminderText(tasks,origin,at=Date.now()) {
+  const today=fromDay(at),groups={Overdue:[], 'Due today':[], Upcoming:[]};
+  for(const t of tasks){
+    const heading=taskWindow(t).end<=at?'Overdue':t.due===today?'Due today':'Upcoming';
+    groups[heading].push(deadlineKey(t).replace('T',' ')+' PKT | '+t.title+' | '+t.deal);
+  }
+  return Object.entries(groups).filter(([,items])=>items.length)
+    .map(([heading,items])=>heading+' ('+items.length+')\n'+items.join('\n')).join('\n\n')+'\n\nOpen Bricklix CRM: '+origin;
+}
 async function sendDigest(client,email,tasks,origin) {
   const message=['To: '+email,'Subject: Bricklix CRM - assigned deliverables',
     'MIME-Version: 1.0','Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',
-    Buffer.from(tasks.map(t=>deadlineKey(t).replace('T',' ')+' PKT | '+t.title+' | '+t.deal).join('\n')+'\n\nOpen Bricklix CRM: '+origin).toString('base64').match(/.{1,76}/g).join('\r\n')].join('\r\n');
+    Buffer.from(reminderText(tasks,origin)).toString('base64').match(/.{1,76}/g).join('\r\n')].join('\r\n');
   await google(client,'https://gmail.googleapis.com/gmail/v1/users/me/messages/send','POST',{raw:Buffer.from(message).toString('base64url')});
 }
 export async function runJobs({client,portfolio,origin,store=blobStore,manual=false,actionId=null}) {

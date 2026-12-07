@@ -8,10 +8,10 @@ function settings(){
  '<section class="panel pad"><h2>Access &amp; identity</h2><p>'+pill(info.role||'Operator','p4')+'</p><p>Signed in as <strong>'+E(info.currentUser||'')+'</strong>.</p><p>Access requires a verified Google Workspace account on bricklix.com.</p>'+
  '<form action="/api/logout" method="post"><button class="btn" type="submit">Sign out</button></form></section>'+
  '<section class="panel pad"><h2>Google Workspace</h2><p>'+pill(x.connected&&cal?'Connected':'Setup required',x.connected&&cal?'p4':'p2')+'</p>'+
- '<p>Send daily task digests after 9 a.m. Karachi time and sync exact deadlines to the company calendar. The accounts mailbox is reserved for invoicing and is excluded from task digests.</p>'+
+ '<p>Send daily task digests after 9 a.m. Karachi time and sync exact deadlines to the company calendar. The support mailbox handles reminders, Gmail review and Drive folder indexing. The accounts mailbox is excluded from task digests.</p>'+
  (x.sender?'<p>Sender '+E(x.sender)+'</p>':'')+
  (cal?'<a class="btn" target="_blank" rel="noopener noreferrer" href="'+E(cal)+'">Open calendar</a>':'')+
- (admin?'<form action="/api/connect" method="post" class="section"><button class="btn" type="submit">'+(x.connected?'Reconnect Google':'Connect Google')+'</button></form>'+
+ (admin?'<form action="/api/connect" method="post" class="section"><button class="btn" type="submit">'+(x.connected?'Reconnect Google':'Connect Google Workspace')+'</button></form>'+
  '<form id="calendarSetup" class="section"><label class="field">Shared calendar ID<input required name="calendar" placeholder="Calendar ID from Google Calendar settings" value="'+E(x.calendar||'')+'"></label><button class="btn section" type="submit">Save calendar</button></form>'+
  (x.connected&&cal?btn('Sync calendar now','syncCalendar','calendar'):''):'')+
  '<p>Last run · '+E(date)+'</p>'+(x.failure?'<p class="notice error">'+E(x.failure)+'</p>':'')+'</section>'+

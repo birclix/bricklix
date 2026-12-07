@@ -2,10 +2,10 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { Script } from 'node:vm';
 const read=path=>readFile(new URL(path,import.meta.url),'utf8');
-const [template,style,model,app,views,setup,planner]=await Promise.all([
- './ui/index.html','./ui/style.css','./core/model.js','./ui/app.js','./ui/views.js','./ui/setup.js','./ui/planner.js'
+const [template,style,model,app,views,setup,planner,commercial]=await Promise.all([
+ './ui/index.html','./ui/style.css','./core/model.js','./ui/app.js','./ui/views.js','./ui/setup.js','./ui/planner.js','./ui/commercial.js'
 ].map(read));
-const client=[model.replace(/export \{[^}]+\};\s*$/, ''),planner,app,views,setup].join('\n');
+const client=[model.replace(/export \{[^}]+\};\s*$/, ''),planner,commercial,app,views,setup].join('\n');
 new Script(client);
 const dashboard=template.replace('/*STYLE*/',()=>style).replace('/*MODEL*/\n/*APP*/',()=>client);
 if(!dashboard.includes(client)) throw Error('Dashboard compilation did not match source.');

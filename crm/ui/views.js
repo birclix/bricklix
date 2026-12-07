@@ -12,10 +12,12 @@ function detail(d){
  }else if(tab==='Contracts'){
  const contracts=d.contracts||[];
  content='<section class="panel">'+panelHead('Contracts & purchase orders','Delivery commitments create assigned action items.',btn('Add agreement','contract','plus',true))+(contracts.length?contracts.map(c=>`<article class="pad"><div class="split"><strong>${E(c.number)} · ${E(c.party)}</strong>${pill(c.side)}</div><p>PKR ${num(c.value)} · Signed ${E(c.signed)} · Delivery ${E(c.delivery)}</p><p class="caption">Warranty expiry · ${E(c.warranty||'Unspecified')}</p><p class="long">${E(c.terms)}</p>${c.doc?`<a href="${E(c.doc)}" rel="noopener noreferrer" target="_blank">Open signed agreement</a>`:''}</article>`).join(''):blank('No purchase orders or contracts recorded.'))+'</section>';
+ }else if(tab==='Documents'){
+  content=opportunityFiles(d);
  }else if(tab==='Actions'){
  content=`<section class="panel">${panelHead('Action items','',btn('New action item','newTask','plus',true))}${d.tasks.map(t=>trow({...t,d})).join('')||blank('No action items on this opportunity.')}</section>`;
  }else content=`<section class="panel pad"><h2>Activity history</h2>${[...d.audit].reverse().map(a=>`<div class="activity"><strong>${E(a.message)}</strong><br><small>${E(a.who)} · ${E(new Date(a.at).toLocaleString('en-GB',{timeZone:'Asia/Karachi'}))} PKT</small></div>`).join('')}</section>`;
- return `<div class="back">${quiet('Opportunities','nav','data-to="opps"')}</div>`+head(d.title,d.client+' · '+(d.ref||d.channel),btn('Edit opportunity','editOpp','edit'))+`<div class="tagrow">${stage(d.stage)}${pill(d.channel)}</div><div class="tabs">${['Overview','Vendor comparison','Customer quotes','Contracts','Actions','History'].map(s=>`<button class="${tab===s?'on':''}" data-act="tab" data-tab="${E(s)}">${s}</button>`).join('')}</div>`+content;
+ return `<div class="back">${quiet('Opportunities','nav','data-to="opps"')}</div>`+head(d.title,d.client+' · '+(d.ref||d.channel),btn('Edit opportunity','editOpp','edit'))+`<div class="tagrow">${stage(d.stage)}${pill(d.channel)}</div><div class="tabs">${['Overview','Vendor comparison','Customer quotes','Contracts','Actions','Documents','History'].map(s=>`<button class="${tab===s?'on':''}" data-act="tab" data-tab="${E(s)}">${s}</button>`).join('')}</div>`+content;
 }
 const hfield=(label,input,wide=false)=>`<label class="field ${wide?'wide':''}">${E(label)}${input}</label>`;
 const inp=(n,v='',type='text',req=false,attr='')=>`<input name="${n}" type="${type}" value="${E(v)}" ${req?'required':''} ${attr}>`;
@@ -110,7 +112,7 @@ document.addEventListener('click',async ev=>{
   else if(a==='menu')$('#rail').classList.toggle('show');
   else if(a==='deal')navigate('deal',id);
   else if(a==='stageFilter'){navigate('opps');filter=el.dataset.stage;render();}
-  else if(a==='tab'){tab=el.dataset.tab;render();}
+  else if(a==='tab'){tab=el.dataset.tab;if(tab==='Documents')void loadCommercial();render();}
   else if(a==='compare'){navigate('deal',id);tab='Vendor comparison';render();}
   else if(a==='newOpp'||a==='editOpp')oppForm(a==='editOpp');
   else if(a==='newOffer')selectDeal(offerForm);

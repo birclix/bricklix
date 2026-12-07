@@ -3,6 +3,7 @@ import { applyChange, ACCOUNTS_MAILBOX, normalizeOwner } from '../core/model.js'
 import { isCompanyEmail,verifyIdentity,authorizeUrl,createFlow,flowName,sessionName,cookie,getCookie,issue,verify,seal,integrationScopes,secureEqual } from '../lib/auth.mjs';
 import { mutate,readState } from '../lib/store.mjs';
 import { runJobs } from '../lib/jobs.mjs';
+import { CommercialError,commercialView,fileItem,loadDocument,refreshQueue,renderPdf,saveDocument,sendDocument,setFolders,SUPPORT } from '../lib/commercial.mjs';
 const ttl=4*3600;
 const headers={'cache-control':'private, no-store','referrer-policy':'no-referrer','x-content-type-options':'nosniff','x-frame-options':'DENY'};
 const error=(message,status)=>Response.json({error:message},{status,headers});
@@ -85,7 +86,12 @@ export default {
     if(r==='cron'&&get) {
       if(!process.env.CRON_SECRET||!secureEqual(req.headers.get('authorization'),'Bearer '+process.env.CRON_SECRET))return error('Access denied.',401);
       if(!ready||!db)return error('Workspace setup is pending.',503);
-      return json(await runJobs({client:await oauth(cfg),portfolio,origin:cfg.origin}));
+      const [reminders,intake]=await Promise.allSettled([
+        oauth(cfg).then(client=>runJobs({client,portfolio,origin:cfg.origin})),
+        oauth(cfg).then(client=>refreshQueue(client))
+      ]);
+      return json({reminders:reminders.status==='fulfilled'?reminders.value:{failed:true},
+        intake:intake.status==='fulfilled'?intake.value:{failed:true}});
     }
     const user=ready?ident(req):null;
     if(r==='home'&&get) {
@@ -113,9 +119,9 @@ export default {
       } catch {return redirect('/?login=domain',[clear]);}
       if(flow.purpose==='connect') {
         const scopes=new Set((tokens.scope||'').split(' '));
-        if(!user||user.sub!==flow.sub||user.sub!==identity.sub||role(user,cfg)!=='Administrator'||
+        if(!user||user.email!==SUPPORT||identity.email!==SUPPORT||user.sub!==flow.sub||user.sub!==identity.sub||role(user,cfg)!=='Administrator'||
              !tokens.refresh_token||!integrationScopes.every(scope=>scopes.has(scope)))return redirect('/?login=connect',[clear]);
-        const credential={email:identity.email,token:seal(tokens.refresh_token)};
+        const credential={email:identity.email,token:seal(tokens.refresh_token),scopes:[...scopes]};
         await mutate(state=>{state.credential=credential;state.job={};});
         return redirect('/?section=workspace',[clear]);
       }
@@ -128,19 +134,31 @@ export default {
     if(post&&req.headers.get('origin')!==cfg.origin)return error('Invalid request origin.',403);
     if(r==='logout'&&post)return redirect('/',[cookie(sessionName,'',0),cookie(flowName,'',0)]);
     const admin=role(user,cfg)==='Administrator';
-    if(['backup','restore','integration','connect','sync'].includes(r)&&!admin)return error('Administrator access required.',403);
+    if(['backup','restore','integration','connect','sync','commercial-folders'].includes(r)&&!admin)return error('Administrator access required.',403);
     if(r==='connect'&&post){
-      if(user.email===ACCOUNTS_MAILBOX)return error('Use the operations mailbox for reminder delivery.',403);
+      if(user.email!==SUPPORT)return error('Sign in as support@bricklix.com to connect Google Workspace.',403);
       const flow=createFlow('connect',user.sub,cfg.origin+'/api/auth-callback');
       return redirect(authorizeUrl(flow,cfg.id),[cookie(flowName,issue('oauth',flow,600),600)]);
     }
     if(r==='workspace'&&get) {
       const {state}=await readState();
-      const people=[...new Set([...cfg.seed,...cfg.admin,...Object.values(state.accounts).map(a=>a.email),user.email].map(normalizeOwner))].sort();
+      const people=[...new Set([...cfg.seed,...cfg.admin,...Object.values(state.accounts).map(a=>a.email),user.email].map(normalizeOwner))].filter(email=>email!==ACCOUNTS_MAILBOX).sort();
       return json({records:portfolio(state.events),currentUser:user.email,role:role(user,cfg),people,
         mode:'standalone',integration:{connected:Boolean(state.credential),sender:state.credential?.email||'',calendar:state.calendar,
           lastRun:state.job?.checkedAt||'',failure:state.job?.failure||''}});
     }
+    if(r==='commercial'&&get)return json(commercialView((await readState()).state));
+    if(r==='commercial-refresh'&&post)return json(await refreshQueue(await oauth(cfg),(await body(req)).older===true));
+    if(r==='commercial-folders'&&post)return json(await setFolders((await body(req)).folders));
+    if(r==='commercial-file'&&post)return json(await fileItem(await body(req),user.email,portfolio));
+    if(r==='document-save'&&post)return json(await saveDocument(await body(req),user.email,portfolio));
+    if(r==='document-pdf'&&get) {
+      const doc=await loadDocument(u.searchParams.get('id')),pdf=await renderPdf(doc);
+      const disposition=u.searchParams.get('download')==='1'?'attachment':'inline';
+      return new Response(pdf,{headers:{...headers,'content-type':'application/pdf',
+        'content-disposition':disposition+'; filename="'+doc.ref+'.pdf"'}});
+    }
+    if(r==='document-send'&&post)return json(await sendDocument(await oauth(cfg),await body(req),user.email));
     if(r==='backup'&&get) return json({format:'bricklix-journal-v1',events:(await readState()).state.events});
     if(r==='restore'&&post) {
       const data=await body(req,3500000);return json(await mutate(s=>importEvents(s,data)));
@@ -170,6 +188,7 @@ export default {
     }
     return error('Page not found.',404);
   } catch(e) {
+    if(e instanceof CommercialError)return error(e.message,400);
     if(['records','restore','integration'].includes(r)&&post && (e?.message||'').length<150 &&
        /^(Enter|Select|Choose|This |Only |Check |The |Restore |Journal |Someone |Create |Shorten |Several |Workspace size|Expected |Unknown |Add |Use |Invalid |An |Quotation )/.test(e.message))return error(e.message,400);
     console.error('CRM request failed',r,e?.name||'Error');

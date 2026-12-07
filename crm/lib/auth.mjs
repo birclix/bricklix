@@ -3,7 +3,7 @@ import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, 
 export const domain = 'bricklix.com';
 const issuer = new Set(['accounts.google.com', 'https://accounts.google.com']);
 export const loginScopes = ['openid','email','profile'];
-export const integrationScopes = ['https://www.googleapis.com/auth/gmail.send','https://www.googleapis.com/auth/calendar.events.owned'];
+export const integrationScopes = ['https://www.googleapis.com/auth/gmail.send','https://www.googleapis.com/auth/calendar.events.owned','https://www.googleapis.com/auth/gmail.readonly','https://www.googleapis.com/auth/drive.metadata.readonly'];
 
 export function isCompanyEmail(value) {
   return typeof value==='string' && /^[a-z0-9.!#$%&'+=_^{}~-]+@bricklix\.com$/i.test(value);
@@ -67,4 +67,5 @@ export function unseal(value) {
   const d=createDecipheriv('aes-256-gcm',digest('oauth:'+secret()),iv);d.setAuthTag(tag);
   return Buffer.concat([d.update(data),d.final()]).toString('utf8');
 }
+
 

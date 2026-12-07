@@ -3,8 +3,8 @@ const $=s=>document.querySelector(s), E=v=>String(v??'').replace(/[&<>"']/g,c=>(
 const shapes={dash:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',brief:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12c6 3 12 3 18 0M10 13h4"/>',quotes:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5"/>',task:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 5V3h8v2M8 12l3 3 5-6"/>',contact:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/>',settings:'<path d="M4 6h7m4 0h5M4 12h2m4 0h10M4 18h10m4 0h2"/><circle cx="13" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/>',chart:'<path d="M3 19h18M5 15l5-6 4 3 6-8M16 4h4v4"/>',box:'<path d="m12 3 9 5-9 5-9-5zM3 8v9l9 5 9-5V8M12 13v9m-5-16 9 5"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/>',bell:'<path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5zM10 20h4"/>',plus:'<path d="M12 5v14M5 12h14"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',home:'<path d="m3 10 9-7 9 7M6 9v12h12V9"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v5m10-5v5M3 11h18"/>',grid:'<path d="m3 12 9-5 9 5-9 5zM3 16l9 5 9-5m-18-8 9-5 9 5"/>',print:'<path d="M7 8V3h10v5M7 17H3V9h18v8h-4m-10-3h10v7H7z"/>',download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',edit:'<path d="m4 16 12-12 4 4L8 20l-5 1zM14 6l4 4"/>',shield:'<path d="m12 3 8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6zM8 12l3 3 5-6"/>',factory:'<path d="M3 21V10l6 3V9l6 4V5h4l2 16zM7 17h1m4 0h1m4 0h1"/>',back:'<path d="m15 5-7 7 7 7"/>'};
 const icon=k=>`<svg aria-hidden="true" class="ico" viewBox="0 0 24 24">${shapes[k]||shapes.box}</svg>`;
 const brand=`<div class="brand"><svg aria-hidden="true" viewBox="0 0 42 44"><g fill="#d7ec97"><path d="m2 11 17-9 15 8-17 9z"/><path d="m2 17 15 8 17-9v7l-17 9-15-8z"/><path d="m2 29 15 8 17-9v7l-17 9-15-8z"/></g></svg><div><b>Bricklix</b><small>Operations</small></div></div>`;
-const labels={overview:'Executive overview',opps:'Opportunities',vendors:'Vendor offers',sales:'Customer quotations',tasks:'Action items',directory:'Directory',settings:'Workspace',deal:'Opportunity'};
-const menus=[['overview','dash','Overview'],['opps','brief','Opportunities'],['vendors','grid','Vendor offers'],['sales','quotes','Customer quotes'],['tasks','task','Action items'],['directory','contact','Directory'],['settings','settings','Workspace']];
+const labels={overview:'Executive overview',opps:'Opportunities',vendors:'Vendor offers',sales:'Customer quotations',tasks:'Action items',directory:'Directory',commercial:'Commercial desk',settings:'Workspace',deal:'Opportunity'};
+const menus=[['overview','dash','Overview'],['opps','brief','Opportunities'],['vendors','grid','Vendor offers'],['sales','quotes','Customer quotes'],['tasks','task','Action items'],['directory','contact','Directory'],['commercial','quotes','Commercial desk'],['settings','settings','Workspace']];
 const name=e=>String(e||'Member').split('@')[0].replace(/[._-]+/g,' ').replace(/\b[a-z]/g,c=>c.toUpperCase());
 const initials=e=>name(e).split(/[\s.]+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
 const num=n=>new Intl.NumberFormat('en-PK',{maximumFractionDigits:2}).format(n||0);
@@ -37,7 +37,7 @@ function samples(){
  });
 }
 async function call(method,arg){
- const endpoints={getWorkspace:['GET','/api/workspace'],saveRecord:['POST','/api/records'],backupJournal:['GET','/api/backup'],restoreJournal:['POST','/api/restore'],saveIntegration:['POST','/api/integration'],syncCalendar:['POST','/api/sync']},ep=endpoints[method];
+ const endpoints={getWorkspace:['GET','/api/workspace'],saveRecord:['POST','/api/records'],backupJournal:['GET','/api/backup'],restoreJournal:['POST','/api/restore'],saveIntegration:['POST','/api/integration'],syncCalendar:['POST','/api/sync'],getCommercial:['GET','/api/commercial'],scanCommercial:['POST','/api/commercial-refresh'],fileCommercial:['POST','/api/commercial-file'],setCommercialFolders:['POST','/api/commercial-folders'],saveDocument:['POST','/api/document-save'],sendDocument:['POST','/api/document-send']},ep=endpoints[method];
  if(!ep)throw Error('Unknown workspace action.');
  const response=await fetch(ep[1],{method:ep[0],credentials:'same-origin',headers:arg?{'Content-Type':'application/json'}:{},body:arg?JSON.stringify(arg):undefined});
  if(!response.ok){let e;try{e=await response.json()}catch{}throw Error(e?.error||'Workspace unavailable. Sign in and refresh.');}
@@ -48,13 +48,13 @@ async function refresh(initial=false){
  catch(e){failure=e.message;}
  loading=false;render();
 }
-function navigate(r,id){route=r;selected=id||'';tab='Overview';find='';filter='All stages';scope='All routes';$('#rail').classList.remove('show');render();window.scrollTo(0,0);}
+function navigate(r,id){route=r;if(r==='commercial')void loadCommercial();selected=id||'';tab='Overview';find='';filter='All stages';scope='All routes';$('#rail').classList.remove('show');render();window.scrollTo(0,0);}
 function toast(s){$('#toast').textContent=s;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').textContent='',4200);}
 function head(title,sub,buttons=''){return `<div class="titleRow"><div><h1>${E(title)}</h1><p>${E(sub)}</p></div><div class="actions">${buttons}</div></div>`;}
 function panelHead(title,sub='',right=''){return `<div class="panelhead"><div><h2>${E(title)}</h2>${sub?`<p>${E(sub)}</p>`:''}</div>${right}</div>`;}
 function render(){
  let rr=records(),tasks=allTasks(),open=tasks.filter(t=>!t.done);
- $('#rail').innerHTML=brand+`<button class="mobileClose icoBtn" data-act="menu" aria-label="Close navigation">${icon('close')}</button><div class="railgroup">Workspace</div>`+menus.map(([r,i,s],idx)=>(idx===5?'<div class="railgroup">Administration</div>':'')+`<button class="nav ${r===route||(r==='opps'&&route==='deal')?'active':''}" data-act="nav" data-to="${r}">${icon(i)}${s}${r==='tasks'&&open.length?`<span class="navnum">${open.length}</span>`:''}</button>`).join('')+`<div class="railtail"><div class="railfoot"><span class="squarelogo">${icon('factory')}</span><span><strong>Bricklix (Pvt.) Ltd.</strong><small>Commercial operations</small></span></div></div>`;
+ $('#rail').innerHTML=brand+`<button class="mobileClose icoBtn" data-act="menu" aria-label="Close navigation">${icon('close')}</button><div class="railgroup">Workspace</div>`+menus.map(([r,i,s])=>(r==='settings'?'<div class="railgroup">Administration</div>':'')+`<button class="nav ${r===route||(r==='opps'&&route==='deal')?'active':''}" data-act="nav" data-to="${r}">${icon(i)}${s}${r==='tasks'&&open.length?`<span class="navnum">${open.length}</span>`:''}</button>`).join('')+`<div class="railtail"><div class="railfoot"><span class="squarelogo">${icon('factory')}</span><span><strong>Bricklix (Pvt.) Ltd.</strong><small>Commercial operations</small></span></div></div>`;
  $('#top').innerHTML=`<div class="crumb"><button class="menuBtn" data-act="menu" aria-label="Open navigation">${icon('menu')}</button><span class="homecrumb">${icon('grid')} &nbsp; Workspace</span><span class="sep">/</span><strong>${E(route==='overview'?'Overview':labels[route])}</strong></div><div class="tools"><select aria-label="Portfolio" id="mode">${opt(['Company portfolio','Example portfolio'],practice?'Example portfolio':'Company portfolio')}</select><button class="icoBtn" title="Open action items" aria-label="Open action items" data-act="nav" data-to="tasks">${icon('bell')}</button><span class="avatar" title="${E(info.who||'Workspace')}">${E(info.who?initials(info.who):'BX')}</span></div>`;
  let content='';
  if(loading)content=blank('Loading the workspace…');
@@ -64,6 +64,7 @@ function render(){
  else if(route==='tasks')content=planner(tasks);
  else if(route==='vendors'||route==='sales')content=quotesPage(rr,route==='vendors');
  else if(route==='directory')content=directory(rr);
+ else if(route==='commercial')content=commercialDesk();
  else content=settings();
  $('#content').innerHTML=(failure?`<div class="notice error">${E(failure)} ${quiet('Retry','refresh')}</div>`:'')+content;
 }
