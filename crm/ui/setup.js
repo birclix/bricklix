@@ -4,6 +4,7 @@ function settings(){
  const date=x.lastRun?new Date(x.lastRun).toLocaleString('en-PK',{timeZone:'Asia/Karachi',dateStyle:'medium',timeStyle:'short'}):'Awaiting first sync';
  const rows=(info.people||[]).map(e=>'<div class="listline section"><span class="row"><span class="person">'+E(initials(e))+'</span>'+E(e)+'</span></div>').join('');
  return head('Workspace setup','Google Workspace identity, reminders, calendar and company records.')+
+ (new URLSearchParams(location.search).get('connection')==='failed'?'<p class="notice error">Google Workspace did not grant the requested permissions. Connect again as support@bricklix.com and review the access screen.</p>':'')+
  '<div class="wsGrid">'+
  '<section class="panel pad"><h2>Access &amp; identity</h2><p>'+pill(info.role||'Operator','p4')+'</p><p>Signed in as <strong>'+E(info.currentUser||'')+'</strong>.</p><p>Access requires a verified Google Workspace account on bricklix.com.</p>'+
  '<form action="/api/logout" method="post"><button class="btn" type="submit">Sign out</button></form></section>'+

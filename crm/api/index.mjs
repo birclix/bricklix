@@ -109,18 +109,18 @@ export default {
       const clear=cookie(flowName,'',0);
       if(!ready||!db||u.origin!==cfg.origin)return redirect('/?login=oauth',[clear]);
       const flow=verify('oauth',getCookie(req,flowName)),code=u.searchParams.get('code');
-      if(!flow||!code||!secureEqual(flow.state,u.searchParams.get('state')))return redirect('/?login=oauth',[clear]);
+      if(!flow||!code||!secureEqual(flow.state,u.searchParams.get('state')))return redirect(flow?.purpose==='connect'?'/?section=workspace&connection=failed':'/?login=oauth',[clear]);
       const client=await oauth(cfg,flow.redirectUri);
       let identity,tokens;
       try {
         ({tokens}=await client.getToken({code,codeVerifier:flow.verifier,redirect_uri:flow.redirectUri}));
         const ticket=await client.verifyIdToken({idToken:tokens.id_token,audience:cfg.id});
         identity=verifyIdentity(ticket.getPayload(),flow,cfg.id);
-      } catch {return redirect('/?login=domain',[clear]);}
+      } catch {return redirect(flow.purpose==='connect'?'/?section=workspace&connection=failed':'/?login=domain',[clear]);}
       if(flow.purpose==='connect') {
         const scopes=new Set((tokens.scope||'').split(' '));
         if(!user||user.email!==SUPPORT||identity.email!==SUPPORT||user.sub!==flow.sub||user.sub!==identity.sub||role(user,cfg)!=='Administrator'||
-             !tokens.refresh_token||!integrationScopes.every(scope=>scopes.has(scope)))return redirect('/?login=connect',[clear]);
+             !tokens.refresh_token||!integrationScopes.every(scope=>scopes.has(scope)))return redirect('/?section=workspace&connection=failed',[clear]);
         const credential={email:identity.email,token:seal(tokens.refresh_token),scopes:[...scopes]};
         await mutate(state=>{state.credential=credential;state.job={};});
         return redirect('/?section=workspace',[clear]);

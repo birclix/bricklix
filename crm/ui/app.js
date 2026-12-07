@@ -44,7 +44,7 @@ async function call(method,arg){
  return response.json();
 }
 async function refresh(initial=false){
- try{info=await call('getWorkspace');real=info.records;TEAM=info.people;info.who=info.currentUser;failure='';if(initial){let pref;try{pref=sessionStorage.getItem('brx-mode')}catch{}practice=pref==='example';if(new URLSearchParams(location.search).get('section')==='workspace')route='settings';}}
+ try{info=await call('getWorkspace');real=info.records;TEAM=info.people;info.who=info.currentUser;failure='';if(initial){let pref;try{pref=sessionStorage.getItem('brx-mode')}catch{}practice=pref==='example';const section=new URLSearchParams(location.search).get('section');if(section==='workspace')route='settings';if(section==='commercial'){route='commercial';void loadCommercial();}}}
  catch(e){failure=e.message;}
  loading=false;render();
 }

@@ -1,4 +1,4 @@
-const docCategories=['Customer inquiry','Vendor quote','RFQ sent','Customer quotation','Signed contract','Needs review'];
+const docCategories=['Customer inquiry','Vendor quote','RFQ sent','Customer quotation','Customer acceptance','Signed contract','Needs review'];
 const commercial={state:null,error:'',loading:false,view:'Review queue',filter:'',category:'All categories',busy:false,documentId:''};
 const commercialButton=(label,action,iconName,extra='')=>`<button class="btn ${action==='scan'?'primary':''}" type="button" data-commercial="${action}" ${extra}>${iconName?icon(iconName):''}${E(label)}</button>`;
 const openSource=(url,label='Open original')=>url?`<a class="quiet" target="_blank" rel="noopener noreferrer" href="${E(url)}">${E(label)}</a>`:'';

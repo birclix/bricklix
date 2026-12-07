@@ -13,6 +13,7 @@ test('suggests categories conservatively from message direction, subject and att
   assert.equal(classifyMessage({subject:'RFQ for machining centre',attachments:['Request for Quotation.pdf']}),'Customer inquiry');
   assert.equal(classifyMessage({subject:'Price for the machine',attachments:['Vendor quotation 535.pdf']}),'Vendor quote');
   assert.equal(classifyMessage({subject:'Countersigned supply contract',outgoing:true}),'Signed contract');
+  assert.equal(classifyMessage({subject:'Project confirmation',snippet:'We accept your quotation and will issue a PO'}),'Customer acceptance');
   assert.equal(classifyMessage({subject:'Check this with me'}),'Needs review');
 });
 

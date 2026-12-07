@@ -3,7 +3,7 @@ import { unseal } from './auth.mjs';
 import { mutate,readState } from './store.mjs';
 
 export const SUPPORT='support@bricklix.com';
-export const CATEGORIES=['Customer inquiry','Vendor quote','RFQ sent','Customer quotation','Signed contract','Needs review'];
+export const CATEGORIES=['Customer inquiry','Vendor quote','RFQ sent','Customer quotation','Customer acceptance','Signed contract','Needs review'];
 const sendScope='https://www.googleapis.com/auth/gmail.send';
 const readScope='https://www.googleapis.com/auth/gmail.readonly';
 const driveScope='https://www.googleapis.com/auth/drive.metadata.readonly';
@@ -47,6 +47,7 @@ export function classifyMessage({subject='',snippet='',attachments=[],outgoing=f
   if(/\b(?:signed|executed|countersigned)\s+(?:[a-z]+\s+){0,3}(?:agreement|contract)\b|\b(?:agreement|contract)\s+(?:is\s+)?signed\b/i.test(title))return 'Signed contract';
   if(outgoing&&/\b(?:RFQ|request for (?:a )?quot(?:e|ation))\b/i.test(title))return 'RFQ sent';
   if(outgoing&&/\b(?:quot(?:e|ation)|proposal|offer)\b/i.test(title))return 'Customer quotation';
+  if(!outgoing&&/\b(?:we (?:accept|approve|confirm) (?:your|the) (?:quote|quotation|proposal|offer|order)|(?:purchase|customer) order (?:confirmed|approved)|please proceed with (?:your|the) (?:quote|quotation|proposal))\b/i.test(body))return 'Customer acceptance';
   if(!outgoing&&/\b(?:our quotation|attached (?:is )?(?:our |the )?(?:quote|quotation|offer)|vendor quote)\b/i.test(body))return 'Vendor quote';
   if(!outgoing&&attachments.some(name=>/\b(?:quotation|proforma|offer)\b/i.test(name)&&!/(?:RFQ|request for)/i.test(name)))return 'Vendor quote';
   if(!outgoing&&/\b(?:RFQ|requirement|inquir(?:y|ies)|request for (?:a )?quot(?:e|ation)|please (?:quote|send.*price))\b/i.test(cleanSubject))return 'Customer inquiry';
