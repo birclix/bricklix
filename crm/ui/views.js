@@ -33,7 +33,7 @@ function showInfo(title,html){
 function oppForm(edit=false){
  const d=edit?getDeal():{};
  if(!d)return;
- form(edit?'Edit opportunity':'New opportunity',hfield('Opportunity name',inp('title',d.title,'text',true,'maxlength="150" placeholder="e.g. Vertical machining centre"'),true)+hfield('End client',inp('client',d.client,'text',true,'maxlength="150"'))+hfield('Procurement route',sel('channel',CHANNELS,d.channel))+hfield('Owner',sel('owner',TEAM,d.owner||info.who))+hfield('Stage',sel('stage',STAGES,d.stage))+hfield('Estimated value · PKR',inp('estimate',d.estimate??'','number',false,'min="0" step=".01"'))+hfield('Submission / close date',inp('deadline',d.deadline,'date'))+hfield('Tender / opportunity reference',inp('ref',d.ref))+hfield('Specification or Drive link',inp('doc',d.doc,'url'))+hfield('Requirements and notes',area('notes',d.notes),true),edit?'editOpp':'newOpp',edit?'Save changes':'Create opportunity');
+ form(edit?'Edit opportunity':'New opportunity',hfield('Opportunity name',inp('title',d.title,'text',true,'maxlength="150" placeholder="e.g. Vertical machining centre"'),true)+hfield('End client',inp('client',d.client,'text',true,'maxlength="150"'))+hfield('Procurement route',sel('channel',CHANNELS,d.channel))+hfield('Owner',sel('owner',TEAM.filter(e=>e!==ACCOUNTS_MAILBOX),d.owner||info.who))+hfield('Stage',sel('stage',STAGES,d.stage))+hfield('Estimated value · PKR',inp('estimate',d.estimate??'','number',false,'min="0" step=".01"'))+hfield('Submission / close date',inp('deadline',d.deadline,'date'))+hfield('Tender / opportunity reference',inp('ref',d.ref))+hfield('Specification or Drive link',inp('doc',d.doc,'url'))+hfield('Requirements and notes',area('notes',d.notes),true),edit?'editOpp':'newOpp',edit?'Save changes':'Create opportunity');
 }
 function selectDeal(next){
  const rr=records();
@@ -57,12 +57,16 @@ function updatePreview(){
  const x=applyChange(d,{id:d.id,version:d.version,key:requestKey,action:'quote',data:p},'Preview',new Date().toISOString()),q=latestQuote(x);
  $('#quotePreview').textContent=`Selling price PKR ${num(q.net)} · Gross profit PKR ${num(q.net-q.cost)} · Total with GST PKR ${num(q.total)}`;}catch(e){$('#quotePreview').textContent=e.message;}
 }
-function taskForm(d,t){
+function taskForm(d,t,date){
  selected=d.id;editingTask=t?.id||'';
- form(t?'Edit action item':'New action item',hfield('Opportunity',`<strong>${E(d.title)}</strong>`,true)+hfield('Deliverable',inp('title',t?.title,'text',true,'maxlength="180"'),true)+hfield('Assigned to',sel('owner',TEAM,t?.owner||d.owner))+hfield('Due date',inp('due',t?.due||today(),'date',true))+hfield('Priority',sel('priority',['Normal','High','Low'],t?.priority)),'task','Save action item');
+ form(t?'Edit action item':'New action item',hfield('Opportunity',`<strong>${E(d.title)}</strong>`,true)+hfield('Deliverable',inp('title',t?.title,'text',true,'maxlength="180"'),true)+hfield('Assigned to',sel('owner',TEAM,t?.owner||d.owner))+hfield('Workstream',sel('workstream',WORKSTREAMS,workstream(t||{})))+
+ hfield('Deadline date',inp('due',t?.due||date||today(),'date',true))+
+ hfield('Deadline time · Karachi',inp('dueTime',t?.dueTime||'17:00','time',true))+
+ hfield('Planned work block',`<select name="duration">${DURATIONS.map(n=>`<option value="${n}" ${n===(t?.duration||0)?'selected':''}>${n?n+' minutes':'Deadline only'}</option>`).join('')}</select>`)+
+ hfield('Priority',sel('priority',['Normal','High','Low'],t?.priority)),'task','Save action item');
 }
 async function change(id,version,action,data,key=uid()){
- const cmd={id,version,key,action,data},rr=records(),old=rr.find(d=>d.id===id);
+ const cmd={id,version,key,action,data,...(['task','contract'].includes(action)?{scheduleVersion:1}:{})},rr=records(),old=rr.find(d=>d.id===id);
  const d=practice?applyChange(old,cmd,'Example user',new Date().toISOString()):await call('saveRecord',cmd);
  const i=rr.findIndex(x=>x.id===id);if(i<0)rr.push(d);else rr[i]=d;return d;
 }
@@ -80,7 +84,7 @@ document.addEventListener('submit',async ev=>{
   if(action==='offer')p.lines=Array.from(f.querySelectorAll('.lineItem'),r=>({name:r.querySelector('[name=model]').value,qty:r.querySelector('[name=qty]').value,unit:r.querySelector('[name=unit]').value}));
   if(action==='task')p.taskId=editingTask;
   const saved=await change(id,d?.version||0,action,p,requestKey);
-  $('#modal').close();navigate('deal',saved.id);tab=action==='quote'?'Customer quotes':action==='offer'?'Vendor comparison':action==='task'?'Actions':'Overview';render();toast(practice?'Example portfolio updated.':'Saved to the company portfolio.');
+  $('#modal').close();if(action==='task'&&route==='tasks'){scheduleDate=p.due;render();toast('Action item saved.');return;}navigate('deal',saved.id);tab=action==='quote'?'Customer quotes':action==='offer'?'Vendor comparison':action==='task'?'Actions':'Overview';render();toast(practice?'Example portfolio updated.':'Saved to the company portfolio.');
  }catch(e){$('#formError').textContent=e.message;}finally{pending=false;submit.disabled=false;}
 });
 document.addEventListener('input',ev=>{
@@ -92,6 +96,10 @@ document.addEventListener('change',async ev=>{
  if(el.id==='mode'){practice=el.value==='Example portfolio';try{sessionStorage.setItem('brx-mode',practice?'examples':'live')}catch{}navigate('overview');}
  if(el.id==='filter'||el.id==='scope'){if(el.id==='filter')filter=el.value;else scope=el.value;render();}
  if(el.id==='taskFilter'){taskFilter=el.value;render();}
+ if(el.id==='plannerOwner'){scheduleOwner=el.value;render();}
+ if(el.id==='plannerDate'){scheduleDate=el.value||today();render();}
+ if(el.id==='plannerStream'){scheduleStream=el.value;render();}
+ if(el.name==='workstream'&&dialogMode==='task') updateTaskOwners(el.value);
  if(el.name==='currency'){const fx=$('[name=fx]');fx.readOnly=el.value==='PKR';fx.value=fx.readOnly?'1':'';}
  if(el.id==='restore'&&el.files[0]){try{const file=el.files[0];if(file.size>3.5e6)throw Error('Choose a journal smaller than 3.5 MB.');const n=await call('restoreJournal',JSON.parse(await file.text()));await refresh();toast('Restored '+n+' opportunities.');}catch(e){toast(e.message);}el.value='';}
 });
@@ -108,8 +116,12 @@ document.addEventListener('click',async ev=>{
   else if(a==='newOffer')selectDeal(offerForm);
   else if(a==='directOffer')offerForm(getDeal());
   else if(a==='newQuote')selectDeal(quoteForm);
-  else if(a==='newTask')selectDeal(d=>taskForm(d));
-  else if(a==='contract'){const d=getDeal();form('Record agreement',hfield('Agreement type',sel('side',['Customer order','Supplier contract']))+hfield('Contract / PO number',inp('number','','text',true))+hfield('Counterparty',inp('party',d.client,'text',true))+hfield('Contract value · PKR',inp('value','','number',true,'min="0" step=".01"'))+hfield('Signed on',inp('signed',today(),'date',true))+hfield('Delivery deadline',inp('delivery','','date',true))+hfield('Warranty expiry',inp('warranty','','date'))+hfield('Delivery owner',sel('owner',TEAM,d.owner))+hfield('Signed agreement / Drive link',inp('doc','','url'),true)+hfield('Payment milestones and acceptance terms',area('terms'),true),'contract','Record agreement');}
+  else if(a==='plannerView'){scheduleView=el.dataset.view;render();}
+  else if(a==='plannerMove'){moveSchedule(Number(el.dataset.step));render();}
+  else if(a==='plannerToday'){scheduleDate=today();render();}
+  else if(a==='plannerDay'){scheduleDate=el.dataset.date;scheduleView='Day';render();}
+  else if(a==='newTask')selectDeal(d=>taskForm(d,null,route==='tasks'?scheduleDate:null));
+  else if(a==='contract'){const d=getDeal();form('Record agreement',hfield('Agreement type',sel('side',['Customer order','Supplier contract']))+hfield('Contract / PO number',inp('number','','text',true))+hfield('Counterparty',inp('party',d.client,'text',true))+hfield('Contract value · PKR',inp('value','','number',true,'min="0" step=".01"'))+hfield('Signed on',inp('signed',today(),'date',true))+hfield('Delivery deadline',inp('delivery','','date',true))+hfield('Warranty expiry',inp('warranty','','date'))+hfield('Delivery time · Karachi',inp('dueTime','17:00','time',true))+hfield('Delivery owner',sel('owner',TEAM.filter(e=>e!==ACCOUNTS_MAILBOX),d.owner))+hfield('Signed agreement / Drive link',inp('doc','','url'),true)+hfield('Payment milestones and acceptance terms',area('terms'),true),'contract','Record agreement');}
   else if(a==='editTask'){selected=id;const d=getDeal();taskForm(d,d.tasks.find(t=>t.id===el.dataset.task));}
   else if(a==='addLine')$('#lines').insertAdjacentHTML('beforeend',itemLine());
   else if(a==='removeLine'&&document.querySelectorAll('.lineItem').length>1)el.closest('.lineItem').remove();
@@ -123,4 +135,5 @@ document.addEventListener('click',async ev=>{
  }catch(e){toast(e.message);}
 });
 demo=samples();render();refresh(true);
+
 

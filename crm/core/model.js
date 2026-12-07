@@ -1,4 +1,25 @@
 let TEAM = ['sourcing@bricklix.com','commercial@bricklix.com','operations@bricklix.com','finance@bricklix.com'];
+const ACCOUNTS_MAILBOX = 'accounts@bricklix.com';
+const WORKSTREAMS = ['Operations','Customer queries','Client invoicing','Vendor invoicing'];
+const DURATIONS = [0,15,30,60,90,120,240,480];
+const INVOICING = WORKSTREAMS.slice(2);
+function normalizeOwner(email) {
+  const clean=email.toLowerCase();
+  return clean==='kash@bricklix.com'?'kashif@bricklix.com':clean;
+}
+function deadlineTime(value,required=false) {
+  const time=value??'';
+  check((!time&&!required)||/^([01]\d|2[0-3]):[0-5]\d$/.test(time),'Enter a valid deadline time in Karachi.');
+  return time;
+}
+function workstream(task) { return task.workstream || 'Operations'; }
+function deadlineKey(task) { return task.due+'T'+(task.dueTime||'23:59'); }
+function taskEnd(task) { return Date.parse(deadlineKey(task)+':00+05:00'); }
+function taskOverdue(task, at=Date.now()) { return !task.done&&taskEnd(task)<at; }
+function taskWindow(task) {
+  const end=taskEnd(task), duration=task.duration||0;
+  return {start:end-duration*60000,end};
+}
 const STAGES = ['Inquiry','Sourcing','Quoted','Negotiation','Awarded','Delivery','Closed','Lost'];
 const CHANNELS = ['Tender','Commercial','Direct import'];
 const CURRENCIES = ['PKR','USD','CNY','EUR','GBP','AED'];
@@ -17,7 +38,7 @@ function amount(v, label, max = 1e13) {
 function choice(v, choices, label) { check(choices.includes(v), 'Choose a valid ' + label + '.'); return v; }
 function companyAssignee(email,label) {
   check(typeof email==='string' && /^[a-z0-9.!#$%&'+=_^{}~-]+@bricklix\.com$/i.test(email),'Choose a company '+label+'.');
-  return email.toLowerCase();
+  return normalizeOwner(email);
 }
 function dateOnly(v, required = false) {
   if (!v && !required) return '';
@@ -90,14 +111,22 @@ function applyChange(previous, cmd, who, now) {
     check(contract.delivery>=contract.signed,'Delivery must be on or after signature.');
     check(!contract.warranty||contract.warranty>=contract.delivery,'Warranty expiry must follow delivery.');
     check(!(d.contracts||[]).some(c=>c.number===contract.number&&c.party===contract.party),'This agreement is already recorded.');
+    const owner=companyAssignee(p.owner,'owner');
+    const dueTime=deadlineTime(p.dueTime,cmd.scheduleVersion===1);
+    if(cmd.scheduleVersion===1) check(owner!==ACCOUNTS_MAILBOX,'Choose an operations owner for delivery.');
     if (!d.contracts) d.contracts = [];
     d.contracts.push(contract);
-    d.tasks.push({id:cmd.key,title:'Confirm delivery · '+contract.number,owner:companyAssignee(p.owner,'owner'),due:contract.delivery,priority:'High',done:false});
+    d.tasks.push({id:cmd.key,title:'Confirm delivery · '+contract.number,owner,due:contract.delivery,dueTime,duration:0,workstream:'Operations',priority:'High',done:false});
     message='Recorded '+contract.side.toLowerCase()+' · '+contract.number;
   } else if(cmd.action==='task') {
     const existing=p.taskId ? d.tasks.find(t=>t.id===p.taskId) : null;
     check(!p.taskId || existing,'Action item no longer exists.');
-    const t={id:existing?.id || cmd.key,title:field(p.title,'deliverable',true,180),owner:companyAssignee(p.owner,'assignee'),due:dateOnly(p.due,true),
+    const due=dateOnly(p.due,true),dueTime=deadlineTime(p.dueTime,cmd.scheduleVersion===1);
+    const owner=companyAssignee(p.owner,'assignee');
+    const category=choice(p.workstream??(owner===ACCOUNTS_MAILBOX&&!cmd.scheduleVersion?'Client invoicing':'Operations'),WORKSTREAMS,'workstream');
+    check(owner!==ACCOUNTS_MAILBOX||INVOICING.includes(category),'Choose Client invoicing or Vendor invoicing for the accounts mailbox.');
+    const duration=choice(Number(p.duration??0),DURATIONS,'scheduled duration');
+    const t={id:existing?.id || cmd.key,title:field(p.title,'deliverable',true,180),owner,due,dueTime,duration,workstream:category,
       priority:choice(p.priority,['High','Normal','Low'],'priority'),done:existing?.done || false};
     if(existing) Object.assign(existing,t); else d.tasks.push(t);
     message=(existing?'Updated':'Assigned')+' action · '+t.title;
@@ -111,4 +140,5 @@ function applyChange(previous, cmd, who, now) {
 }
 
 
-export { applyChange };
+export { applyChange, ACCOUNTS_MAILBOX, deadlineKey, normalizeOwner, taskEnd, taskWindow };
+

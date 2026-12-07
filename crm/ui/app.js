@@ -16,23 +16,23 @@ const uid=()=>crypto.randomUUID();
 let real=[],demo=[],practice=false,route='overview',selected='',tab='Overview',scope='All routes',find='',filter='All stages',taskFilter='Open',loading=true,failure='',info={},pending=false,requestKey='',dialogMode='',editingTask='';
 const records=()=>practice?demo:real;
 const getDeal=()=>records().find(d=>d.id===selected);
-const allTasks=()=>records().flatMap(d=>d.tasks.map(t=>({...t,d}))).sort((a,b)=>Number(a.done)-Number(b.done)||a.due.localeCompare(b.due));
+const allTasks=()=>records().flatMap(d=>d.tasks.map(t=>({...t,d}))).sort((a,b)=>Number(a.done)-Number(b.done)||deadlineKey(a).localeCompare(deadlineKey(b)));
 const pill=(s,extra='')=>`<span class="pill ${extra||'p'+STAGES.indexOf(s)}">${E(s)}</span>`;
 const btn=(s,act,i='',p=false,more='')=>`<button class="btn ${p?'primary':''}" data-act="${act}" ${more}>${i?icon(i):''}${E(s)}</button>`;
 const quiet=(s,act,more='')=>`<button class="quiet" data-act="${act}" ${more}>${E(s)}</button>`;
 const opt=(a,v)=>a.map(s=>`<option ${s===v?'selected':''} value="${E(s)}">${E(s)}</option>`).join('');
 const stage=s=>pill(s);
-const dd=(t)=>t.done?pill('Done','p4'):t.due<today()?pill('Overdue','late'):t.due===today()?pill('Today','p2'):pill(shortDate(t.due));
+const dd=(t)=>t.done?pill('Done','p4'):taskOverdue(t)?pill('Overdue','late'):t.due===today()?pill('Today','p2'):pill(shortDate(t.due));
 const blank=(s)=>`<div class="empty">${E(s)}</div>`;
 const emptyButton=(s,a,label)=>`<div class="empty"><p>${E(s)}</p>${quiet(label,a)}</div>`;
-const trow=(t)=>`<div class="taskwide ${t.done?'done':''}"><input aria-label="${E((t.done?'Reopen ':'Complete ')+t.title)}" type="checkbox" data-act="complete" data-id="${E(t.d.id)}" data-task="${E(t.id)}" ${t.done?'checked':''}><span class="qtext"><strong>${E(t.title)}</strong><small>${E(t.d.title)} · ${E(t.owner)}</small></span>${dd(t)}${pill(t.priority)}<button class="icoBtn" aria-label="Edit action item" data-act="editTask" data-id="${E(t.d.id)}" data-task="${E(t.id)}">${icon('edit')}</button></div>`;
+const trow=(t)=>`<div class="taskwide ${t.done?'done':''}"><input aria-label="${E((t.done?'Reopen ':'Complete ')+t.title)}" type="checkbox" data-act="complete" data-id="${E(t.d.id)}" data-task="${E(t.id)}" ${t.done?'checked':''}><span class="qtext"><strong>${E(t.title)}</strong><small>${E(t.d.title)} · ${E(t.owner)} · ${E(workstream(t))} · ${E(deadlineLabel(t))}</small></span>${dd(t)}${pill(t.priority)}<button class="icoBtn" aria-label="Edit action item" data-act="editTask" data-id="${E(t.d.id)}" data-task="${E(t.id)}">${icon('edit')}</button></div>`;
 function samples(){
  const rows=[['CNC machining centre','Northline Engineering','Tender','Negotiation',12400000],['Industrial 3D printing cell','Meridian Technical Institute','Tender','Quoted',8400000],['Bridge-type CMM','Atlas Precision Works','Commercial','Sourcing',9650000],['CNC turning package','Horizon Manufacturing','Commercial','Quoted',7200000],['Robotic milling cell','Crescent Tooling','Direct import','Inquiry',6800000],['Metrology lab upgrade','Pioneer Research Centre','Tender','Sourcing',5300000],['Large-format FDM system','Indus Design Studio','Commercial','Inquiry',2450000],['Workshop tooling package','Summit Fabrication','Commercial','Awarded',1950000]];
  return rows.map(([title,client,channel,stage,estimate],i)=>{
   const d={id:'sample-'+(101+i),version:0,offers:[],quotes:[],tasks:[],audit:[],created:shift(-12+i)+'T09:00:00Z',updated:shift(-i)+'T09:00:00Z',title,client,channel,stage,estimate,owner:TEAM[(i+1)%4],deadline:shift(i+8),ref:'BRX-'+(26101+i),notes:'Supply, installation and commissioning. Confirm technical compliance, training and warranty coverage.',doc:''};
   for(let k=0;k<(i<4?2:0);k++)d.offers.push({id:'vendor-'+i+k,vendor:['Precision Supply Co.','Meridian Machinery'][k],ref:'RFQ-'+(320+i*2+k),currency:'PKR',fx:1,lines:[{name:title,qty:1,unit:Math.round(estimate*(.78+k*.03))}],freight:60000,duty:0,other:15000,lead:45+k*10,valid:shift(18),terms:'Installation and twelve-month warranty included.',basis:'FOR',scope:'Full scope',doc:'',at:d.created});
   if(['Quoted','Negotiation'].includes(stage)){const q=d.offers[0];d.quotes.push({id:'quote-'+i,revision:1,at:d.created,client,title,ref:d.ref,offer:q.id,vendor:q.vendor,lines:[{name:title,qty:1,price:estimate}],cost:offerTotal(q),net:estimate,tax:0,total:estimate,margin:18,gst:0,valid:shift(14),terms:'Delivery subject to the agreed technical configuration.'});}
-  if(i<5)d.tasks.push({id:'task-'+i,title:['Confirm controller configuration','Approve customer quotation','Request probe compliance sheet','Review freight estimate','Confirm import documentation'][i],owner:TEAM[(i+1)%4],due:shift([-1,0,1,2,4][i]),priority:i<2?'High':'Normal',done:false});
+  if(i<5)d.tasks.push({id:'task-'+i,title:['Confirm controller configuration','Approve customer quotation','Request probe compliance sheet','Review freight estimate','Confirm import documentation'][i],owner:TEAM[(i+1)%4],due:shift([-1,0,1,2,4][i]),dueTime:['10:00','11:30','14:00','09:30','16:00'][i],duration:i%2?30:0,workstream:i===4?'Customer queries':'Operations',priority:i<2?'High':'Normal',done:false});
   d.audit.push({key:'seed-'+i,at:d.created,who:d.owner,message:'Opened opportunity'});return d;
  });
 }
@@ -61,7 +61,7 @@ function render(){
  else if(route==='overview')content=overview(rr,tasks);
  else if(route==='opps')content=head('Opportunities','Track each end client, procurement route and commercial stage.',btn('New opportunity','newOpp','plus',true))+register(rr,false);
  else if(route==='deal')content=detail(getDeal());
- else if(route==='tasks')content=head('Action items','Deliverables, deadlines and ownership across the portfolio.',btn('New action item','newTask','plus',true))+`<section class="panel">${panelHead('Task register','',`<select id="taskFilter" aria-label="Task status">${opt(['Open','Overdue','Completed','All'],taskFilter)}</select>`)}${taskList(tasks)}</section>`;
+ else if(route==='tasks')content=planner(tasks);
  else if(route==='vendors'||route==='sales')content=quotesPage(rr,route==='vendors');
  else if(route==='directory')content=directory(rr);
  else content=settings();
@@ -87,7 +87,7 @@ function dealTable(rr){
  return rr.length?`<div class="tablewrap"><table><thead><tr><th>Opportunity / end client</th><th>Route</th><th>Stage</th><th class="right">Value · PKR</th><th>Owner</th></tr></thead><tbody>${rr.map(d=>`<tr><td><div class="tableName"><span class="equip">${icon(d.channel==='Tender'?'factory':d.channel==='Direct import'?'box':'brief')}</span><button class="tablelink" data-act="deal" data-id="${E(d.id)}">${E(d.title)}<small>${E(d.client)}</small></button></div></td><td>${E(d.channel)}</td><td>${stage(d.stage)}</td><td class="right">${num(dealValue(d))}</td><td><span class="person" title="${E(d.owner)}">${E(initials(d.owner))}</span></td></tr>`).join('')}</tbody></table></div>`:blank('No opportunities match this view.');
 }
 function taskList(tasks){
- const data=tasks.filter(t=>taskFilter==='All'||(taskFilter==='Completed'?t.done:!t.done&&(taskFilter!=='Overdue'||t.due<today())));
+ const data=tasks.filter(t=>taskFilter==='All'||(taskFilter==='Completed'?t.done:!t.done&&(taskFilter!=='Overdue'||taskOverdue(t))));
  return data.map(trow).join('')||blank('No action items in this view.');
 }
 function quotesPage(rr,vendor){
@@ -99,4 +99,5 @@ function directory(rr){
  const list=(m,s)=>Array.from(m).sort((a,b)=>a[0].localeCompare(b[0])).map(([key,n])=>`<div class="taskwide"><span class="equip">${icon(s==='offers'?'factory':'brief')}</span><span>${E(key)}<small class="faint">${n} ${s}</small></span></div>`).join('')||blank('Entries appear when records are added.');
  return head('Directory','End clients and vendors linked to your commercial records.')+`<div class="wsGrid"><section class="panel">${panelHead('End clients')}${list(clients,'opportunities')}</section><section class="panel">${panelHead('Vendors')}${list(vendors,'offers')}</section></div>`;
 }
+
 

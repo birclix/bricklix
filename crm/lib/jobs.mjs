@@ -1,13 +1,14 @@
 import { createHash,randomUUID } from 'node:crypto';
 import { isCompanyEmail,unseal } from './auth.mjs';
+import { ACCOUNTS_MAILBOX, deadlineKey, taskWindow } from '../core/model.js';
 import * as blobStore from './store.mjs';
 const fromDay = n=>new Date(n+5*3600000).toISOString().slice(0,10);
 const quietError=(e)=>e?.status===401||e?.status===403?'Google access expired or was denied. Reconnect Google Workspace.':'Google synchronization needs attention.';
 export function dueWork(events, portfolio, now=Date.now()) {
   const today=fromDay(now), horizon=fromDay(now+3*86400000);
   const tasks=portfolio(events).flatMap(d=>d.tasks.map(t=>({...t,deal:d.title,dealId:d.id})));
-  const pending=tasks.filter(t=>!t.done && t.due<=horizon && isCompanyEmail(t.owner));
-  return {today,tasks,recipients:[...new Set(pending.map(t=>t.owner))].map(email=>[email,pending.filter(t=>t.owner===email).sort((a,b)=>a.due.localeCompare(b.due))])};
+  const pending=tasks.filter(t=>!t.done && t.due<=horizon && isCompanyEmail(t.owner) && t.owner!==ACCOUNTS_MAILBOX);
+  return {today,tasks,recipients:[...new Set(pending.map(t=>t.owner))].map(email=>[email,pending.filter(t=>t.owner===email).sort((a,b)=>deadlineKey(a).localeCompare(deadlineKey(b)))])};
 }
 const hash=s=>createHash('sha256').update(s).digest('hex');
 async function google(client,url,method='GET',body) {
@@ -17,10 +18,15 @@ async function syncCalendar(client,id,task) {
   const eid=hash(task.dealId+'/'+task.id);
   const base='https://www.googleapis.com/calendar/v3/calendars/'+encodeURIComponent(id)+'/events';
   const end=new Date(Date.parse(task.due+'T00:00:00Z')+86400000).toISOString().slice(0,10);
+  const range=taskWindow(task);
+  const eventTime=ms=>({dateTime:new Date(ms).toISOString(),timeZone:'Asia/Karachi'});
+  const timing=task.dueTime
+    ? {start:eventTime(task.duration?range.start:range.end),end:eventTime(task.duration?range.end:range.end+60000)}
+    : {start:{date:task.due},end:{date:end}};
   const payload={
     id:eid,summary:(task.done?'✓ ':'')+task.title,
-    description:task.deal+'\nAssigned to '+task.owner+'\nPriority '+task.priority,
-    start:{date:task.due},end:{date:end},transparency:'transparent',
+    description:task.deal+'\nAssigned to '+task.owner+'\nDeadline '+deadlineKey(task).replace('T',' ')+' PKT\nPriority '+task.priority,
+    ...timing,transparency:'transparent',
     extendedProperties:{private:{source:'bricklix-crm-standalone',task:task.id}},reminders:{useDefault:false}
   };
   try {await google(client,base+'/'+eid+'?sendUpdates=none','PUT',payload);}
@@ -33,10 +39,10 @@ async function syncCalendar(client,id,task) {
 async function sendDigest(client,email,tasks,origin) {
   const message=['To: '+email,'Subject: Bricklix CRM - assigned deliverables',
     'MIME-Version: 1.0','Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',
-    Buffer.from(tasks.map(t=>t.due+' | '+t.title+' | '+t.deal).join('\n')+'\n\nOpen Bricklix CRM: '+origin).toString('base64').match(/.{1,76}/g).join('\r\n')].join('\r\n');
+    Buffer.from(tasks.map(t=>deadlineKey(t).replace('T',' ')+' PKT | '+t.title+' | '+t.deal).join('\n')+'\n\nOpen Bricklix CRM: '+origin).toString('base64').match(/.{1,76}/g).join('\r\n')].join('\r\n');
   await google(client,'https://gmail.googleapis.com/gmail/v1/users/me/messages/send','POST',{raw:Buffer.from(message).toString('base64url')});
 }
-export async function runJobs({client,portfolio,origin,store=blobStore,manual=false}) {
+export async function runJobs({client,portfolio,origin,store=blobStore,manual=false,actionId=null}) {
   const id=randomUUID(),start=Date.now();
   const seed=await store.mutate(state=>{
     if(!state.credential||!state.calendar) return {unchanged:true,value:{skipped:'Connect Gmail and an owned calendar first.'}};
@@ -51,7 +57,7 @@ export async function runJobs({client,portfolio,origin,store=blobStore,manual=fa
   try {
     client.setCredentials({refresh_token:unseal(seed.credential.token)});
     const updates=(await store.readState()).state.job.calendarVersions||{};
-    const shifted=seed.work.tasks.map(t=>[t,hash(JSON.stringify([seed.calendar,t.title,t.deal,t.owner,t.due,t.priority,t.done]))])
+    const shifted=seed.work.tasks.filter(t=>!actionId||t.id===actionId).map(t=>[t,hash(JSON.stringify([seed.calendar,t.title,t.deal,t.owner,t.due,t.dueTime,t.duration,t.priority,t.done]))])
       .filter(([t,version])=>updates[t.id]!==version);
     for(const [task,version] of shifted.slice(0,40)){
       await syncCalendar(client,seed.calendar,task);
@@ -79,4 +85,5 @@ export async function runJobs({client,portfolio,origin,store=blobStore,manual=fa
   }
   return {scheduled,delivered,failure};
 }
+
 

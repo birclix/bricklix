@@ -46,3 +46,21 @@ test('Keeps the legacy journal readable and excludes completed or off-domain ema
  assert.deepEqual(result.recipients.map(([email,tasks])=>[email,tasks.length]),[[who,1]]);
 });
 
+
+
+test('Requires a clock deadline on new actions and keeps finance mailboxes out of reminders',()=>{
+ const date='2026-12-07T10:00:00Z', who='support@bricklix.com';
+ const opportunity={id:'test-deal-8',version:0,key:'init-deal-8',action:'opportunity',data:{title:'Deadline test',client:'Fixture',owner:'kash@bricklix.com',estimate:0,channel:'Tender',stage:'Inquiry'}};
+ const base={cmd:opportunity,who,at:date};
+ assert.equal(portfolio([base])[0].owner,'kashif@bricklix.com');
+ const task={action:'task',id:opportunity.id,key:'deadlines-8',version:1,scheduleVersion:1,data:{title:'Invoice',owner:'accounts@bricklix.com',due:'2026-12-07',priority:'Normal'}};
+ const apply=p=>portfolio([base,{cmd:{...task,data:{...task.data,...p}},who,at:date}]);
+ assert.throws(()=>apply({workstream:'Client invoicing'}),/deadline time/);
+ assert.throws(()=>apply({dueTime:'25:00',workstream:'Client invoicing'}),/deadline time/);
+ assert.throws(()=>apply({dueTime:'15:30'}),/invoicing/);
+ const records=apply({dueTime:'15:30',workstream:'Vendor invoicing',duration:30});
+ assert.equal(records[0].tasks[0].dueTime,'15:30');
+ assert.equal(dueWork([],()=>records,Date.parse(date)).recipients.length,0);
+ const legacy={...task,scheduleVersion:undefined,data:{...task.data,owner:who}};
+ assert.equal(portfolio([base,{cmd:legacy,who,at:date}])[0].tasks[0].due,'2026-12-07');
+});

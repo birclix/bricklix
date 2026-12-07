@@ -8,14 +8,14 @@ function settings(){
  '<section class="panel pad"><h2>Access &amp; identity</h2><p>'+pill(info.role||'Operator','p4')+'</p><p>Signed in as <strong>'+E(info.currentUser||'')+'</strong>.</p><p>Access requires a verified Google Workspace account on bricklix.com.</p>'+
  '<form action="/api/logout" method="post"><button class="btn" type="submit">Sign out</button></form></section>'+
  '<section class="panel pad"><h2>Google Workspace</h2><p>'+pill(x.connected&&cal?'Connected':'Setup required',x.connected&&cal?'p4':'p2')+'</p>'+
- '<p>Send overdue and upcoming deliverables to each assignee daily after 9 a.m. Karachi time. Sync assigned due dates to your shared calendar.</p>'+
+ '<p>Send daily task digests after 9 a.m. Karachi time and sync exact deadlines to the company calendar. The accounts mailbox is reserved for invoicing and is excluded from task digests.</p>'+
  (x.sender?'<p>Sender '+E(x.sender)+'</p>':'')+
  (cal?'<a class="btn" target="_blank" rel="noopener noreferrer" href="'+E(cal)+'">Open calendar</a>':'')+
  (admin?'<form action="/api/connect" method="post" class="section"><button class="btn" type="submit">'+(x.connected?'Reconnect Google':'Connect Google')+'</button></form>'+
  '<form id="calendarSetup" class="section"><label class="field">Shared calendar ID<input required name="calendar" placeholder="Calendar ID from Google Calendar settings" value="'+E(x.calendar||'')+'"></label><button class="btn section" type="submit">Save calendar</button></form>'+
  (x.connected&&cal?btn('Sync calendar now','syncCalendar','calendar'):''):'')+
  '<p>Last run · '+E(date)+'</p>'+(x.failure?'<p class="notice error">'+E(x.failure)+'</p>':'')+'</section>'+
- '<section class="panel pad"><h2>Team directory</h2><p>Configured team and Bricklix users who have signed in.</p>'+rows+'</section>'+
+ '<section class="panel pad"><h2>Team directory</h2><p>Support receives queries. Accounts handles client and vendor invoicing. Personal Bricklix accounts own their assigned work.</p>'+rows+'</section>'+
  '<section class="panel pad"><h2>Company journal</h2><p>Export your history or restore a Bricklix journal from the earlier Google workspace.</p>'+
  (admin?'<div class="actions">'+btn('Export journal','backup','download')+
  '<label class="btn">Restore into empty workspace<input id="restore" type="file" accept=".json" hidden></label></div>':'<p>Journal export and restore are available to administrators.</p>')+
@@ -32,4 +32,5 @@ document.addEventListener('click',async e=>{
  b.disabled=true;try{const r=await call('syncCalendar',{});await refresh();toast(r.failure||r.skipped||r.scheduled+' calendar events updated.');}
  catch(ex){toast(ex.message);}finally{b.disabled=false;}
 });
+
 

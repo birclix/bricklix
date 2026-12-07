@@ -1,5 +1,5 @@
 import { dashboard,scriptHash } from '../lib/dashboard.mjs';
-import { applyChange } from '../core/model.js';
+import { applyChange, ACCOUNTS_MAILBOX, normalizeOwner } from '../core/model.js';
 import { isCompanyEmail,verifyIdentity,authorizeUrl,createFlow,flowName,sessionName,cookie,getCookie,issue,verify,seal,integrationScopes,secureEqual } from '../lib/auth.mjs';
 import { mutate,readState } from '../lib/store.mjs';
 import { runJobs } from '../lib/jobs.mjs';
@@ -130,12 +130,13 @@ export default {
     const admin=role(user,cfg)==='Administrator';
     if(['backup','restore','integration','connect','sync'].includes(r)&&!admin)return error('Administrator access required.',403);
     if(r==='connect'&&post){
+      if(user.email===ACCOUNTS_MAILBOX)return error('Use the operations mailbox for reminder delivery.',403);
       const flow=createFlow('connect',user.sub,cfg.origin+'/api/auth-callback');
       return redirect(authorizeUrl(flow,cfg.id),[cookie(flowName,issue('oauth',flow,600),600)]);
     }
     if(r==='workspace'&&get) {
       const {state}=await readState();
-      const people=[...new Set([...cfg.seed,...cfg.admin,...Object.values(state.accounts).map(a=>a.email),user.email])].sort();
+      const people=[...new Set([...cfg.seed,...cfg.admin,...Object.values(state.accounts).map(a=>a.email),user.email].map(normalizeOwner))].sort();
       return json({records:portfolio(state.events),currentUser:user.email,role:role(user,cfg),people,
         mode:'standalone',integration:{connected:Boolean(state.credential),sender:state.credential?.email||'',calendar:state.calendar,
           lastRun:state.job?.checkedAt||'',failure:state.job?.failure||''}});
@@ -151,6 +152,8 @@ export default {
     if(r==='sync'&&post)return json(await runJobs({client:await oauth(cfg),portfolio,origin:cfg.origin,manual:true}));
     if(r==='records'&&post) {
       const cmd=await body(req);
+      if (cmd && ['task','contract'].includes(cmd.action)) cmd.scheduleVersion=1;
+      if (cmd?.action==='opportunity' && cmd.data?.owner===ACCOUNTS_MAILBOX) return error('Use the accounts mailbox for invoicing actions.',400);
       if(typeof cmd?.id!=='string')return error('Enter an opportunity identifier.',400);
       const updated=await mutate(s=>{
         const last=portfolio(s.events.filter(e=>e.cmd.id===cmd?.id))[0];
@@ -158,6 +161,11 @@ export default {
         if(last===next)return {unchanged:true,value:next};
         s.events.push({cmd,who:user.email,at});return {value:next};
       });
+      if (['task','contract','complete'].includes(cmd.action)) {
+        const actionId=cmd.data?.taskId||cmd.key;
+        try { await runJobs({client:await oauth(cfg),portfolio,origin:cfg.origin,manual:true,actionId}); }
+        catch (e) { console.error('Scheduled action sync deferred',e?.name||'Error'); }
+      }
       return json(updated);
     }
     return error('Page not found.',404);
@@ -169,4 +177,5 @@ export default {
   }
  }
 };
+
 
