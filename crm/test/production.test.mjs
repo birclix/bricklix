@@ -20,6 +20,7 @@ test('Session tampering, CSRF boundaries and role checks',async()=>{
  process.env.CRM_SECRET=randomBytes(32).toString('base64url');
  process.env.GOOGLE_CLIENT_ID='client';process.env.GOOGLE_CLIENT_SECRET='fixture';
  process.env.CRM_ORIGIN='https://crm.bricklix.com';
+ process.env.CRM_TEAM=identity.email;
  const token=issue('session',{sub:identity.sub,email:identity.email},60);
  assert.equal(verify('session',token).email,identity.email);
  assert.equal(verify('oauth',token),null);
@@ -33,6 +34,8 @@ test('Session tampering, CSRF boundaries and role checks',async()=>{
  assert.equal((await handler.fetch(req('/api/backup',{headers:authenticated}))).status,403);
  assert.equal((await handler.fetch(req('/api/records',{method:'POST',headers:authenticated}))).status,403);
  assert.match(await (await handler.fetch(req('/',{headers:authenticated}))).text(),/id="shell"/);
+ const unlisted=issue('session',{sub:'other',email:'other@bricklix.com'},60);
+ assert.equal((await handler.fetch(req('/api/workspace',{headers:{cookie:sessionName+'='+unlisted}}))).status,401);
 });
 test('Keeps the legacy journal readable and excludes completed or off-domain email tasks',()=>{
  const time='2026-12-07T04:00:00Z',who='support@bricklix.com',c={id:'fixture-1',version:0,key:'fixture-event-1',action:'opportunity',data:{title:'Fixture job',client:'Fixture lab',owner:who,estimate:42,channel:'Tender',stage:'Inquiry'}};

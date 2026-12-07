@@ -82,6 +82,11 @@ document.addEventListener('submit',async ev=>{
  const f=ev.target,p=Object.fromEntries(new FormData(f));if(dialogMode==='choose'){selected=p.id;selectDeal.after(getDeal());return;}
  pending=true;const submit=f.querySelector('[type=submit]');submit.disabled=true;
  try{
+  if(dialogMode==='contact'){
+   const saved=await call('saveContact',{...p,id:p.id||requestKey});
+   info.contacts=[...(info.contacts||[]).filter(c=>c.id!==saved.id),saved];
+   $('#modal').close();render();toast('Contact saved to the directory.');return;
+  }
   const newRecord=dialogMode==='newOpp',d=newRecord?null:getDeal(),id=newRecord?requestKey:d.id,action=['newOpp','editOpp'].includes(dialogMode)?'opportunity':dialogMode;
   if(action==='offer')p.lines=Array.from(f.querySelectorAll('.lineItem'),r=>({name:r.querySelector('[name=model]').value,qty:r.querySelector('[name=qty]').value,unit:r.querySelector('[name=unit]').value}));
   if(action==='task')p.taskId=editingTask;
@@ -91,10 +96,12 @@ document.addEventListener('submit',async ev=>{
 });
 document.addEventListener('input',ev=>{
  if(ev.target.id==='find'){find=ev.target.value;$('#tableTarget').innerHTML=dealTable(filterDeals([...records()].sort((a,b)=>b.updated.localeCompare(a.updated))));}
+ if(ev.target.id==='contactSearch')$('#contactRows').innerHTML=contactRows(records(),ev.target.value);
  if(ev.target.closest('#entry')&&dialogMode==='quote')updatePreview();
 });
 document.addEventListener('change',async ev=>{
  const el=ev.target;
+ if(el.id==='directoryKind'){directoryKind=el.value;$('#contactRows').innerHTML=contactRows(records(),$('#contactSearch').value);}
  if(el.id==='mode'){practice=el.value==='Example portfolio';try{sessionStorage.setItem('brx-mode',practice?'examples':'live')}catch{}navigate('overview');}
  if(el.id==='filter'||el.id==='scope'){if(el.id==='filter')filter=el.value;else scope=el.value;render();}
  if(el.id==='taskFilter'){taskFilter=el.value;render();}
@@ -108,8 +115,9 @@ document.addEventListener('change',async ev=>{
 document.addEventListener('click',async ev=>{
  const el=ev.target.closest('[data-act]');if(!el||pending)return;const a=el.dataset.act,id=el.dataset.id;
  try{
-  if(a==='nav')navigate(el.dataset.to);
-  else if(a==='menu')$('#rail').classList.toggle('show');
+  if(a==='nav'){ev.preventDefault();navigate(el.dataset.to);}
+  else if(a==='menu'){const open=$('#rail').classList.toggle('show');$('#shell').classList.toggle('menu-open',open);$('.menuBtn').setAttribute('aria-expanded',open);}
+  else if(a==='newContact'||a==='editContact')contactForm(a==='editContact'?info.contacts.find(c=>c.id===id):null,el.dataset.kind,el.dataset.company);
   else if(a==='deal')navigate('deal',id);
   else if(a==='stageFilter'){navigate('opps');filter=el.dataset.stage;render();}
   else if(a==='tab'){tab=el.dataset.tab;if(tab==='Documents')void loadCommercial();render();}

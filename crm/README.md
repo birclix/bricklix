@@ -21,3 +21,22 @@ CRM data lives in a private, versioned JSON workspace with conditional writes an
 
 Run npm install, npm run build, and npm test. For a locally authenticated browser use an HTTPS development origin and a separate Google OAuth client, private store, and calendar. Do not point a development environment at production data.
 
+
+## Bricklix MCP
+
+The remote Streamable HTTP endpoint is `https://bricklix-crm.vercel.app/mcp`.
+Connect it as a private custom MCP server in an eligible ChatGPT workspace using
+OAuth with dynamic client registration. The OAuth discovery endpoints are
+`/.well-known/oauth-protected-resource/mcp` and `/.well-known/oauth-authorization-server`.
+No shared API token is required.
+
+Each staff member signs in using their approved Bricklix Google Workspace account.
+`CRM_TEAM` and `CRM_ADMINS` govern access to both the CRM and MCP. The default
+team is Anas, Kashif and Support. Connectors request `crm:read crm:write`, and
+uses that make changes are attributed to the signed-in Bricklix user. An OAuth
+grant can be disabled from Workspace → ChatGPT connection.
+
+The tools cover opportunities, action items, customer/vendor directory and
+codes, incoming vendor offers, and customer quotation revisions. Quotes use the
+CRM's landed cost, gross margin and GST calculation. Sending customer documents
+is a separate action in Commercial desk.

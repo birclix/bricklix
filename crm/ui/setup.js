@@ -6,7 +6,7 @@ function settings(){
  return head('Workspace setup','Google Workspace identity, reminders, calendar and company records.')+
  (new URLSearchParams(location.search).get('connection')==='failed'?'<p class="notice error">Google Workspace did not grant the requested permissions. Connect again as support@bricklix.com and review the access screen.</p>':'')+
  '<div class="wsGrid">'+
- '<section class="panel pad"><h2>Access &amp; identity</h2><p>'+pill(info.role||'Operator','p4')+'</p><p>Signed in as <strong>'+E(info.currentUser||'')+'</strong>.</p><p>Access requires a verified Google Workspace account on bricklix.com.</p>'+
+ '<section class="panel pad"><h2>Access &amp; identity</h2><p>'+pill(info.role||'Operator','p4')+'</p><p>Signed in as <strong>'+E(info.currentUser||'')+'</strong>.</p><p>Access requires a verified Google Workspace account on the approved Bricklix team.</p>'+
  '<form action="/api/logout" method="post"><button class="btn" type="submit">Sign out</button></form></section>'+
  '<section class="panel pad"><h2>Google Workspace</h2><p>'+pill(x.connected&&cal?'Connected':'Setup required',x.connected&&cal?'p4':'p2')+'</p>'+
  '<p>Send daily task digests after 9 a.m. Karachi time and sync exact deadlines to the company calendar. The support mailbox handles reminders, Gmail review and Drive folder indexing. The accounts mailbox is excluded from task digests.</p>'+
@@ -17,6 +17,9 @@ function settings(){
  (x.connected&&cal?btn('Sync calendar now','syncCalendar','calendar'):''):'')+
  '<p>Last run · '+E(date)+'</p>'+(x.failure?'<p class="notice error">'+E(x.failure)+'</p>':'')+'</section>'+
  '<section class="panel pad"><h2>Team directory</h2><p>Support receives queries. Accounts handles client and vendor invoicing. Personal Bricklix accounts own their assigned work.</p>'+rows+'</section>'+
+ '<section class="panel pad"><h2>ChatGPT connection</h2><p>'+pill(info.assistant?'Connected':'Available',info.assistant?'p4':'p2')+'</p>'+
+ '<p>Connect Bricklix as a custom ChatGPT app using OAuth. Approve access with your own Bricklix email.</p><p><code>'+E(location.origin+'/mcp')+'</code></p>'+
+ (info.assistant?'<form action="/api/mcp-revoke" method="post"><button class="btn" type="submit">Disconnect ChatGPT</button></form>':'')+'</section>'+
  '<section class="panel pad"><h2>Company journal</h2><p>Export your history or restore a Bricklix journal from the earlier Google workspace.</p>'+
  (admin?'<div class="actions">'+btn('Export journal','backup','download')+
  '<label class="btn">Restore into empty workspace<input id="restore" type="file" accept=".json" hidden></label></div>':'<p>Journal export and restore are available to administrators.</p>')+

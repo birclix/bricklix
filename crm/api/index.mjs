@@ -1,5 +1,8 @@
 import { dashboard,scriptHash } from '../lib/dashboard.mjs';
-import { applyChange, ACCOUNTS_MAILBOX, normalizeOwner } from '../core/model.js';
+import { ACCOUNTS_MAILBOX, normalizeOwner } from '../core/model.js';
+import { contactsOf,portfolio,writeContact,writeRecord } from '../lib/records.mjs';
+import { mcpRoute } from '../lib/mcp.mjs';
+export { portfolio };
 import { isCompanyEmail,verifyIdentity,authorizeUrl,createFlow,flowName,sessionName,cookie,getCookie,issue,verify,seal,integrationScopes,secureEqual } from '../lib/auth.mjs';
 import { mutate,readState } from '../lib/store.mjs';
 import { runJobs } from '../lib/jobs.mjs';
@@ -8,10 +11,13 @@ const ttl=4*3600;
 const headers={'cache-control':'private, no-store','referrer-policy':'no-referrer','x-content-type-options':'nosniff','x-frame-options':'DENY'};
 const error=(message,status)=>Response.json({error:message},{status,headers});
 const json=(payload,status=200)=>Response.json(payload,{status,headers});
-const env=()=>({id:process.env.GOOGLE_CLIENT_ID,secret:process.env.GOOGLE_CLIENT_SECRET,
-  origin:process.env.CRM_ORIGIN||('https://'+(process.env.VERCEL_PROJECT_PRODUCTION_URL||'crm.invalid')),
-  admin:new Set((process.env.CRM_ADMINS||'').split(',').map(s=>s.trim().toLowerCase()).filter(isCompanyEmail)),
-  seed:(process.env.CRM_TEAM||'').split(',').map(s=>s.trim().toLowerCase()).filter(isCompanyEmail)});
+const emails=value=>value.split(',').map(s=>s.trim().toLowerCase()).filter(isCompanyEmail).map(normalizeOwner).filter(s=>s!==ACCOUNTS_MAILBOX);
+const env=()=>{
+  const admin=new Set(emails(process.env.CRM_ADMINS||'support@bricklix.com'));
+  const people=new Set([...emails(process.env.CRM_TEAM||'anas@bricklix.com,kashif@bricklix.com,support@bricklix.com'),...admin]);
+  return {id:process.env.GOOGLE_CLIENT_ID,secret:process.env.GOOGLE_CLIENT_SECRET,
+    origin:process.env.CRM_ORIGIN||('https://'+(process.env.VERCEL_PROJECT_PRODUCTION_URL||'crm.invalid')),admin,people};
+};
 function redirect(location,cookies=[]) {
   const h=new Headers(headers);h.set('location',location);for(const value of cookies)h.append('set-cookie',value);
   return new Response(null,{status:303,headers:h});
@@ -26,28 +32,20 @@ const staticError=new Set(['domain','expired','oauth','connect']);
 const htmlSafe=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 function signIn(reason,ready) {
   const notice=staticError.has(reason)?{
-    domain:'This workspace requires a verified @bricklix.com Google Workspace account.',
+    domain:'Use an approved @bricklix.com Google Workspace account to access this workspace.',
     expired:'Your sign-in session expired. Please sign in again.',
     oauth:'Google sign-in could not be completed. Please try again.',
     connect:'Google Workspace could not be connected. Check the selected account and permissions.'
   }[reason]:'';
-  const content='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in | Bricklix</title><style>body{margin:0;background:#102827;color:#eaf6f2;font:16px Segoe UI,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box}main{max-width:476px;padding:clamp(24px,6vw,48px);border:1px solid #355653;background:#183733;border-radius:22px;box-shadow:0 32px 100px #081c1990}small{font-weight:bold;color:#8ee0bf;letter-spacing:.12em;text-transform:uppercase}h1{font-size:clamp(32px,7vw,48px);line-height:1.04;margin:20px 0}p{color:#c3d9d2;line-height:1.55}a{display:block;color:#14352b;background:#a8f0cd;text-align:center;padding:14px 18px;text-decoration:none;border-radius:9px;font-weight:700;margin-top:26px}.notice{border-left:3px solid #e8ba70;padding:10px 12px;background:#213f39}</style><main><small>Bricklix (Pvt.) Ltd.</small><h1>Commercial Operations</h1><p>Executive pipeline, supplier quotes, contracts and team deliverables.</p><p>Sign in with your <strong>@bricklix.com</strong> Google Workspace account.</p>'+
+  const content='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in | Bricklix CRM</title><style>*{box-sizing:border-box}body{margin:0;padding:24px;background:#f6f5f1;color:#252623;min-height:100vh;display:grid;place-items:center;font:16px "Segoe UI",system-ui,sans-serif}.layout{width:min(900px,100%);display:grid;grid-template-columns:1fr 1.05fr;border:1px solid #e5e2db;border-radius:19px;overflow:hidden;box-shadow:0 24px 70px #28272116}.cover{background:#242521;color:#fffefa;padding:clamp(24px,5vw,54px);display:grid;align-content:center;min-height:355px;position:relative;isolation:isolate}.cover:after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,transparent 0 30px,#ffffff12 30px 31px),repeating-linear-gradient(90deg,transparent 0 30px,#ffffff12 30px 31px);mask-image:linear-gradient(135deg,transparent 35%,#000)}.cover h1{font-size:clamp(32px,4.5vw,53px);line-height:1.02;letter-spacing:-.045em;margin:0 0 16px}.cover p{color:#e1ddd3;margin:0;max-width:26ch}.copy{background:#fffefa;padding:clamp(24px,5vw,49px);align-content:center}.copy img{display:block;width:150px;height:auto}.copy h2{font-size:1.62rem;line-height:1.18;margin:24px 0 8px}p{line-height:1.55;color:#535550}.login{display:inline-flex;padding:12px 15px;margin-top:10px;align-items:center;gap:10px;border:1px solid #b92c16;border-radius:8px;background:#b92c16;color:white;font-weight:660;text-decoration:none}.login:hover{background:#9b2513}.login:focus-visible{outline:3px solid #c23925;outline-offset:3px}.notice{border-left:3px solid #b92c16;background:#fbe9e1;padding:8px 11px}.google{width:22px;height:22px;display:grid;place-items:center;background:white;color:#3c4043;border-radius:4px;font-weight:750}@media(max-width:660px){.layout{grid-template-columns:1fr}.cover{min-height:auto}.copy h2{margin-top:19px}}</style></head><body><div class="layout"><section class="cover"><h1>Commercial<br>operations</h1><p>Manage your pipeline, supplier quotes, contracts and deadlines.</p></section><main class="copy"><img src="/bricklix.svg" alt="Bricklix (Pvt.) Ltd." width="150" height="37"><h2>Sign in to Bricklix CRM</h2><p>Use your approved <strong>@bricklix.com</strong> Google Workspace account.</p>'+
     (notice?'<p class="notice">'+htmlSafe(notice)+'</p>':'')+
-    (ready?'<a href="/api/auth-start">Continue with Google</a>':'<p class="notice">Google Workspace sign-in is awaiting configuration by the project owner.</p>')+'</main></html>';
-  return new Response(content,{headers:{...headers,'content-type':'text/html; charset=utf-8','content-security-policy':"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'"}});
-}
-export function portfolio(events) {
-  const deals=new Map();
-  for(const x of events) {
-    const resulting=applyChange(deals.get(x.cmd.id),x.cmd,x.who,x.at);
-    deals.set(resulting.id,resulting);
-  }
-  return [...deals.values()];
+    (ready?'<a class="login" href="/api/auth-start"><span class="google" aria-hidden="true">G</span>Continue with Google</a>':'<p class="notice">Google Workspace sign-in is awaiting configuration by the project owner.</p>')+'</main></div></body></html>';
+  return new Response(content,{headers:{...headers,'content-type':'text/html; charset=utf-8','content-security-policy':"default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'"}});
 }
 const role=(identity,c)=>c.admin.has(identity?.email)?'Administrator':'Operator';
-function ident(req) {
+function ident(req,cfg) {
   const v=verify('session',getCookie(req,sessionName));
-  return v&&isCompanyEmail(v.email)&&typeof v.sub==='string'?v:null;
+  return v&&cfg.people.has(v.email)&&typeof v.sub==='string'?v:null;
 }
 async function body(req,max=65536) {
   if(!/^application\/json(?:;|$)/i.test(req.headers.get('content-type')||''))throw Error('Expected JSON.');
@@ -73,7 +71,16 @@ function importEvents(state,data) {
   const records=portfolio(data.events);state.events=data.events;
   return {value:records.length};
 }
-function routeOf(u) {return u.pathname==='/api/index'?u.searchParams.get('brx_route'):u.pathname==='/'?'home':u.pathname.slice(5);}
+function routeOf(u) {
+  if(u.pathname==='/mcp')return 'mcp';
+  if(u.pathname==='/.well-known/oauth-authorization-server')return 'mcp-metadata';
+  if(['/.well-known/oauth-protected-resource','/.well-known/oauth-protected-resource/mcp'].includes(u.pathname))return 'mcp-resource';
+  return u.pathname==='/api/index'?u.searchParams.get('brx_route'):u.pathname==='/'?'home':u.pathname.slice(5);
+}
+async function syncAction(cfg,actionId) {
+  try { await runJobs({client:await oauth(cfg),portfolio,origin:cfg.origin,manual:true,actionId}); }
+  catch(e) { console.error('Scheduled action sync deferred',e?.name||'Error'); }
+}
 export default {
  async fetch(req) {
   const cfg=env(),u=new URL(req.url),r=routeOf(u),ready=configReady(cfg),db=blobReady();
@@ -93,16 +100,18 @@ export default {
       return json({reminders:reminders.status==='fulfilled'?reminders.value:{failed:true},
         intake:intake.status==='fulfilled'?intake.value:{failed:true}});
     }
-    const user=ready?ident(req):null;
+    const user=ready?ident(req,cfg):null;
+    if(r==='mcp'||r?.startsWith('mcp-'))return await mcpRoute(req,r,cfg,user,id=>syncAction(cfg,id),ready&&db);
     if(r==='home'&&get) {
       if(!user)return signIn(u.searchParams.get('login'),ready&&db);
       return new Response(dashboard,{headers:{...headers,'content-type':'text/html; charset=utf-8',
-        'content-security-policy':"default-src 'none'; script-src 'sha256-"+scriptHash+"'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"}});
+        'content-security-policy':"default-src 'none'; script-src 'sha256-"+scriptHash+"'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"}});
     }
     if(r==='auth-start'&&get) {
       if(!ready||!db)return redirect('/');
-      if(u.origin!==cfg.origin)return redirect(cfg.origin+'/api/auth-start');
-      const flow=createFlow('login','',cfg.origin+'/api/auth-callback');
+      const next=u.searchParams.get('continue')==='mcp';
+      if(u.origin!==cfg.origin)return redirect(cfg.origin+'/api/auth-start'+(next?'?continue=mcp':''));
+      const flow={...createFlow('login','',cfg.origin+'/api/auth-callback'),next};
       return redirect(authorizeUrl(flow,cfg.id),[cookie(flowName,issue('oauth',flow,600),600)]);
     }
     if(r==='auth-callback'&&get) {
@@ -117,6 +126,7 @@ export default {
         const ticket=await client.verifyIdToken({idToken:tokens.id_token,audience:cfg.id});
         identity=verifyIdentity(ticket.getPayload(),flow,cfg.id);
       } catch {return redirect(flow.purpose==='connect'?'/?section=workspace&connection=failed':'/?login=domain',[clear]);}
+      if(!cfg.people.has(identity.email))return redirect('/?login=domain',[clear]);
       if(flow.purpose==='connect') {
         const scopes=new Set((tokens.scope||'').split(' '));
         if(!user||user.email!==SUPPORT||identity.email!==SUPPORT||user.sub!==flow.sub||user.sub!==identity.sub||role(user,cfg)!=='Administrator'||
@@ -128,7 +138,7 @@ export default {
       await mutate(state=>{
         state.accounts[identity.sub]={email:identity.email,name:identity.name,lastSeen:new Date().toISOString()};
       });
-      return redirect('/',[clear,cookie(sessionName,issue('session',identity,ttl),ttl)]);
+      return redirect(flow.next?'/api/mcp-consent':'/',[clear,cookie(sessionName,issue('session',identity,ttl),ttl)]);
     }
     if(!user)return error('Sign in with your Bricklix account.',401);
     if(post&&req.headers.get('origin')!==cfg.origin)return error('Invalid request origin.',403);
@@ -142,11 +152,13 @@ export default {
     }
     if(r==='workspace'&&get) {
       const {state}=await readState();
-      const people=[...new Set([...cfg.seed,...cfg.admin,...Object.values(state.accounts).map(a=>a.email),user.email].map(normalizeOwner))].filter(email=>email!==ACCOUNTS_MAILBOX).sort();
-      return json({records:portfolio(state.events),currentUser:user.email,role:role(user,cfg),people,
+      const people=[...cfg.people].sort();
+      const assistant=Object.values(state.mcpGrants||{}).some(g=>g.sub===user.sub&&!g.disabled&&g.exp>Date.now()/1000);
+      return json({records:portfolio(state.events),contacts:contactsOf(state),assistant,currentUser:user.email,role:role(user,cfg),people,
         mode:'standalone',integration:{connected:Boolean(state.credential),sender:state.credential?.email||'',calendar:state.calendar,
           lastRun:state.job?.checkedAt||'',failure:state.job?.failure||''}});
     }
+    if(r==='contact'&&post)return json(await writeContact(await body(req),user.email));
     if(r==='commercial'&&get)return json(commercialView((await readState()).state));
     if(r==='commercial-refresh'&&post)return json(await refreshQueue(await oauth(cfg),(await body(req)).older===true));
     if(r==='commercial-folders'&&post)return json(await setFolders((await body(req)).folders));
@@ -170,26 +182,17 @@ export default {
     if(r==='sync'&&post)return json(await runJobs({client:await oauth(cfg),portfolio,origin:cfg.origin,manual:true}));
     if(r==='records'&&post) {
       const cmd=await body(req);
-      if (cmd && ['task','contract'].includes(cmd.action)) cmd.scheduleVersion=1;
-      if (cmd?.action==='opportunity' && cmd.data?.owner===ACCOUNTS_MAILBOX) return error('Use the accounts mailbox for invoicing actions.',400);
-      if(typeof cmd?.id!=='string')return error('Enter an opportunity identifier.',400);
-      const updated=await mutate(s=>{
-        const last=portfolio(s.events.filter(e=>e.cmd.id===cmd?.id))[0];
-        const at=new Date().toISOString(), next=applyChange(last,cmd,user.email,at);
-        if(last===next)return {unchanged:true,value:next};
-        s.events.push({cmd,who:user.email,at});return {value:next};
-      });
-      if (['task','contract','complete'].includes(cmd.action)) {
-        const actionId=cmd.data?.taskId||cmd.key;
-        try { await runJobs({client:await oauth(cfg),portfolio,origin:cfg.origin,manual:true,actionId}); }
-        catch (e) { console.error('Scheduled action sync deferred',e?.name||'Error'); }
-      }
+      if(cmd?.action==='opportunity' && !cfg.people.has(cmd.data?.owner))return error('Choose an approved opportunity owner.',400);
+      if(cmd?.action==='task' && !cfg.people.has(cmd.data?.owner) && cmd.data?.owner!==ACCOUNTS_MAILBOX)return error('Choose an approved action item assignee.',400);
+      if(cmd?.action==='contract' && !cfg.people.has(cmd.data?.owner))return error('Choose an approved delivery owner.',400);
+      const updated=await writeRecord(cmd,user.email);
+      if(['task','contract','complete'].includes(cmd.action))await syncAction(cfg,cmd.data?.taskId||cmd.key);
       return json(updated);
     }
     return error('Page not found.',404);
   } catch(e) {
     if(e instanceof CommercialError)return error(e.message,400);
-    if(['records','restore','integration'].includes(r)&&post && (e?.message||'').length<150 &&
+    if(['records','restore','integration','contact'].includes(r)&&post && (e?.message||'').length<150 &&
        /^(Enter|Select|Choose|This |Only |Check |The |Restore |Journal |Someone |Create |Shorten |Several |Workspace size|Expected |Unknown |Add |Use |Invalid |An |Quotation )/.test(e.message))return error(e.message,400);
     console.error('CRM request failed',r,e?.name||'Error');
     return r==='auth-callback'?redirect('/?login=oauth',[cookie(flowName,'',0)]):error('The workspace request could not be completed.',503);
