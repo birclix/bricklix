@@ -25,6 +25,19 @@ function identity(sha,size){
 }
 const checksum=bytes=>createHash('sha256').update(bytes).digest('hex');
 
+export async function hasPart(params){
+  const {sha,size}=identity(params.get('sha'),params.get('size'));
+  const index=integer(params.get('part'),0,partCount(size)-1),partSha=params.get('partSha');
+  requireArchive(typeof partSha==='string'&&shaPattern.test(partSha),'Invalid archive part checksum.');
+  const {head,BlobNotFoundError}=await loadBlob();
+  try {
+    const part=await head(partPath(sha,index,partSha));
+    return {exists:part.size===partSize(size,index)};
+  }catch(e){
+    if(e instanceof BlobNotFoundError)return {exists:false};
+    throw e;
+  }
+}
 export async function uploadPart(req,params){
   const {sha,size}=identity(params.get('sha'),params.get('size'));
   const index=integer(params.get('part'),0,partCount(size)-1),expected=partSize(size,index);

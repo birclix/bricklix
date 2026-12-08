@@ -23,23 +23,31 @@ function readArchive(buffer){
 }
 async function archiveRequest(action,data,params=''){
  const raw=action==='part';
- const response=await fetch('/api/archive-'+action+params,{method:action==='exists'?'GET':'POST',credentials:'same-origin',
+ const response=await fetch('/api/archive-'+action+params,{method:data?'POST':'GET',credentials:'same-origin',
    headers:data?{'content-type':raw?'application/octet-stream':'application/json'}:{},body:data?(raw?data:JSON.stringify(data)):undefined});
  let result;try{result=await response.json();}catch{}
  if(!response.ok)throw Error(result?.error||'Archive storage is temporarily unavailable.');
  return result;
 }
+const archiveHash=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
+let archiveCommit=Promise.resolve();
 async function uploadArchiveFile({bytes,path}){
- const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
- const sha=Array.from(hash,n=>n.toString(16).padStart(2,'0')).join('');
+ const sha=await archiveHash(bytes);
  const base='?sha='+sha,size=bytes.byteLength;
  if((await archiveRequest('exists',null,base)).exists)return {id:'archive-'+sha,existing:true};
  const parts=[];
  for(let offset=0,index=0;offset<size;offset+=ARCHIVE_PART_BYTES,index++){
-   const part=await archiveRequest('part',bytes.subarray(offset,offset+ARCHIVE_PART_BYTES),base+'&size='+size+'&part='+index);
-   parts.push(part.partSha);
+   const chunk=bytes.subarray(offset,offset+ARCHIVE_PART_BYTES),partSha=await archiveHash(chunk);
+   const query=base+'&size='+size+'&part='+index;
+   if(!(await archiveRequest('part',null,query+'&partSha='+partSha)).exists){
+     const uploaded=await archiveRequest('part',chunk,query);
+     if(uploaded.partSha!==partSha)throw Error('The stored part did not match the selected file.');
+   }
+   parts.push(partSha);
  }
- return archiveRequest('file',{path,sha,size,parts});
+ const filing=archiveCommit.then(()=>archiveRequest('file',{path,sha,size,parts}));
+ archiveCommit=filing.catch(()=>{});
+ return filing;
 }
 document.addEventListener('change',async ev=>{
  const el=ev.target;
@@ -82,7 +90,7 @@ document.addEventListener('submit',async ev=>{
    }
  }
  try{
-   await worker();
+   await Promise.all([worker(),worker(),worker()]);
    if(selection.pdf&&selection.docx){
      try{await archiveRequest('activate',selection);}catch(e){errors.push('Letterhead · '+e.message);}
    }

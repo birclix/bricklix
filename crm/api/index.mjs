@@ -2,7 +2,7 @@ import { dashboard,scriptHash } from '../lib/dashboard.mjs';
 import { ACCOUNTS_MAILBOX, normalizeOwner } from '../core/model.js';
 import { contactsOf,portfolio,writeContact,writeRecord } from '../lib/records.mjs';
 import { mcpRoute } from '../lib/mcp.mjs';
-import { ArchiveError,archiveExists,downloadArchive,fileArchive,uploadPart } from '../lib/archive.mjs';
+import { ArchiveError,archiveExists,downloadArchive,fileArchive,hasPart,uploadPart } from '../lib/archive.mjs';
 import { activateLetterhead,renderWord,wordMime } from '../lib/letterhead.mjs';
 export { portfolio };
 import { isCompanyEmail,verifyIdentity,authorizeUrl,createFlow,flowName,sessionName,cookie,getCookie,issue,verify,seal,integrationScopes,secureEqual } from '../lib/auth.mjs';
@@ -165,6 +165,7 @@ export default {
     }
     if(r==='contact'&&post)return json(await writeContact(await body(req),user.email));
     if(r==='archive-exists'&&get)return json(await archiveExists(u.searchParams.get('sha')));
+    if(r==='archive-part'&&get)return json(await hasPart(u.searchParams));
     if(r==='archive-part'&&post)return json(await uploadPart(req,u.searchParams));
     if(r==='archive-file'&&post)return json(await fileArchive(await body(req),user.email));
     if(r==='archive-activate'&&post)return json(await activateLetterhead(await body(req),user.email));
