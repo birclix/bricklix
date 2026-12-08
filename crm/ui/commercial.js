@@ -1,6 +1,7 @@
 const docCategories=['Customer inquiry','Vendor quote','RFQ sent','Customer quotation','Customer acceptance','Signed contract','Needs review'];
 const commercial={state:null,error:'',loading:false,view:'Review queue',filter:'',category:'All categories',busy:false,documentId:''};
 const commercialButton=(label,action,iconName,extra='')=>`<button class="btn ${action==='scan'?'primary':''}" type="button" data-commercial="${action}" ${extra}>${iconName?icon(iconName):''}${E(label)}</button>`;
+const wordLink=doc=>'/api/document-word?id='+encodeURIComponent(doc.id);
 const openSource=(url,label='Open original')=>url?`<a class="quiet" target="_blank" rel="noopener noreferrer" href="${E(url)}">${E(label)}</a>`:'';
 const docLink=(doc,download)=>'/api/document-pdf?id='+encodeURIComponent(doc.id)+(download?'&download=1':'');
 async function loadCommercial(){
@@ -26,7 +27,7 @@ function generatedRow(d){
   <div class="tagrow">${pill(d.type)}${pill(d.status,d.status==='Sent'?'p4':'p2')}</div><strong>${E(d.title)}</strong>
   <small>${E(d.ref)} · ${E(d.party)} · ${E(dealLabel(d.deal))}</small>
   ${d.recipient?`<small>Recipient · ${E(d.recipient)}</small>`:''}</div>
-  <div class="actions"><a class="quiet" href="${docLink(d,true)}">Download PDF</a>${commercialButton('Open','document','',`data-id="${E(d.id)}"`)}</div></article>`;
+  <div class="actions"><a class="quiet" href="${docLink(d,true)}">Download PDF</a>${d.letterhead?'<a class="quiet" href="'+wordLink(d)+'">Download Word</a>':''}${commercialButton('Open','document','',`data-id="${E(d.id)}"`)}</div></article>`;
 }
 const deskForms=deal=>commercialButton('New RFQ','newRFQ','plus',`data-deal="${E(deal||'')}"`)+commercialButton('New quotation','newQuoteDoc','plus',`data-deal="${E(deal||'')}"`);
 function commercialDesk(){
@@ -34,16 +35,16 @@ function commercialDesk(){
  if(practice)return head('Commercial desk','Gmail, Drive and outbound documents.')+blank('Switch to Company portfolio to open the commercial desk.');
  const title=head('Commercial desk','Review Gmail and Drive, file records by opportunity, and prepare outbound documents.',deskForms());
  if(!state)return title+blank(commercial.error||'Loading the commercial desk…');
- const views=['Review queue','Filed records','Generated PDFs','Sources'];
+ const views=['Review queue','Filed records','Generated documents','Sources'];
  const tabs=`<div class="tabs">${views.map(v=>`<button class="${commercial.view===v?'on':''}" type="button" data-commercial="view" data-view="${E(v)}">${E(v)}${v==='Review queue'?' ('+state.queue.length+')':''}</button>`).join('')}</div>`;
  const filter=`<div class="planner-filters"><label>Search<input id="commercial-search" type="search" value="${E(commercial.filter)}" placeholder="Company, subject or reference"></label><label>Category<select id="commercial-category">${opt(['All categories',...docCategories],commercial.category)}</select></label></div>`;
  const list=commercial.view==='Review queue'?state.queue:commercial.view==='Filed records'?state.files:state.drafts;
  const match=x=>(commercial.category==='All categories'||x.kind===commercial.category||x.type===({['RFQ sent']:'RFQ',['Customer quotation']:'Quotation'}[commercial.category]))&&
  [x.title,x.contact,x.party,x.ref,x.summary,dealLabel(x.deal)].filter(Boolean).join(' ').toLowerCase().includes(commercial.filter.toLowerCase().trim());
  const isQueue=commercial.view==='Review queue';
- const rows=list.filter(match).map(x=>commercial.view==='Generated PDFs'?generatedRow(x):commercialCard(x,!isQueue)).join('');
+ const rows=list.filter(match).map(x=>commercial.view==='Generated documents'?generatedRow(x):commercialCard(x,!isQueue)).join('');
  let contents=`<section class="panel">${panelHead(commercial.view,isQueue?'Approve a suggested category and choose where the record belongs.':'',isQueue?commercialButton(commercial.busy?'Scanning…':'Scan Gmail and Drive','scan','clock',commercial.busy?'disabled':''):'')}${filter}${rows||blank('No records match this view.')}</section>`;
- if(commercial.view==='Sources')contents=sourceSettings(state);
+ if(commercial.view==='Sources')contents=archiveSection(state)+sourceSettings(state);
  const connectionNote=!state.mailConnected?'<p class="notice">Support mailbox read access is pending. Reconnect Google Workspace from <button class="quiet" data-act="nav" data-to="settings">Workspace setup</button>.</p>':'';
  return title+connectionNote+`<div class="planner-counts"><span><strong>${state.queue.length}</strong> to review</span><span><strong>${state.files.length}</strong> filed</span><span><strong>${state.drafts.length}</strong> generated</span></div>`+
  tabs+(commercial.error?`<p class="notice error">${E(commercial.error)}</p>`:'')+contents;
@@ -91,12 +92,13 @@ function documentForm(type,dealId){
   (type==='Quotation'?hfield('GST %',inp('gst','0','number',true,'max="100" min="0" step="0.01"')):'')+'</div>'+
   '<h3>Line items</h3><div id="commercial-document-lines">'+documentLine(type)+'</div>'+commercialButton('Add line','addLine','plus',`data-type="${type}"`)+
   hfield('Terms, delivery or special instructions',area('terms'))+
-  '<p class="faint">Uses the current Bricklix layout. Review the PDF before sending.</p>','Generate PDF');
+  '<p class="faint">'+(commercial.state?.archive?.letterhead?'Uses the official Bricklix letterhead for PDF and Word.':'Uses the default Bricklix PDF layout.')+' Review the document before sending.</p>','Generate document');
 }
 function documentDetail(d){
  const ready=commercial.state?.sending;
  showInfo(d.ref,`<p><strong>${E(d.title)}</strong> · ${E(d.status)}</p><p>From support@bricklix.com · To ${E(d.recipient||'No email entered')}</p>
   <div class="actions">${openSource(docLink(d,false),'Preview PDF')}<a class="btn" href="${docLink(d,true)}">Download PDF</a>
+  ${d.letterhead?'<a class="btn" href="'+wordLink(d)+'">Download Word</a>':''}
   ${ready&&d.recipient&&d.status==='Draft'?`<form id="commercial-send">${inp('id',d.id,'hidden')}${inp('recipient',d.recipient,'hidden')}<button type="submit" class="btn primary">Send to ${E(d.recipient)}</button><p data-commercial-error class="notice error" hidden></p></form>`:''}</div>
   ${!ready?'<p class="notice">Connect support Gmail in Workspace setup to enable sending.</p>':''}
   ${d.status==='Check Sent mail'?'<p class="notice">Check Gmail Sent for this reference before attempting another send.</p>':''}`);
@@ -147,7 +149,7 @@ document.addEventListener('submit',async ev=>{
   else d=await call('sendDocument',payload);
   await loadCommercial();
   if(d)documentDetail(d);else $('#modal').close();
-  toast(f.id==='commercial-send'?'Sent from support@bricklix.com':f.id==='commercial-document'?'PDF generated':'Saved');
+  toast(f.id==='commercial-send'?'Sent from support@bricklix.com':f.id==='commercial-document'?'Document generated':'Saved');
  }catch(e){err.textContent=e.message;err.hidden=false;}
  finally{commercial.busy=false;btn.disabled=false;}
 });

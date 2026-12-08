@@ -1,6 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { unseal } from './auth.mjs';
 import { mutate,readState } from './store.mjs';
+import { archiveView } from './archive.mjs';
+import { hasLetterhead,letterheadSource,overlayLetterhead } from './letterhead.mjs';
 
 export const SUPPORT='support@bricklix.com';
 export const CATEGORIES=['Customer inquiry','Vendor quote','RFQ sent','Customer quotation','Customer acceptance','Signed contract','Needs review'];
@@ -35,7 +37,7 @@ function data(s){
 export function commercialView(s){
   const d=data(s);
   const sorted=items=>Object.values(items).sort((a,b)=>b.at.localeCompare(a.at));
-  return {queue:sorted(d.queue),files:sorted(d.files),drafts:sorted(d.drafts),folders:d.folders,lastScan:d.lastScan,scanErrors:d.scanErrors,
+  return {queue:sorted(d.queue),files:sorted(d.files),drafts:sorted(d.drafts),folders:d.folders,lastScan:d.lastScan,scanErrors:d.scanErrors,archive:archiveView(s),
     mailConnected:s.credential?.email===SUPPORT&&(s.credential.scopes||[]).includes(readScope),
     sending:s.credential?.email===SUPPORT&&((s.credential.scopes||[]).includes(sendScope)||!s.credential.scopes),
     olderDrive:Object.values(d.driveCursors).some(Boolean),
@@ -164,7 +166,7 @@ export async function refreshQueue(client,older=false){
   });
 }
 export async function fileItem(input,actor,portfolio) {
-  demand(typeof input?.id==='string'&&/^(mail|drive)-[\w-]{6,120}$/.test(input.id),'Choose an existing review item.');
+  demand(typeof input?.id==='string'&&/^(mail|drive|archive)-[\w-]{6,120}$/.test(input.id),'Choose an existing review item.');
   demand(knownCategory(input?.kind)&&input.kind!=='Needs review','Select a filing category.');
   return mutate(s=>{
     const d=data(s),item=d.queue[input.id]||d.files[input.id];
@@ -198,14 +200,17 @@ export async function saveDocument(input,actor,portfolio){
     const d=data(s),old=d.drafts[clean.id];
     if(old)return {unchanged:true,value:old};
     demand(!clean.deal||portfolio(s.events).some(x=>x.id===clean.deal),'Choose a current opportunity.');
+    if(hasLetterhead(s))clean.letterhead={pdf:s.letterhead.pdf,docx:s.letterhead.docx};
     d.drafts[clean.id]=clean;return {value:clean};
   });
 }
-export async function renderPdf(d) {
+export async function renderPdf(d,testLetterhead) {
+  const background=testLetterhead||await letterheadSource(d.letterhead,'pdf');
   const {default:PDFDocument}=await import('pdfkit');
-  const pdf=new PDFDocument({size:'A4',margin:49,info:{Title:d.type+' '+d.ref,Author:'Bricklix (Pvt.) Ltd.'}});
+  const pdf=new PDFDocument({size:'A4',...(background?{margins:{top:124,left:49,bottom:84,right:49}}:{margin:49}),info:{Title:d.type+' '+d.ref,Author:'Bricklix (Pvt.) Ltd.'}});
   const out=[];const done=new Promise((resolve,reject)=>{pdf.on('data',x=>out.push(x));pdf.on('end',()=>resolve(Buffer.concat(out)));pdf.on('error',reject);});
   const paper=()=>{
+    if(background)return;
     pdf.fillColor('#12443d').font('Helvetica-Bold').fontSize(24).text('BRICKLIX',49,43);
     pdf.fillColor('#476764').font('Helvetica').fontSize(9).text('Bricklix (Pvt.) Ltd.  |  NTN 1119312-8',49,75);
     pdf.text('Office G03, Hashim Center, AA Block, Bahria Town, Lahore',49,89);
@@ -223,20 +228,22 @@ export async function renderPdf(d) {
   if(d.type==='RFQ')text('Please quote against each requirement and state delivery lead time, warranty, price basis, and payment terms.');
   const format=n=>n.toLocaleString('en-PK',{minimumFractionDigits:2,maximumFractionDigits:2});
   for(const [i,line] of d.lines.entries()){
-    if(pdf.y>720)pdf.addPage();
+    if(pdf.y>(background?704:720))pdf.addPage();
     pdf.moveDown(.55);
     pdf.fillColor('#12443d').font('Helvetica-Bold').fontSize(10).text('Item '+(i+1)+'   |   Qty '+line.qty+(d.type==='Quotation'?'   |   Unit PKR '+format(line.price)+'   |   Line PKR '+format(line.price*line.qty):''));
     text(line.description);
   }
   if(d.type==='Quotation'){
-    if(pdf.y>693)pdf.addPage();
+    if(pdf.y>(background?664:693))pdf.addPage();
     const base=prices(d),tax=Math.round(base*d.gst)/100;
     pdf.moveDown();text('Subtotal  PKR '+format(base),{align:'right'});text('GST ('+d.gst+'%)  PKR '+format(tax),{align:'right'});
     pdf.fillColor('#12443d').font('Helvetica-Bold').fontSize(12).text('Total  PKR '+format(base+tax),{align:'right'});
   }
   if(d.terms){pdf.moveDown();pdf.fillColor('#12443d').font('Helvetica-Bold').fontSize(11).text('Commercial terms');text(d.terms);}
-  pdf.moveDown();text('Bricklix Commercial Operations');
-  pdf.end();return done;
+  if(!background){pdf.moveDown();text('Bricklix Commercial Operations');}
+  pdf.end();
+  const body=await done;
+  return background?overlayLetterhead(body,background,d):body;
 }
 export async function loadDocument(id){
   demand(isDocumentId(id),'Invalid document identifier.');

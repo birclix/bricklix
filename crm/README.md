@@ -40,3 +40,16 @@ The tools cover opportunities, action items, customer/vendor directory and
 codes, incoming vendor offers, and customer quotation revisions. Quotes use the
 CRM's landed cost, gross margin and GST calculation. Sending customer documents
 is a separate action in Commercial desk.
+
+## Import an AMF Drive archive
+
+In Commercial desk → Sources, an administrator can choose the Drive ZIP,
+review the matching file counts and import the archive. Originals are hashed
+and held privately. Reimporting an identical file preserves its filing. The
+importer recognizes the AMF CNC/CMM and 3D-printing opportunities and creates
+historical opportunity records when they are absent. Registration records and
+board resolutions are outside this import.
+
+When official blank Word and PDF letterheads are present, the importer
+validates and activates both for future RFQs and customer quotations generated
+from Commercial desk. Each generated document keeps its letterhead version.

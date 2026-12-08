@@ -2,6 +2,8 @@ import { dashboard,scriptHash } from '../lib/dashboard.mjs';
 import { ACCOUNTS_MAILBOX, normalizeOwner } from '../core/model.js';
 import { contactsOf,portfolio,writeContact,writeRecord } from '../lib/records.mjs';
 import { mcpRoute } from '../lib/mcp.mjs';
+import { ArchiveError,archiveExists,downloadArchive,fileArchive,uploadPart } from '../lib/archive.mjs';
+import { activateLetterhead,renderWord,wordMime } from '../lib/letterhead.mjs';
 export { portfolio };
 import { isCompanyEmail,verifyIdentity,authorizeUrl,createFlow,flowName,sessionName,cookie,getCookie,issue,verify,seal,integrationScopes,secureEqual } from '../lib/auth.mjs';
 import { mutate,readState } from '../lib/store.mjs';
@@ -144,7 +146,7 @@ export default {
     if(post&&req.headers.get('origin')!==cfg.origin)return error('Invalid request origin.',403);
     if(r==='logout'&&post)return redirect('/',[cookie(sessionName,'',0),cookie(flowName,'',0)]);
     const admin=role(user,cfg)==='Administrator';
-    if(['backup','restore','integration','connect','sync','commercial-folders'].includes(r)&&!admin)return error('Administrator access required.',403);
+    if(['backup','restore','integration','connect','sync','commercial-folders','archive-exists','archive-file','archive-part','archive-activate'].includes(r)&&!admin)return error('Administrator access required.',403);
     if(r==='connect'&&post){
       if(user.email!==SUPPORT)return error('Sign in as support@bricklix.com to connect Google Workspace.',403);
       const flow=createFlow('connect',user.sub,cfg.origin+'/api/auth-callback');
@@ -159,6 +161,15 @@ export default {
           lastRun:state.job?.checkedAt||'',failure:state.job?.failure||''}});
     }
     if(r==='contact'&&post)return json(await writeContact(await body(req),user.email));
+    if(r==='archive-exists'&&get)return json(await archiveExists(u.searchParams.get('sha')));
+    if(r==='archive-part'&&post)return json(await uploadPart(req,u.searchParams));
+    if(r==='archive-file'&&post)return json(await fileArchive(await body(req),user.email));
+    if(r==='archive-activate'&&post)return json(await activateLetterhead(await body(req),user.email));
+    if(r==='archive-download'&&get)return await downloadArchive(u.searchParams.get('id'),headers);
+    if(r==='document-word'&&get){
+      const doc=await loadDocument(u.searchParams.get('id')),word=await renderWord(doc);
+      return new Response(word,{headers:{...headers,'content-type':wordMime,'content-disposition':'attachment; filename="'+doc.ref+'.docx"'}});
+    }
     if(r==='commercial'&&get)return json(commercialView((await readState()).state));
     if(r==='commercial-refresh'&&post)return json(await refreshQueue(await oauth(cfg),(await body(req)).older===true));
     if(r==='commercial-folders'&&post)return json(await setFolders((await body(req)).folders));
@@ -191,7 +202,7 @@ export default {
     }
     return error('Page not found.',404);
   } catch(e) {
-    if(e instanceof CommercialError)return error(e.message,400);
+    if(e instanceof CommercialError||e instanceof ArchiveError)return error(e.message,400);
     if(['records','restore','integration','contact'].includes(r)&&post && (e?.message||'').length<150 &&
        /^(Enter|Select|Choose|This |Only |Check |The |Restore |Journal |Someone |Create |Shorten |Several |Workspace size|Expected |Unknown |Add |Use |Invalid |An |Quotation )/.test(e.message))return error(e.message,400);
     console.error('CRM request failed',r,e?.name||'Error');

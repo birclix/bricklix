@@ -28,3 +28,5 @@ aside{overflow-y:auto;padding:24px 16px 16px;background:#fffefa;color:#272925;bo
 @media(max-width:650px){.heroCopy{padding:21px 19px 22px}.heroGraphic{opacity:.48;width:72%}.heroCopy .actions{flex-wrap:wrap}.flowStep{min-height:55px}.heroLead{max-width:29ch}}
 @media(prefers-reduced-motion:no-preference){.btn,.nav,.flowStep{transition:background-color 120ms ease,border-color 120ms ease}}
 @media print{body{background:white}}
+
+.archive-section{margin-bottom:16px}.archive-section form{max-width:540px;margin-top:18px}.archive-section input{background:#fff;width:100%}.archive-section ul{line-height:1.65;padding-left:22px}.archive-section #archive-progress{min-height:22px}.archive-section [role=status]{color:var(--muted)}
