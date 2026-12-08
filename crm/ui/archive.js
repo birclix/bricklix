@@ -82,7 +82,7 @@ document.addEventListener('submit',async ev=>{
    }
  }
  try{
-   await Promise.all([worker(),worker(),worker()]);
+   await worker();
    if(selection.pdf&&selection.docx){
      try{await archiveRequest('activate',selection);}catch(e){errors.push('Letterhead · '+e.message);}
    }

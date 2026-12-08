@@ -208,7 +208,12 @@ export default {
     if(e instanceof CommercialError||e instanceof ArchiveError)return error(e.message,400);
     if(['records','restore','integration','contact'].includes(r)&&post && (e?.message||'').length<150 &&
        /^(Enter|Select|Choose|This |Only |Check |The |Restore |Journal |Someone |Create |Shorten |Several |Workspace size|Expected |Unknown |Add |Use |Invalid |An |Quotation )/.test(e.message))return error(e.message,400);
-    console.error('CRM request failed',r,e?.name||'Error');
+    if(r?.startsWith('archive-')){
+      const reason=String(e?.message||'');
+      if(reason==='Several changes arrived together. Refresh and try again.')return error('The archive index changed while files were being filed. Import again to resume.',409);
+      if(/^(Check |Choose |Invalid |Enter )/.test(reason)&&reason.length<140)return error(reason,400);
+      console.error('Archive storage failed',r,e?.name||'Error',/private store|workspace data|etag|if.match|unexpected response|precondition|overwrite|cache/i.test(reason)?reason.slice(0,140):'Unexpected storage error');
+    }else console.error('CRM request failed',r,e?.name||'Error');
     return r==='auth-callback'?redirect('/?login=oauth',[cookie(flowName,'',0)]):error('The workspace request could not be completed.',503);
   }
  }
