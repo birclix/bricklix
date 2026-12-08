@@ -146,7 +146,10 @@ export default {
     if(post&&req.headers.get('origin')!==cfg.origin)return error('Invalid request origin.',403);
     if(r==='logout'&&post)return redirect('/',[cookie(sessionName,'',0),cookie(flowName,'',0)]);
     const admin=role(user,cfg)==='Administrator';
-    if(['backup','restore','integration','connect','sync','commercial-folders','archive-exists','archive-file','archive-part','archive-activate'].includes(r)&&!admin)return error('Administrator access required.',403);
+    const canImportArchive=admin||user.email==='anas@bricklix.com';
+    if(['archive-exists','archive-file','archive-part','archive-activate'].includes(r)&&!canImportArchive)
+      return error('Archive import requires the managing director or a workspace administrator.',403);
+    if(['backup','restore','integration','connect','sync','commercial-folders'].includes(r)&&!admin)return error('Administrator access required.',403);
     if(r==='connect'&&post){
       if(user.email!==SUPPORT)return error('Sign in as support@bricklix.com to connect Google Workspace.',403);
       const flow=createFlow('connect',user.sub,cfg.origin+'/api/auth-callback');
@@ -156,7 +159,7 @@ export default {
       const {state}=await readState();
       const people=[...cfg.people].sort();
       const assistant=Object.values(state.mcpGrants||{}).some(g=>g.sub===user.sub&&!g.disabled&&g.exp>Date.now()/1000);
-      return json({records:portfolio(state.events),contacts:contactsOf(state),assistant,currentUser:user.email,role:role(user,cfg),people,
+      return json({records:portfolio(state.events),contacts:contactsOf(state),assistant,currentUser:user.email,role:role(user,cfg),people,canImportArchive,
         mode:'standalone',integration:{connected:Boolean(state.credential),sender:state.credential?.email||'',calendar:state.calendar,
           lastRun:state.job?.checkedAt||'',failure:state.job?.failure||''}});
     }

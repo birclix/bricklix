@@ -43,7 +43,7 @@ is a separate action in Commercial desk.
 
 ## Import an AMF Drive archive
 
-In Commercial desk → Sources, an administrator can choose the Drive ZIP,
+In Commercial desk → Sources, the managing director or an administrator can select the ZIP,
 review the matching file counts and import the archive. Originals are hashed
 and held privately. Reimporting an identical file preserves its filing. The
 importer recognizes the AMF CNC/CMM and 3D-printing opportunities and creates

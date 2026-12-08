@@ -6,7 +6,7 @@ function archiveSection(state){
   '<p>'+pill(active?'Official letterhead active':'Letterhead not activated',active?'p4':'p2')+'</p>'+
   (active?'<div class="actions">'+openSource('/api/archive-download?id='+encodeURIComponent(active.pdf),'Blank PDF letterhead')+
   openSource('/api/archive-download?id='+encodeURIComponent(active.docx),'Blank Word letterhead')+'</div>':'')+
-  (info.role==='Administrator'?'<form id="archive-import"><label class="field">Drive archive (.zip)<input id="archive-zip" type="file" accept=".zip,application/zip" required></label>'+
+  (info.canImportArchive?'<form id="archive-import"><label class="field">Drive archive (.zip)<input id="archive-zip" type="file" accept=".zip,application/zip" required></label>'+
   '<div id="archive-preview" aria-live="polite"></div><button class="btn primary" type="submit" disabled>Import selected archive</button>'+
   '<p id="archive-progress" role="status"></p></form>':'')+'</section>';
 }
