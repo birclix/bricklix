@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { Script } from 'node:vm';
-const read=path=>readFile(new URL(path,import.meta.url),'utf8');
+const read=async path=>(await readFile(new URL(path,import.meta.url),'utf8')).replace(/\r\n?/g,'\n');
 const [template,style,model,app,views,setup,planner,commercial,operationsStyle,archivePlan,archiveClient,fflate,workbench,workbenchCss]=await Promise.all([
  './ui/index.html','./ui/style.css','./core/model.js','./ui/app.js','./ui/views.js','./ui/setup.js','./ui/planner.js','./ui/commercial.js','./ui/operations.css','./core/archive-plan.js','./ui/archive.js','./node_modules/fflate/umd/index.js','./ui/workbench.js','./ui/workbench.css'
 ].map(read));
