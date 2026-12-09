@@ -1,3 +1,4 @@
+import { portalRoute } from '../lib/portal.mjs';
 import { saveAnalysis } from '../lib/analysis.mjs';
 import { extractRequirements } from '../lib/intake.mjs';
 import { dashboard,scriptHash } from '../lib/dashboard.mjs';
@@ -105,6 +106,10 @@ export default {
         intake:intake.status==='fulfilled'?intake.value:{failed:true}});
     }
     const user=ready?ident(req,cfg):null;
+    if(r==='portal') {
+      if(!ready||!db)return error('Workspace setup is pending.',503);
+      return await portalRoute(req,cfg,user);
+    }
     if(r==='mcp'||r?.startsWith('mcp-'))return await mcpRoute(req,r,cfg,user,id=>syncAction(cfg,id),ready&&db);
     if(r==='home'&&get) {
       if(!user)return signIn(u.searchParams.get('login'),ready&&db);
