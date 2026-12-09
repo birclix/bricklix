@@ -1,0 +1,20 @@
+.worksheet-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,260px);gap:20px;align-items:start}
+#rfq-sheet h2:not(:first-child){margin:24px 0 4px}
+.sheet-source{background:#f7f6f2;border:1px dashed #c7c3b9;border-radius:10px;padding:16px}
+.sheet-source summary,details summary{cursor:pointer;font-weight:650}
+.sheet-source input[type=file]{width:100%;margin:0 0 12px}
+.sheet-line{display:grid;grid-template-columns:minmax(0,1fr) 115px auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid #ebe9e4}
+.sheet-line label{display:grid;gap:8px}
+.sheet-line textarea,.sheet-line input{width:100%;min-width:0}
+.sheet-line .quiet{margin-top:24px}
+.sheet-submit{padding-top:16px;display:flex;gap:12px;flex-wrap:wrap}
+.connection-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.connection-grid article{border:1px solid #e4e1d8;border-radius:10px;padding:14px}
+.connection-grid article h3{margin:0 0 8px}.connection-grid article p{margin-bottom:0}
+.register-panel{margin-block:20px}
+.register-panel td{vertical-align:top}
+.register-panel .controls{display:flex;flex-wrap:wrap;gap:12px}
+.register-panel .controls label{display:grid;gap:5px}
+.register-panel tr[hidden],.register-empty[hidden]{display:none}
+@media(max-width:1050px){.worksheet-layout{grid-template-columns:1fr}.connection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.connection-grid{grid-template-columns:1fr}.sheet-line{grid-template-columns:minmax(0,1fr) 86px}.sheet-line .quiet{grid-column:1/-1;justify-self:end;margin:0}}

@@ -1,3 +1,5 @@
+import { saveAnalysis } from '../lib/analysis.mjs';
+import { extractRequirements } from '../lib/intake.mjs';
 import { dashboard,scriptHash } from '../lib/dashboard.mjs';
 import { ACCOUNTS_MAILBOX, normalizeOwner } from '../core/model.js';
 import { contactsOf,portfolio,writeContact,writeRecord } from '../lib/records.mjs';
@@ -147,7 +149,7 @@ export default {
     if(r==='logout'&&post)return redirect('/',[cookie(sessionName,'',0),cookie(flowName,'',0)]);
     const admin=role(user,cfg)==='Administrator';
     const canImportArchive=admin||user.email==='anas@bricklix.com';
-    if(['archive-exists','archive-file','archive-part','archive-activate'].includes(r)&&!canImportArchive)
+    if(['archive-exists','archive-file','archive-part','archive-activate','archive-analysis'].includes(r)&&!canImportArchive)
       return error('Archive import requires the managing director or a workspace administrator.',403);
     if(['backup','restore','integration','connect','sync','commercial-folders'].includes(r)&&!admin)return error('Administrator access required.',403);
     if(r==='connect'&&post){
@@ -163,7 +165,21 @@ export default {
         mode:'standalone',integration:{connected:Boolean(state.credential),sender:state.credential?.email||'',calendar:state.calendar,
           lastRun:state.job?.checkedAt||'',failure:state.job?.failure||''}});
     }
+    if(r==='requirements-extract'&&post){
+      if(req.headers.get('content-type')!=='application/octet-stream')return error('Upload a specification file.',400);
+      const reader=req.body?.getReader();
+      if(!reader)return error('Upload a specification file.',400);
+      let size=0;const chunks=[];
+      for(;;){
+        const part=await reader.read();if(part.done)break;
+        size+=part.value.length;
+        if(size>3_000_000){await reader.cancel();return error('Upload a specification below 3 MB.',400);}
+        chunks.push(part.value);
+      }
+      return json(await extractRequirements(Buffer.concat(chunks),u.searchParams.get('name')||''));
+    }
     if(r==='contact'&&post)return json(await writeContact(await body(req),user.email));
+    if(r==='archive-analysis'&&post)return json(await saveAnalysis(await body(req,350000),user.email));
     if(r==='archive-exists'&&get)return json(await archiveExists(u.searchParams.get('sha')));
     if(r==='archive-part'&&get)return json(await hasPart(u.searchParams));
     if(r==='archive-part'&&post)return json(await uploadPart(req,u.searchParams));
@@ -219,5 +235,6 @@ export default {
   }
  }
 };
+
 
 

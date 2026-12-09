@@ -183,7 +183,8 @@ export function normalizeDocument(input, actor, at=new Date().toISOString()) {
   const lines=Array.isArray(input.lines)?input.lines:[];
   demand(lines.length>0&&lines.length<=24,'Enter 1 to 24 line items.');
   const main=lines.map(x=>{
-    const qty=money(x.qty,1000000);demand(qty>0,'Each line needs a positive quantity.');
+    const qty=type==='RFQ'&&(x.qty==null||x.qty==='')?null:money(x.qty,1000000);
+    demand(qty===null||qty>0,'Each entered quantity must be positive.');
     return {qty,description:clean(x.description,850,true),price:type==='Quotation'?money(x.price,1e10):0};
   });
   const recipient=clean(input.recipient,180);
@@ -225,12 +226,16 @@ export async function renderPdf(d,testLetterhead) {
   pdf.moveDown(.4);text(d.ref+'  |  '+d.at.slice(0,10));text((d.type==='RFQ'?'To: ':'Prepared for: ')+d.party);
   text((d.type==='RFQ'?'Response due: ':'Valid until: ')+d.deadline);pdf.moveDown(.7);
   pdf.fillColor('#12443d').font('Helvetica-Bold').fontSize(13).text(d.title);pdf.moveDown(.5);
-  if(d.type==='RFQ')text('Please quote against each requirement and state delivery lead time, warranty, price basis, and payment terms.');
+  if(d.type==='RFQ'){
+    text('Bricklix Private Limited invites itemized technical and commercial offers. Please state the offered model, configuration and any deviations.');
+    pdf.moveDown(.55);
+    pdf.fillColor('#12443d').font('Helvetica-Bold').fontSize(11).text('01  TECHNICAL REQUIREMENTS');
+  }
   const format=n=>n.toLocaleString('en-PK',{minimumFractionDigits:2,maximumFractionDigits:2});
   for(const [i,line] of d.lines.entries()){
     if(pdf.y>(background?704:720))pdf.addPage();
     pdf.moveDown(.55);
-    pdf.fillColor('#12443d').font('Helvetica-Bold').fontSize(10).text('Item '+(i+1)+'   |   Qty '+line.qty+(d.type==='Quotation'?'   |   Unit PKR '+format(line.price)+'   |   Line PKR '+format(line.price*line.qty):''));
+    pdf.fillColor('#12443d').font('Helvetica-Bold').fontSize(10).text('Item '+(i+1)+(line.qty==null?'':'   |   Qty '+line.qty)+(d.type==='Quotation'?'   |   Unit PKR '+format(line.price)+'   |   Line PKR '+format(line.price*line.qty):''));
     text(line.description);
   }
   if(d.type==='Quotation'){
@@ -239,7 +244,7 @@ export async function renderPdf(d,testLetterhead) {
     pdf.moveDown();text('Subtotal  PKR '+format(base),{align:'right'});text('GST ('+d.gst+'%)  PKR '+format(tax),{align:'right'});
     pdf.fillColor('#12443d').font('Helvetica-Bold').fontSize(12).text('Total  PKR '+format(base+tax),{align:'right'});
   }
-  if(d.terms){pdf.moveDown();pdf.fillColor('#12443d').font('Helvetica-Bold').fontSize(11).text('Commercial terms');text(d.terms);}
+  if(d.terms){pdf.moveDown();pdf.fillColor('#12443d').font('Helvetica-Bold').fontSize(11).text(d.type==='RFQ'?'02  COMMERCIAL REQUIREMENTS':'Commercial terms');text(d.terms);}
   if(!background){pdf.moveDown();text('Bricklix Commercial Operations');}
   pdf.end();
   const body=await done;
@@ -254,7 +259,7 @@ function mime(d,pdf){
   const boundary='bricklix_'+randomUUID().replaceAll('-','');
   const b64=x=>Buffer.from(x).toString('base64').match(/.{1,76}/g).join('\r\n');
   const parts=[];let chunk='';
-  for(const char of d.type+' '+d.ref+' — '+d.title){
+  for(const char of d.type+' '+d.ref+' - '+d.title){
     if(Buffer.byteLength(chunk+char)>42){parts.push(chunk);chunk='';}
     chunk+=char;
   }
@@ -288,3 +293,4 @@ export async function sendDocument(client,{id,recipient},actor){
     return {value:current};
   });
 }
+

@@ -80,9 +80,12 @@ export function mergeWord(bytes,doc){
     paragraph((rfq?'Response due  ':'Valid until  ')+doc.deadline,{keep:true}),
     paragraph(doc.title,{bold:true,size:25,keep:true})
   ];
-  if(rfq)rows.push(paragraph('Please quote against each requirement and state delivery lead time, warranty, price basis, and payment terms.'));
+  if(rfq)rows.push(
+    paragraph('Bricklix Private Limited invites itemized technical and commercial offers. Please state the offered model, configuration and any deviations.'),
+    paragraph('01  TECHNICAL REQUIREMENTS',{bold:true,keep:true})
+  );
   for(const [i,line] of doc.lines.entries()){
-    rows.push(paragraph('Item '+(i+1)+'   |   Qty '+line.qty+(rfq?'':'   |   Unit PKR '+format(line.price)+'   |   Line PKR '+format(line.qty*line.price)),{bold:true,keep:true}));
+    rows.push(paragraph('Item '+(i+1)+(line.qty==null?'':'   |   Qty '+line.qty)+(rfq?'':'   |   Unit PKR '+format(line.price)+'   |   Line PKR '+format(line.qty*line.price)),{bold:true,keep:true}));
     rows.push(paragraph(line.description));
   }
   if(!rfq){
@@ -91,7 +94,7 @@ export function mergeWord(bytes,doc){
       paragraph('GST ('+doc.gst+'%)  PKR '+format(tax),{align:'right',keep:true}),
       paragraph('Total  PKR '+format(net+tax),{align:'right',bold:true}));
   }
-  if(doc.terms)rows.push(paragraph('Commercial terms',{bold:true,keep:true}),paragraph(doc.terms));
+  if(doc.terms)rows.push(paragraph(rfq?'02  COMMERCIAL REQUIREMENTS':'Commercial terms',{bold:true,keep:true}),paragraph(doc.terms));
   const section=xml.indexOf('<w:sectPr'),body=xml.indexOf('<w:body>')+'<w:body>'.length;
   const tail=consistentHeaders(consistentHeaders(xml.slice(section),'header'),'footer')
     .replace(/(<w:pgMar\b[^>]*\bw:top=")(\d+)"/,(_,p,n)=>p+Math.max(+n,2480)+'"')
@@ -106,3 +109,4 @@ export async function renderWord(doc){
   requireArchive(original,'Create a new document to use the official Word letterhead.');
   return mergeWord(original,doc);
 }
+
