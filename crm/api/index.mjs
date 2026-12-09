@@ -166,7 +166,8 @@ export default {
       const {state}=await readState();
       const people=[...cfg.people].sort();
       const assistant=Object.values(state.mcpGrants||{}).some(g=>g.sub===user.sub&&!g.disabled&&g.exp>Date.now()/1000);
-      return json({records:portfolio(state.events),contacts:contactsOf(state),assistant,currentUser:user.email,role:role(user,cfg),people,canImportArchive,
+      const supportOpen=Object.values(state.support?.tickets||{}).filter(t=>!['Resolved','Closed'].includes(t.status)).length;
+      return json({supportOpen,records:portfolio(state.events),contacts:contactsOf(state),assistant,currentUser:user.email,role:role(user,cfg),people,canImportArchive,
         mode:'standalone',integration:{connected:Boolean(state.credential),sender:state.credential?.email||'',calendar:state.calendar,
           lastRun:state.job?.checkedAt||'',failure:state.job?.failure||''}});
     }
