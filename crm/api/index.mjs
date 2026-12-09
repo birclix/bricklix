@@ -12,7 +12,7 @@ import { mutate,readState } from '../lib/store.mjs';
 import { runJobs } from '../lib/jobs.mjs';
 import { CommercialError,commercialView,fileItem,loadDocument,refreshQueue,renderPdf,saveDocument,sendDocument,setFolders,SUPPORT } from '../lib/commercial.mjs';
 const ttl=4*3600;
-const headers={'cache-control':'private, no-store','referrer-policy':'no-referrer','x-content-type-options':'nosniff','x-frame-options':'DENY'};
+const headers={'cache-control':'private, no-store','referrer-policy':'same-origin','x-content-type-options':'nosniff','x-frame-options':'DENY'};
 const error=(message,status)=>Response.json({error:message},{status,headers});
 const json=(payload,status=200)=>Response.json(payload,{status,headers});
 const emails=value=>value.split(',').map(s=>s.trim().toLowerCase()).filter(isCompanyEmail).map(normalizeOwner).filter(s=>s!==ACCOUNTS_MAILBOX);
