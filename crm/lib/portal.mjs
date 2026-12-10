@@ -1,5 +1,5 @@
 import { randomBytes, randomUUID, scryptSync, timingSafeEqual, createHash } from 'node:crypto';
-import { cookie, getCookie, issue, verify } from './auth.mjs';
+import { cookie, getCookie, issue, verify, sessionName } from './auth.mjs';
 import { readState, mutate } from './store.mjs';
 const session = '__Host-bricklix-support';
 const managers = new Set(['anas@bricklix.com','kashif@bricklix.com']);
@@ -25,6 +25,7 @@ export function checkPassword(password, encoded) {
 }
 function principal(state, staff, token) {
   if(staff && managers.has(staff.email)) return {id:staff.email,email:staff.email,role:'Administrator',name:staff.name || staff.email};
+  if(staff) return {id:staff.email,email:staff.email,role:'Agent',name:staff.name||staff.email};
   const user = init(state).users[token?.id];
   return user && user.active && user.version===token.version ? user : null;
 }
@@ -143,7 +144,11 @@ export async function portalRoute(req,cfg,staff) {
         if(!allowed||!user?.active||!checkPassword(input.password,user.password))throw Error('Sign-in failed. Check your credentials or try again after 15 minutes.');
         return redirect('/api/portal',cookie(session,issue('support-session',{id:user.id,version:user.version},14400),14400));
       }
-      if(input.action==='logout')return redirect('/api/portal',cookie(session,'',0));
+      if(input.action==='logout') {
+        const response=redirect('/api/portal',cookie(session,'',0));
+        if(staff)response.headers.append('set-cookie',cookie(sessionName,'',0));
+        return response;
+      }
       if(!actor)throw Error('Sign in to continue.');
       if(actor.mustChange&&input.action!=='password')throw Error('Change your initial password first.');
       await mutate(s=>{const current=principal(s,staff,token);if(!current)throw Error('Your session expired. Sign in again.');applySupport(s,current,input.action,input);});

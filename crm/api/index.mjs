@@ -18,7 +18,7 @@ const error=(message,status)=>Response.json({error:message},{status,headers});
 const json=(payload,status=200)=>Response.json(payload,{status,headers});
 const emails=value=>value.split(',').map(s=>s.trim().toLowerCase()).filter(isCompanyEmail).map(normalizeOwner).filter(s=>s!==ACCOUNTS_MAILBOX);
 const env=()=>{
-  const admin=new Set(emails(process.env.CRM_ADMINS||'support@bricklix.com'));
+  const admin=new Set([...emails(process.env.CRM_ADMINS||'support@bricklix.com'),'anas@bricklix.com','kashif@bricklix.com']);
   const people=new Set([...emails(process.env.CRM_TEAM||'anas@bricklix.com,kashif@bricklix.com,support@bricklix.com'),...admin]);
   return {id:process.env.GOOGLE_CLIENT_ID,secret:process.env.GOOGLE_CLIENT_SECRET,
     origin:process.env.CRM_ORIGIN||('https://'+(process.env.VERCEL_PROJECT_PRODUCTION_URL||'crm.invalid')),admin,people};
