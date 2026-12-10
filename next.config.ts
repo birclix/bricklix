@@ -2,6 +2,12 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  async redirects() {
+    return [
+      { source: '/CRM/support', destination: 'https://bricklix-crm.vercel.app/api/portal', permanent: false },
+      { source: '/CRM', destination: 'https://bricklix-crm.vercel.app/', permanent: false },
+    ];
+  },
   
   // Performance optimizations
   compress: true,
