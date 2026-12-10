@@ -14,8 +14,8 @@ const today=()=>new Date(Date.now()+5*3600e3).toISOString().slice(0,10);
 const shift=(days)=>new Date(Date.parse(today()+'T12:00:00Z')+days*864e5).toISOString().slice(0,10);
 const shortDate=v=>v?new Date(v.slice(0,10)+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'-';
 const uid=()=>crypto.randomUUID();
-let real=[],demo=[],practice=false,route='overview',selected='',tab='Overview',scope='All routes',find='',filter='All stages',taskFilter='Open',loading=true,failure='',info={},pending=false,requestKey='',dialogMode='',editingTask='';
-const records=()=>practice?demo:real;
+let real=[],route='overview',selected='',tab='Overview',scope='All routes',find='',filter='All stages',taskFilter='Open',loading=true,failure='',info={},pending=false,requestKey='',dialogMode='',editingTask='';
+const records=()=>real;
 const getDeal=()=>records().find(d=>d.id===selected);
 const allTasks=()=>records().flatMap(d=>d.tasks.map(t=>({...t,d}))).sort((a,b)=>Number(a.done)-Number(b.done)||deadlineKey(a).localeCompare(deadlineKey(b)));
 const pill=(s,extra='')=>`<span class="pill ${extra||'p'+STAGES.indexOf(s)}">${E(s)}</span>`;
@@ -27,16 +27,6 @@ const dd=(t)=>t.done?pill('Done','p4'):taskOverdue(t)?pill('Overdue','late'):t.d
 const blank=(s)=>`<div class="empty">${E(s)}</div>`;
 const emptyButton=(s,a,label)=>`<div class="empty"><p>${E(s)}</p>${quiet(label,a)}</div>`;
 const trow=(t)=>`<div class="taskwide ${t.done?'done':''}"><input aria-label="${E((t.done?'Reopen ':'Complete ')+t.title)}" type="checkbox" data-act="complete" data-id="${E(t.d.id)}" data-task="${E(t.id)}" ${t.done?'checked':''}><span class="qtext"><strong>${E(t.title)}</strong><small>${E(t.d.title)} � ${E(t.owner)} � ${E(workstream(t))} � ${E(deadlineLabel(t))}</small></span>${dd(t)}${pill(t.priority)}<button class="icoBtn" aria-label="Edit action item" data-act="editTask" data-id="${E(t.d.id)}" data-task="${E(t.id)}">${icon('edit')}</button></div>`;
-function samples(){
- const rows=[['CNC machining centre','Northline Engineering','Tender','Negotiation',12400000],['Industrial 3D printing cell','Meridian Technical Institute','Tender','Quoted',8400000],['Bridge-type CMM','Atlas Precision Works','Commercial','Sourcing',9650000],['CNC turning package','Horizon Manufacturing','Commercial','Quoted',7200000],['Robotic milling cell','Crescent Tooling','Direct import','Inquiry',6800000],['Metrology lab upgrade','Pioneer Research Centre','Tender','Sourcing',5300000],['Large-format FDM system','Indus Design Studio','Commercial','Inquiry',2450000],['Workshop tooling package','Summit Fabrication','Commercial','Awarded',1950000]];
- return rows.map(([title,client,channel,stage,estimate],i)=>{
-  const d={id:'sample-'+(101+i),version:0,offers:[],quotes:[],tasks:[],audit:[],created:shift(-12+i)+'T09:00:00Z',updated:shift(-i)+'T09:00:00Z',title,client,channel,stage,estimate,owner:TEAM[(i+1)%4],deadline:shift(i+8),ref:'BRX-'+(26101+i),notes:'Supply, installation and commissioning. Confirm technical compliance, training and warranty coverage.',doc:''};
-  for(let k=0;k<(i<4?2:0);k++)d.offers.push({id:'vendor-'+i+k,vendor:['Precision Supply Co.','Meridian Machinery'][k],ref:'RFQ-'+(320+i*2+k),currency:'PKR',fx:1,lines:[{name:title,qty:1,unit:Math.round(estimate*(.78+k*.03))}],freight:60000,duty:0,other:15000,lead:45+k*10,valid:shift(18),terms:'Installation and twelve-month warranty included.',basis:'FOR',scope:'Full scope',doc:'',at:d.created});
-  if(['Quoted','Negotiation'].includes(stage)){const q=d.offers[0];d.quotes.push({id:'quote-'+i,revision:1,at:d.created,client,title,ref:d.ref,offer:q.id,vendor:q.vendor,lines:[{name:title,qty:1,price:estimate}],cost:offerTotal(q),net:estimate,tax:0,total:estimate,margin:18,gst:0,valid:shift(14),terms:'Delivery subject to the agreed technical configuration.'});}
-  if(i<5)d.tasks.push({id:'task-'+i,title:['Confirm controller configuration','Approve customer quotation','Request probe compliance sheet','Review freight estimate','Confirm import documentation'][i],owner:TEAM[(i+1)%4],due:shift([-1,0,1,2,4][i]),dueTime:['10:00','11:30','14:00','09:30','16:00'][i],duration:i%2?30:0,workstream:i===4?'Customer queries':'Operations',priority:i<2?'High':'Normal',done:false});
-  d.audit.push({key:'seed-'+i,at:d.created,who:d.owner,message:'Opened opportunity'});return d;
- });
-}
 async function call(method,arg){
  const endpoints={getWorkspace:['GET','/api/workspace'],saveRecord:['POST','/api/records'],saveContact:['POST','/api/contact'],backupJournal:['GET','/api/backup'],restoreJournal:['POST','/api/restore'],saveIntegration:['POST','/api/integration'],syncCalendar:['POST','/api/sync'],getCommercial:['GET','/api/commercial'],scanCommercial:['POST','/api/commercial-refresh'],fileCommercial:['POST','/api/commercial-file'],setCommercialFolders:['POST','/api/commercial-folders'],saveDocument:['POST','/api/document-save'],sendDocument:['POST','/api/document-send']},ep=endpoints[method];
  if(!ep)throw Error('Unknown workspace action.');
@@ -45,9 +35,9 @@ async function call(method,arg){
  return response.json();
 }
 async function refresh(initial=false){
- try{info=await call('getWorkspace');real=info.records;TEAM=info.people;info.who=info.currentUser;failure='';if(initial){let pref;try{pref=sessionStorage.getItem('brx-mode')}catch{}practice=pref==='examples';const section=new URLSearchParams(location.search).get('section');if(section==='workspace')route='settings';if(['commercial','rfq','sales','vendors'].includes(section))route=section;}}
+ try{info=await call('getWorkspace');real=info.records;TEAM=info.people;info.who=info.currentUser;failure='';if(initial){const section=new URLSearchParams(location.search).get('section');if(section==='workspace')route='settings';if(['commercial','rfq','sales','vendors'].includes(section))route=section;}}
  catch(e){failure=e.message;}
- loading=false;render();if(!practice)void loadCommercial();
+ loading=false;render();void loadCommercial();
 }
 function navigate(r,id){route=r;if(['commercial','rfq','vendors','sales','settings','deal'].includes(r)&&!commercial.state)void loadCommercial();selected=id||'';tab='Overview';find='';filter='All stages';scope='All routes';$('#rail').classList.remove('show');$('#shell').classList.remove('menu-open');render();window.scrollTo(0,0);}
 function toast(s){$('#toast').textContent=s;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').textContent='',4200);}
@@ -64,7 +54,7 @@ function render(){
    return '<button class="nav'+(active?' active':'')+'" data-act="nav" data-to="'+r+'" '+(active?'aria-current="page"':'')+'>'+icon(i)+s+(r==='tasks'&&open.length?'<span class="navnum">'+open.length+'</span>':'')+'</button>';
  }).join('')).join('')+'<a class="nav" href="/api/portal">'+icon('contact')+'Support tickets <span class="navnum">'+E(info.supportOpen||0)+'</span></a><div class="railtail"><div class="railfoot"><span class="squarelogo">'+icon('shield')+'</span><span><strong>Bricklix (Pvt.) Ltd.</strong><small>Private workspace</small></span></div></div>';
  const who=info.who||'';
- $('#top').innerHTML='<div class="crumb"><button class="menuBtn" data-act="menu" aria-label="Open navigation" aria-expanded="'+$('#rail').classList.contains('show')+'">'+icon('menu')+'</button><span class="homecrumb">Workspace</span><span class="sep">/</span><strong>'+E(route==='overview'?'Overview':labels[route])+'</strong></div><div class="tools"><select aria-label="Portfolio" id="mode">'+opt(['Company portfolio','Example portfolio'],practice?'Example portfolio':'Company portfolio')+'</select><button class="icoBtn" title="Open action items" aria-label="Open action items" data-act="nav" data-to="tasks">'+icon('bell')+'</button><button class="accountChip" data-act="nav" data-to="settings" title="'+E(who)+'"><span class="avatar">'+E(who?initials(who):'BX')+'</span><span class="accountName">'+E(who?name(who):'Workspace')+'</span></button></div>';
+ $('#top').innerHTML='<div class="crumb"><button class="menuBtn" data-act="menu" aria-label="Open navigation" aria-expanded="'+$('#rail').classList.contains('show')+'">'+icon('menu')+'</button><span class="homecrumb">Workspace</span><span class="sep">/</span><strong>'+E(route==='overview'?'Overview':labels[route])+'</strong></div><div class="tools"><button class="icoBtn" title="Open action items" aria-label="Open action items" data-act="nav" data-to="tasks">'+icon('bell')+'</button><button class="accountChip" data-act="nav" data-to="settings" title="'+E(who)+'"><span class="avatar">'+E(who?initials(who):'BX')+'</span><span class="accountName">'+E(who?name(who):'Workspace')+'</span></button></div>';
  let content='';
  if(loading)content=blank('Loading the workspace.');
  else if(route==='overview')content=overview(rr,tasks);
@@ -113,20 +103,19 @@ function quotesPage(rr,vendor){
 }
 let directoryKind='All relationships';
 function contactRows(rr,query=''){
- const published=practice?[]:info.contacts||[];
+ const published=info.contacts||[];
  const inferred=rr.flatMap(d=>[{kind:'Customer',company:d.client},...d.offers.map(q=>({kind:'Vendor',company:q.vendor}))]);
  const tracked=new Set(published.map(c=>c.kind+'|'+c.company.toLowerCase()));
  const organizations=new Map();
  for(const c of inferred){const key=c.kind+'|'+c.company.toLowerCase();if(!tracked.has(key))organizations.set(key,c);}
  const rows=[...published,...organizations.values()].filter(c=>(directoryKind==='All relationships'||c.kind===directoryKind)&&[c.company,c.name,c.email,c.code].some(v=>String(v||'').toLowerCase().includes(query.trim().toLowerCase()))).sort((a,b)=>a.company.localeCompare(b.company));
  if(!rows.length)return blank('No directory entries match this view.');
- return '<div class="tablewrap"><table><thead><tr><th>Organization</th><th>Relationship</th><th>Contact</th><th>Code</th><th></th></tr></thead><tbody>'+rows.map(c=>'<tr><td><div class="tableName"><span class="equip">'+icon(c.kind==='Vendor'?'factory':'brief')+'</span><strong>'+E(c.company)+'</strong></div></td><td>'+pill(c.kind,c.kind==='Vendor'?'p1':'p2')+'</td><td>'+E(c.name||'-')+(c.email?'<small>'+E(c.email)+'</small>':'')+'</td><td>'+E(c.code||'-')+'</td><td>'+(practice?'':c.id?quiet('Edit','editContact','data-id="'+E(c.id)+'"'):quiet('Add details','newContact','data-kind="'+E(c.kind)+'" data-company="'+E(c.company)+'"'))+'</td></tr>').join('')+'</tbody></table></div>';
+ return '<div class="tablewrap"><table><thead><tr><th>Organization</th><th>Relationship</th><th>Contact</th><th>Code</th><th></th></tr></thead><tbody>'+rows.map(c=>'<tr><td><div class="tableName"><span class="equip">'+icon(c.kind==='Vendor'?'factory':'brief')+'</span><strong>'+E(c.company)+'</strong></div></td><td>'+pill(c.kind,c.kind==='Vendor'?'p1':'p2')+'</td><td>'+E(c.name||'-')+(c.email?'<small>'+E(c.email)+'</small>':'')+'</td><td>'+E(c.code||'-')+'</td><td>'+(c.id?quiet('Edit','editContact','data-id="'+E(c.id)+'"'):quiet('Add details','newContact','data-kind="'+E(c.kind)+'" data-company="'+E(c.company)+'"'))+'</td></tr>').join('')+'</tbody></table></div>';
 }
 function directory(rr){
- return head('Directory','Manage customer and vendor organizations, contacts and codes.',practice?'':btn('New contact','newContact','plus',true))+'<section class="panel">'+panelHead('Commercial relationships')+'<div class="controls"><input id="contactSearch" type="search" placeholder="Search organization, contact or code" aria-label="Search the directory"><select id="directoryKind" aria-label="Relationship">'+opt(['All relationships','Customer','Vendor'],directoryKind)+'</select></div><div id="contactRows">'+contactRows(rr)+'</div></section>';
+ return head('Directory','Manage customer and vendor organizations, contacts and codes.',btn('New contact','newContact','plus',true))+'<section class="panel">'+panelHead('Commercial relationships')+'<div class="controls"><input id="contactSearch" type="search" placeholder="Search organization, contact or code" aria-label="Search the directory"><select id="directoryKind" aria-label="Relationship">'+opt(['All relationships','Customer','Vendor'],directoryKind)+'</select></div><div id="contactRows">'+contactRows(rr)+'</div></section>';
 }
 function contactForm(c,kind,company){
- if(practice)return;
  c=c||{kind,company};
  form(c.id?'Edit contact':'New contact','<input type="hidden" name="id" value="'+E(c.id)+'"><input type="hidden" name="version" value="'+E(c.version||0)+'">'+hfield('Relationship',sel('kind',['Customer','Vendor'],c.kind))+hfield('Customer or vendor code',inp('code',c.code,'text',false,'maxlength="40"'))+hfield('Organization',inp('company',c.company,'text',true,'maxlength="150"'),true)+hfield('Contact name',inp('name',c.name,'text',false,'maxlength="120"'))+hfield('Email',inp('email',c.email,'email',false,'maxlength="160"'))+hfield('Phone',inp('phone',c.phone,'tel',false,'maxlength="50"'))+hfield('Notes',area('notes',c.notes),true),'contact','Save contact');
 }

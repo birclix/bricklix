@@ -12,11 +12,10 @@ function blankSheet() {
 let rfqSheet, rfqBusy=false;
 const commercialDrafts = () => commercial.state?.drafts || [];
 const priceText = record => record.total == null ? 'See line items' : (record.currency || '')+' '+num(record.total);
-const filedRecords = (kind,deal) => practice ? [] : (commercial.state?.files || []).filter(f => f.kind===kind && (!deal||f.deal===deal));
+const filedRecords = (kind,deal) => (commercial.state?.files || []).filter(f => f.kind===kind && (!deal||f.deal===deal));
 const archiveRecordText = (file) => [file.title,file.analysis?.party,file.analysis?.equipment,file.analysis?.ref,dealLabel(file.deal)].filter(Boolean).join(' ');
 
 function analysedRegister(kind, deal) {
-  if (practice) return '';
   if (!commercial.state) return blank(commercial.error || 'Loading imported records…');
   const files = filedRecords(kind, deal);
   if (!files.length) return '';
@@ -55,7 +54,6 @@ function openWorksheet(deal, source) {
 
 function worksheet() {
   const title=head('RFQ worksheet','Enter machine requirements or upload a specification. Review the draft before sending.');
-  if (practice) return title+blank('Switch to Company portfolio to create an RFQ.');
   const s=rfqSheet ||= blankSheet();
   const official=commercial.state?.archive?.letterhead;
   return title+`<div class="worksheet-layout"><form id="rfq-sheet" class="panel pad commercial-form">

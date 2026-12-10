@@ -25,7 +25,7 @@ const sel=(n,a,v)=>`<select name="${n}">${opt(a,v)}</select>`;
 const area=(n,v='')=>`<textarea name="${n}" maxlength="2500">${E(v)}</textarea>`;
 function form(title,body,mode,save='Save',note=''){
  dialogMode=mode;requestKey=uid();
- $('#dialogBody').innerHTML=`<form id="entry"><div class="dialogHead"><h2>${E(title)}</h2><button type="button" class="icoBtn" data-act="dismiss" aria-label="Close dialog">${icon('close')}</button></div><div class="formbody">${practice?'<div class="note wide">Example portfolio · changes are temporary.</div>':''}${note?`<div class="note wide">${E(note)}</div>`:''}${body}<div class="note error wide" id="formError" role="alert"></div></div><div class="dialogFoot"><button type="button" class="btn" data-act="dismiss">Cancel</button><button class="btn primary" type="submit">${E(save)}</button></div></form>`;
+ $('#dialogBody').innerHTML=`<form id="entry"><div class="dialogHead"><h2>${E(title)}</h2><button type="button" class="icoBtn" data-act="dismiss" aria-label="Close dialog">${icon('close')}</button></div><div class="formbody">${note?`<div class="note wide">${E(note)}</div>`:''}${body}<div class="note error wide" id="formError" role="alert"></div></div><div class="dialogFoot"><button type="button" class="btn" data-act="dismiss">Cancel</button><button class="btn primary" type="submit">${E(save)}</button></div></form>`;
  if(!$('#modal').open)$('#modal').showModal();
 }
 function showInfo(title,html){
@@ -69,12 +69,12 @@ function taskForm(d,t,date){
 }
 async function change(id,version,action,data,key=uid()){
  const cmd={id,version,key,action,data,...(['task','contract'].includes(action)?{scheduleVersion:1}:{})},rr=records(),old=rr.find(d=>d.id===id);
- const d=practice?applyChange(old,cmd,'Example user',new Date().toISOString()):await call('saveRecord',cmd);
+ const d=await call('saveRecord',cmd);
  const i=rr.findIndex(x=>x.id===id);if(i<0)rr.push(d);else rr[i]=d;return d;
 }
 function download(name,body,type){const url=URL.createObjectURL(new Blob([body],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),20000);}
 function printQuote(d,q){
- $('#printout').innerHTML=`<header style="padding:0;height:auto;display:block;border-bottom:2px solid #144d3c"><h1>Bricklix (Pvt.) Ltd.</h1><p>Office G03, Hashim Center, AA Block, Bahria Town, Lahore<br>support@bricklix.com</p></header><h2>Commercial quotation</h2><p>Prepared for ${E(q.client)}<br>${E(q.title)}<br>Reference ${E(q.ref||d.id)} / R${q.revision}<br>Issued ${E(q.at.slice(0,10))} · Valid until ${E(q.valid)}</p><table><thead><tr><th>Equipment / specification</th><th>Qty</th><th>Unit price · PKR</th><th>Amount · PKR</th></tr></thead><tbody>${q.lines.map(l=>`<tr><td>${E(l.name)}</td><td>${l.qty}</td><td>${num(l.price)}</td><td>${num(l.qty*l.price)}</td></tr>`).join('')}</tbody></table><p class="right">Subtotal PKR ${num(q.net)}<br>GST (${q.gst}%) PKR ${num(q.tax)}<br><strong>Grand total PKR ${num(q.total)}</strong></p><h3>Commercial terms</h3><p>${E(q.terms||'As agreed in writing.')}</p>${practice?'<p>Example quotation · fictional portfolio</p>':''}`;
+ $('#printout').innerHTML=`<header style="padding:0;height:auto;display:block;border-bottom:2px solid #144d3c"><h1>Bricklix (Pvt.) Ltd.</h1><p>Office G03, Hashim Center, AA Block, Bahria Town, Lahore<br>support@bricklix.com</p></header><h2>Commercial quotation</h2><p>Prepared for ${E(q.client)}<br>${E(q.title)}<br>Reference ${E(q.ref||d.id)} / R${q.revision}<br>Issued ${E(q.at.slice(0,10))} · Valid until ${E(q.valid)}</p><table><thead><tr><th>Equipment / specification</th><th>Qty</th><th>Unit price · PKR</th><th>Amount · PKR</th></tr></thead><tbody>${q.lines.map(l=>`<tr><td>${E(l.name)}</td><td>${l.qty}</td><td>${num(l.price)}</td><td>${num(l.qty*l.price)}</td></tr>`).join('')}</tbody></table><p class="right">Subtotal PKR ${num(q.net)}<br>GST (${q.gst}%) PKR ${num(q.tax)}<br><strong>Grand total PKR ${num(q.total)}</strong></p><h3>Commercial terms</h3><p>${E(q.terms||'As agreed in writing.')}</p>`;
  window.print();
 }
 document.addEventListener('submit',async ev=>{
@@ -91,7 +91,7 @@ document.addEventListener('submit',async ev=>{
   if(action==='offer')p.lines=Array.from(f.querySelectorAll('.lineItem'),r=>({name:r.querySelector('[name=model]').value,qty:r.querySelector('[name=qty]').value,unit:r.querySelector('[name=unit]').value}));
   if(action==='task')p.taskId=editingTask;
   const saved=await change(id,d?.version||0,action,p,requestKey);
-  $('#modal').close();if(action==='task'&&route==='tasks'){scheduleDate=p.due;render();toast('Action item saved.');return;}navigate('deal',saved.id);tab=action==='quote'?'Customer quotes':action==='offer'?'Vendor comparison':action==='task'?'Actions':'Overview';render();toast(practice?'Example portfolio updated.':'Saved to the company portfolio.');
+  $('#modal').close();if(action==='task'&&route==='tasks'){scheduleDate=p.due;render();toast('Action item saved.');return;}navigate('deal',saved.id);tab=action==='quote'?'Customer quotes':action==='offer'?'Vendor comparison':action==='task'?'Actions':'Overview';render();toast('Saved to the company portfolio.');
  }catch(e){$('#formError').textContent=e.message;}finally{pending=false;submit.disabled=false;}
 });
 document.addEventListener('input',ev=>{
@@ -102,7 +102,6 @@ document.addEventListener('input',ev=>{
 document.addEventListener('change',async ev=>{
  const el=ev.target;
  if(el.id==='directoryKind'){directoryKind=el.value;$('#contactRows').innerHTML=contactRows(records(),$('#contactSearch').value);}
- if(el.id==='mode'){practice=el.value==='Example portfolio';try{sessionStorage.setItem('brx-mode',practice?'examples':'live')}catch{}navigate('overview');}
  if(el.id==='filter'||el.id==='scope'){if(el.id==='filter')filter=el.value;else scope=el.value;render();}
  if(el.id==='taskFilter'){taskFilter=el.value;render();}
  if(el.id==='plannerOwner'){scheduleOwner=el.value;render();}
@@ -144,7 +143,7 @@ document.addEventListener('click',async ev=>{
   else if(a==='backup'){const b=await call('backupJournal');download('Bricklix-company-journal-'+today()+'.json',JSON.stringify(b,null,2),'application/json');toast('Company journal exported.');}
  }catch(e){toast(e.message);}
 });
-demo=samples();render();refresh(true);
+render();refresh(true);
 
 
 

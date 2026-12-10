@@ -32,7 +32,6 @@ function generatedRow(d){
 const deskForms=deal=>commercialButton('New RFQ','newRFQ','plus',`data-deal="${E(deal||'')}"`)+commercialButton('New quotation','newQuoteDoc','plus',`data-deal="${E(deal||'')}"`);
 function commercialDesk(){
  const state=commercial.state;
- if(practice)return head('Commercial desk','Gmail, Drive and outbound documents.')+blank('Switch to Company portfolio to open the commercial desk.');
  const title=head('Inbox & documents','Review new Gmail and Drive arrivals. Find analysed quotes in their quotation registers.',deskForms());
  if(!state)return title+blank(commercial.error||'Loading the commercial desk.');
  const views=['Review queue','Filed records','Generated documents'];
@@ -115,7 +114,7 @@ document.addEventListener('click',async ev=>{
  const a=el.dataset.commercial,id=el.dataset.id,state=commercial.state;
  if(a==='openInbox'){commercial.view='Review queue';navigate('commercial');}
  else if(a==='view'){commercial.view=el.dataset.view;commercial.filter='';commercial.category='All categories';render();}
- else if(a==='newRFQ'||a==='newQuoteDoc'){if(practice){toast('Switch to Company portfolio first.');return;}if(a==='newRFQ')openWorksheet(el.dataset.deal,el.dataset.source);else documentForm('Quotation',el.dataset.deal);}
+ else if(a==='newRFQ'||a==='newQuoteDoc'){if(a==='newRFQ')openWorksheet(el.dataset.deal,el.dataset.source);else documentForm('Quotation',el.dataset.deal);}
  else if(a==='addLine'){if($('#commercial-document-lines').children.length<24)$('#commercial-document-lines').insertAdjacentHTML('beforeend',documentLine(el.dataset.type));}
  else if(a==='removeLine'){const list=$('#commercial-document-lines');if(list.children.length>1)el.closest('.document-line').remove();}
  else if(a==='review'){const item=[...(state?.queue||[]),...(state?.files||[])].find(x=>x.id===id);if(item)reviewItem(item);}
